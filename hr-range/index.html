@@ -11,7 +11,7 @@ body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","N
 header{background:#14365e;color:#fff;padding:18px 24px}
 header h1{margin:0;font-size:20px}
 header p{margin:4px 0 0;opacity:.85;font-size:13px}
-main{max-width:1280px;margin:0 auto;padding:16px}
+main{max-width:1600px;margin:0 auto;padding:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
 .warn{background:var(--warnbg);border-color:#f1d9a8;color:var(--warn);font-size:13px}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -29,23 +29,58 @@ td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .b-b{background:#fde8e8;color:#a12b2b}.b-u{background:#fff4d6;color:#8a6100}.b-s{background:#e3f5ea;color:#20744a}.b-o{background:#ece6fb;color:#5a3ea8}
 .note{color:var(--mut);font-size:12px}
 .conv{font-size:12px;color:#20456f;white-space:nowrap}
-.tblwrap{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.tblwrap{max-height:calc(100vh - 70px);overflow:auto;border:1px solid var(--line);border-radius:8px}
 h2{font-size:16px;margin:0 0 10px}
 h3{font-size:14px;margin:14px 0 6px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
-#converter{background:linear-gradient(135deg,#0f766e 0%,#115e59 100%);border:none;color:#fff;box-shadow:0 4px 14px rgba(15,118,110,.25);padding:18px 20px}
-#converter h2{color:#fff;font-size:17px;display:flex;align-items:center;gap:8px}
-#converter h2::before{content:"⇄";display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;background:#fbbf24;color:#134e4a;font-weight:700}
-#converter select,#converter input{border:2px solid #99f6e4;background:#fff;color:#134e4a;font-weight:500}
-#converter select:focus,#converter input:focus{outline:none;border-color:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.35)}
-#converter #cvV{background:#fffbeb;border-color:#fbbf24}
-.cv-out{font-size:22px;font-weight:700;color:#134e4a;background:#fef3c7;border-left:5px solid #f59e0b;border-radius:8px;padding:10px 14px;margin-top:12px;font-variant-numeric:tabular-nums}
-#converter .small{color:#ccfbf1;margin-top:8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hd-l{flex:1 1 380px}
+#converter{flex:0 1 430px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 10px;font-size:12px}
+#converter .cv-title{font-weight:600;font-size:12px;color:#fcd34d;margin-bottom:5px}
+#converter .cv-row{display:flex;gap:6px;align-items:center;margin-bottom:5px}
+#converter select,#converter input{font-size:12px;padding:3px 6px;border:1px solid rgba(255,255,255,.4);border-radius:5px;background:#fff;color:#1d2330}
+#converter #cvH{width:100%}
+#converter #cvV{width:90px}
+.cv-out{flex:1;font-size:13px;font-weight:700;color:#fcd34d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.cv-f{font-size:10.5px;color:rgba(255,255,255,.65)}
 code{background:#eef1f6;padding:1px 5px;border-radius:4px;font-size:12.5px}
 ul{margin:4px 0 4px 18px;padding:0}
 .small{font-size:12px;color:var(--mut)}
 .cnt{color:var(--mut);font-size:12px;margin-left:auto}
+details.fold>summary{cursor:pointer;font-size:16px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸";color:var(--acc);font-size:14px;transition:transform .15s}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold>summary::after{content:"펼치기";margin-left:auto;font-size:12px;font-weight:400;color:var(--mut)}
+details.fold[open]>summary::after{content:"접기"}
+details.fold[open]>summary{margin-bottom:10px}
+@media print{details.fold>.grid2{display:grid}}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:14px;align-items:start;margin-bottom:14px}
+#side{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+#side input[type=search]{width:100%;min-width:0;font-size:13px}
+.sb-h{font-size:15px;font-weight:800;color:#14365e;margin:16px 0 7px;padding:5px 9px;display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,#fde68a,#fef3c7 70%,transparent);border-left:4px solid #d97706;border-radius:4px;letter-spacing:.02em}
+.sb-h::before{content:"▍";display:none}
+.sb-h .cnt{margin-left:auto;font-weight:600;font-size:12px;color:#92400e}
+.vlist{display:flex;flex-direction:column;gap:3px}
+.vlist button{text-align:left;border:1px solid transparent;background:#f3f5f9;padding:5px 9px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--ink)}
+.vlist button.on{background:var(--acc);color:#fff}
+.vlist.modes button.on{background:#7a4a00}
+#tree{font-size:13px}
+#tree .ti,#tree .tc,#tree .th{padding:4px 8px;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:6px}
+#tree span{margin-left:auto;font-size:11px;color:var(--mut);font-weight:400}
+#tree .ti{font-weight:700}
+#tree .tc{font-weight:600;color:#14365e;margin-top:6px;background:#eef1f6}
+#tree .th{padding-left:18px;color:#333}
+#tree .ti:hover,#tree .tc:hover,#tree .th:hover{background:#e3ecf8}
+#tree .on{background:var(--acc)!important;color:#fff!important}
+#tree .on span{color:#dbe7f7}
+.dot{width:7px;height:7px;border-radius:50%;margin-left:auto;flex:none}
+.crumb{font-size:13px;margin:0 2px 8px;color:var(--mut)}
+.crumb a{color:var(--acc);cursor:pointer;text-decoration:underline}
+.crumb b{color:var(--ink)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}#side{position:static;max-height:45vh}}
+@media print{#side{display:none}.layout{display:block}}
 tr.dec td:not(.conv):not(.note){background:#fff7e8}
 .tag{display:inline-block;font-size:10.5px;font-weight:600;padding:0 5px;border-radius:3px;margin-right:5px;vertical-align:1px}
 .tag-r{background:#e3eefb;color:#1f5fa8}.tag-d{background:#f6d9a6;color:#7a4a00}
@@ -56,54 +91,58 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 </head>
 <body>
 <header>
+<div class="hd-l">
 <h1>호르몬 참고범위 · 판정기준 및 단위 변환표</h1>
 <p>혈액 · 소변 · 타액 · 기타 체액 | 관용단위(Conventional) ↔ SI 단위 | 성인 기준 (별도 표기 제외)</p>
+</div>
+<div id="converter">
+<div class="cv-title">⇄ 단위 변환기</div>
+<div class="cv-row">
+<select id="cvH"></select>
+</div>
+<div class="cv-row">
+<input type="number" id="cvV" step="any" placeholder="값">
+<select id="cvD"><option value="c2s">관용→SI</option><option value="s2c">SI→관용</option></select>
+<span class="cv-out" id="cvO">—</span>
+</div>
+<div class="cv-f" id="cvF"></div>
+</div>
 </header>
 <main>
 
-<div class="card warn">
-<b>주의</b> — 참고범위는 <b>검사법(면역측정법 vs LC-MS/MS), 시약 제조사, 인구집단, 연령·성별·월경주기·채혈 시각·자세</b>에 따라 달라집니다. 이 표는 표준 교과서와 대표 검사실의 대표값을 모은 <b>참고용</b> 자료입니다. 진료 판단은 반드시 <b>해당 검사실의 참고범위</b>로 하셔야 합니다. ‘≈’ 표시는 기관 간 편차가 큰 대략값입니다. SI 값은 관용단위 × 변환계수로 계산한 값이며 유효숫자 3자리로 반올림했습니다.
-<div style="margin-top:8px;color:var(--ink)"><span class="tag tag-r">참고범위</span>건강인 분포의 중앙 95% — 통계적 경계이며, 범위 안이라고 질환이 배제되지는 않습니다. &nbsp; <span class="tag tag-d">판정기준</span>진단·배제·치료 결정에 쓰는 임상 기준값(지침 근거) — 연한 주황 배경으로 표시합니다.</div>
-</div>
 
-<div class="card">
-<div class="controls tabs" id="specTabs"></div>
-<div class="controls cats" id="catTabs" style="margin-top:8px"></div>
-<div class="controls" style="margin-top:10px">
-<input type="search" id="q" placeholder="검색 (입력 시 전체 분류·검체에서 검색): 호르몬명(한/영), 약어, 단위 … 예) insulin, 코르티솔, pmol">
-<span class="controls modes" id="modes"><button data-m="all" class="on">모두</button><button data-m="ref">참고범위만</button><button data-m="dec">판정기준만</button></span>
-<span class="cnt" id="cnt"></span>
-</div>
-</div>
-
-<div class="card" style="padding:0">
+<div class="layout">
+<aside id="side">
+<input type="search" id="q" placeholder="검색: 호르몬명(한/영), 단위 …">
+<div class="sb-h">검체</div>
+<div class="vlist" id="specTabs"></div>
+<div class="sb-h">표시</div>
+<div class="vlist modes" id="modes"><button data-m="all" class="on">모두</button><button data-m="ref">참고범위만</button><button data-m="dec">판정기준만</button></div>
+<div class="sb-h">호르몬 목록 <span class="cnt" id="cnt"></span></div>
+<div id="tree"></div>
+</aside>
+<section id="pane">
+<div class="crumb" id="crumb"></div>
+<div class="card" style="padding:0;margin:0">
 <div class="tblwrap">
 <table id="tbl">
 <thead><tr>
-<th style="width:17%">대상 / 조건</th>
-<th style="width:17%">관용단위 범위</th>
-<th style="width:17%">SI 단위 범위</th>
-<th style="width:20%">변환 (관용 → SI / SI → 관용)</th>
+<th style="width:18%">대상 / 조건</th>
+<th style="width:16%">관용단위 범위</th>
+<th style="width:16%">SI 단위 범위</th>
+<th style="width:17%">변환 (관용 → SI / SI → 관용)</th>
 <th>비고</th>
 </tr></thead>
 <tbody></tbody>
 </table>
 </div>
 </div>
-
-<div class="card" id="converter">
-<h2>단위 변환기</h2>
-<div class="controls">
-<select id="cvH" style="min-width:320px"></select>
-<input type="number" id="cvV" step="any" placeholder="값 입력" style="width:140px">
-<select id="cvD"><option value="c2s">관용 → SI</option><option value="s2c">SI → 관용</option></select>
-</div>
-<div class="cv-out" id="cvO">—</div>
-<div class="small" id="cvF"></div>
+</section>
 </div>
 
-<div class="card">
-<h2>단위 변환 원리와 일반 공식</h2>
+
+<details class="card fold">
+<summary>단위 변환 원리와 일반 공식</summary>
 <div class="grid2">
 <div>
 <h3>1. 질량농도 ↔ 몰농도</h3>
@@ -157,10 +196,10 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 </ul>
 </div>
 </div>
-</div>
+</details>
 
-<div class="card">
-<h2>주요 동적검사 판정 기준 (참고)</h2>
+<details class="card fold">
+<summary>주요 동적검사 판정 기준 (참고)</summary>
 <div class="grid2">
 <div>
 <ul>
@@ -184,8 +223,12 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 </ul>
 </div>
 </div>
-</div>
+</details>
 
+<div class="card warn">
+<b>주의</b> — 참고범위는 <b>검사법(면역측정법 vs LC-MS/MS), 시약 제조사, 인구집단, 연령·성별·월경주기·채혈 시각·자세</b>에 따라 달라집니다. 이 표는 표준 교과서와 대표 검사실의 대표값을 모은 <b>참고용</b> 자료입니다. 진료 판단은 반드시 <b>해당 검사실의 참고범위</b>로 하셔야 합니다. ‘≈’ 표시는 기관 간 편차가 큰 대략값입니다. SI 값은 관용단위 × 변환계수로 계산한 값이며 유효숫자 3자리로 반올림했습니다.
+<div style="margin-top:8px;color:var(--ink)"><span class="tag tag-r">참고범위</span>건강인 분포의 중앙 95% — 통계적 경계이며, 범위 안이라고 질환이 배제되지는 않습니다. &nbsp; <span class="tag tag-d">판정기준</span>진단·배제·치료 결정에 쓰는 임상 기준값(지침 근거) — 연한 주황 배경으로 표시합니다.</div>
+</div>
 <div class="card small">
 <b>주요 출처</b>: Harrison's Principles of Internal Medicine 21e, Appendix (Reference Values for Laboratory Tests); Tietz Textbook of Laboratory Medicine 7e; Mayo Clinic Laboratories Test Catalog; Roche Elecsys/Cobas 시약 설명서 참고범위; Travison TG et al. JCEM 2017 (테스토스테론 조화 참고범위); Endocrine Society 임상진료지침 (PA 2016, Cushing 2008, AI 2016, 성인 GHD 2011/AACE 2019, CAH 2018); ATA 2017 임신 갑상선 지침; Fenske W et al. NEJM 2018 / Lancet 2023 (코펩틴); ESC 2021 심부전 지침 (나트륨이뇨펩타이드); ICSD-3 (하이포크레틴); SIOP CNS GCT 기준.<br>
 분자량은 PubChem 및 UniProt 기준(펩타이드는 성숙형 단량체)입니다.
@@ -490,26 +533,37 @@ function convTxt(h){if(h.f===1&&h.cu===h.su)return'동일 단위 (변환 불필�
  return `× ${fmtF(h.f)} → ${h.su}<br>× ${fmtF(1/h.f)} → ${h.cu}`+(h.mw?`<br><span class="note">MW ${h.mw.toLocaleString()}</span>`:'');}
 const fmtF=x=>String(parseFloat(x.toPrecision(4)));
 
-let SP='all',CA='all';
-const st=document.getElementById('specTabs'),ct=document.getElementById('catTabs');
-[['all','전체 검체'],...Object.entries(SPEC).map(([k,v])=>[k,v[0]])].forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k=k;if(k==='all')b.className='on';b.onclick=()=>{SP=k;[...st.children].forEach(x=>x.classList.toggle('on',x===b));draw();};st.appendChild(b);});
-[['all','전체 분류'],...Object.entries(CATS)].forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;if(k==='all')b.className='on';b.onclick=()=>{CA=k;[...ct.children].forEach(x=>x.classList.toggle('on',x===b));draw();};ct.appendChild(b);});
-const q=document.getElementById('q');q.oninput=draw;
-let MODE='all';const md=document.getElementById('modes');[...md.children].forEach(b=>b.onclick=()=>{MODE=b.dataset.m;[...md.children].forEach(x=>x.classList.toggle('on',x===b));draw();});
+let SP='all',CA='all',SEL=-1,MODE='all';
+const st=document.getElementById('specTabs'),tree=document.getElementById('tree'),crumb=document.getElementById('crumb');
+[['all','전체 검체'],...Object.entries(SPEC).map(([k,v])=>[k,v[0]])].forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;if(k==='all')b.className='on';b.onclick=()=>{SP=k;SEL=-1;[...st.children].forEach(x=>x.classList.toggle('on',x===b));draw();};st.appendChild(b);});
+const q=document.getElementById('q');q.oninput=()=>{SEL=-1;CA='all';draw();};
+const md=document.getElementById('modes');[...md.children].forEach(b=>b.onclick=()=>{MODE=b.dataset.m;[...md.children].forEach(x=>x.classList.toggle('on',x===b));draw();});
 const isDec=r=>r[0].startsWith('[판정]');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function pick(ca,sel){CA=ca;SEL=sel;draw();document.querySelector('.tblwrap').scrollTop=0;}
 
-function draw(){const tb=document.querySelector('#tbl tbody');const s=q.value.trim().toLowerCase();let html='',n=0,lastCat='';
- const filt=!s; /* 검색어가 있으면 검체·분류 필터를 무시하고 전체에서 검색 */
- [st,ct].forEach(el=>el.style.opacity=filt?1:.45);
- H.forEach(h=>{if(filt&&SP!=='all'&&h.sp!==SP)return;if(filt&&CA!=='all'&&h.c!==CA)return;
+function draw(){const s=q.value.trim().toLowerCase();const filt=!s;st.style.opacity=filt?1:.45;
+ /* 1) 좌측: 검체·검색·표시모드로 거른 호르몬 목록 */
+ const V=[];H.forEach((h,i)=>{if(filt&&SP!=='all'&&h.sp!==SP)return;
   const hay=(h.ko+' '+h.en+' '+h.cu+' '+h.su+' '+h.n+' '+CATS[h.c]).toLowerCase();if(s&&!hay.includes(s))return;
-  const rows=h.r.filter(r=>MODE==='all'||(MODE==='dec')===isDec(r));if(!rows.length)return;n++;
+  const rows=h.r.filter(r=>MODE==='all'||(MODE==='dec')===isDec(r));if(rows.length)V.push({h,i,rows});});
+ let th=`<div class="ti all ${CA==='all'&&SEL<0?'on':''}" onclick="pick('all',-1)">전체 보기 <span>${V.length}</span></div>`;
+ Object.keys(CATS).forEach(c=>{const g=V.filter(v=>v.h.c===c);if(!g.length)return;
+  th+=`<div class="tc ${CA===c&&SEL<0?'on':''}" onclick="pick('${c}',-1)">${CATS[c]} <span>${g.length}</span></div>`;
+  g.forEach(v=>{th+=`<div class="th ${SEL===v.i?'on':''}" onclick="pick('${c}',${v.i})" title="${esc(v.h.en)}">${v.h.ko}<i class="dot ${SPEC[v.h.sp][1]}"></i></div>`;});});
+ tree.innerHTML=V.length?th:'<div class="note" style="padding:8px">검색 결과 없음</div>';
+ document.getElementById('cnt').textContent=V.length+(filt?'':' · 전체 검색');
+ /* 2) 우측: 선택 범위의 값 표 */
+ const R=V.filter(v=>SEL>=0?v.i===SEL:(CA==='all'||v.h.c===CA));
+ crumb.innerHTML=SEL>=0?`<a onclick="pick('all',-1)">전체</a> › <a onclick="pick('${H[SEL].c}',-1)">${CATS[H[SEL].c]}</a> › <b>${H[SEL].ko}</b>`:CA!=='all'?`<a onclick="pick('all',-1)">전체</a> › <b>${CATS[CA]}</b> (${R.length})`:`<b>전체</b> (${R.length})`;
+ let html='',lastCat='';
+ R.forEach(({h,rows})=>{
   if(h.c!==lastCat){html+=`<tr><td colspan="5" style="background:#14365e;color:#fff;font-weight:600">${CATS[h.c]}</td></tr>`;lastCat=h.c;}
   html+=`<tr class="hrow"><td colspan="5">${h.ko} <span class="en">${h.en}</span><span class="badge ${SPEC[h.sp][1]}">${SPEC[h.sp][0]}</span></td></tr>`;
   rows.forEach((r,i)=>{const d=isDec(r);const lab=(d?'<span class="tag tag-d">판정</span>':'<span class="tag tag-r">참고</span>')+r[0].replace('[판정] ','');
    html+=`<tr class="${d?'dec':''}"><td>${lab}</td><td class="num">${rng(r,h,'c')}</td><td class="num">${rng(r,h,'s')}</td>${i===0?`<td class="conv" rowspan="${rows.length}">${convTxt(h)}</td><td class="note" rowspan="${rows.length}">${h.n||''}</td>`:''}</tr>`;});
  });
- tb.innerHTML=html||'<tr><td colspan="5" class="note">검색 결과 없음</td></tr>';document.getElementById('cnt').textContent=n+'개 항목'+(filt?'':' (전체 검색)');}
+ document.querySelector('#tbl tbody').innerHTML=html||'<tr><td colspan="5" class="note">해당 항목 없음</td></tr>';}
 draw();
 
 const cvH=document.getElementById('cvH'),cvV=document.getElementById('cvV'),cvD=document.getElementById('cvD'),cvO=document.getElementById('cvO'),cvF=document.getElementById('cvF');
