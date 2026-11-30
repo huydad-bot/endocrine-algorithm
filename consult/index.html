@@ -366,7 +366,7 @@ op:`<h3>골다공증 약제별 침습적 치과 시술(발치·임플란트) 요
 <tr><td>Raloxifene·bazedoxifene, HRT</td><td>없음</td><td>중단 불필요 (VTE 위험 시 수술 전 중단 고려)</td></tr></table>`,
 ca:`<h3>빠른 계산 — 교정 칼슘 / Ca gluconate</h3>
 <div class="calc">
- <label>총 Ca (mg/dL)<input type="number" step="0.1" id="tca" value="12.5" oninput="calcCa()"></label>
+ <label>총 Ca (mg/dL)<input type="number" step="0.1" id="tca" value="7.0" oninput="calcCa()"></label>
  <label>Albumin (g/dL)<input type="number" step="0.1" id="alb" value="3.0" oninput="calcCa()"></label>
  <label>체중(kg)<input type="number" id="cwt" value="60" oninput="calcCa()"></label>
  <div class="out" id="caOut"></div>
@@ -785,65 +785,6 @@ pearls:['Denosumab → teriparatide 단독 전환 시 BMD 감소 (DATA-Switch)']
 ref:'AAOMS 2022; Leder BZ et al. Lancet 2015;386:1147 (DATA-Switch)'},
 
 /* ---------------- 부갑상선·칼슘 ---------------- */
-{id:'ca1',cat:'ca',title:'고칼슘혈증 (중등도~중증, 응급)',dept:'응급의학과, 혈액종양내과, 내과 병동',
-req:'혈청 칼슘 ___ mg/dL로 고칼슘혈증 소견 보여 평가 및 치료 부탁드립니다.',
-reply:`상기 환자 고칼슘혈증 (총 Ca ___ mg/dL, albumin ___ g/dL, 교정 Ca ___ mg/dL / 이온화 Ca ___)으로 의뢰 주셨습니다.
-
-[원인 감별 검사]
-1. intact PTH, PTHrP, 25(OH)D, 1,25(OH)2D, phosphorus, Mg, ALP, BUN/Cr
-2. SPEP/UPEP, free light chain (다발골수종 감별), TSH
-3. 투약 확인: thiazide, lithium, 칼슘·비타민 D 보충제, vitamin A
-
-[치료] (교정 Ca ≥14 mg/dL 또는 증상 동반 시)
-1. 유발 약제 중단: thiazide, lithium, 칼슘·비타민 D 보충제
-2. 수액: NS 200–300 mL/h로 시작, 소변량 100–150 mL/h 유지되도록 조절 (심부전·신부전 시 주의)
-3. Calcitonin 4 units/kg SC (또는 IM) q12h — 빠른 효과 (4–6시간), 48–72시간 이내 단기 보조 (tachyphylaxis)
-4. Zoledronic acid 4 mg IV (15분 이상 정주) — 효과 발현 2–4일
-   - 악성 고칼슘혈증 용량은 4 mg — 골전이·골수종 반복 투여용 CrCl별 감량표 (3.5/3.3/3.0 mg)는 적용하지 않음
-   - 신기능 저하 시: 수액 보충 후 투여, 주입 시간 15분 이상 엄수, 중증 신기능 저하 (혈청 Cr >4.5 mg/dL)는 사용 경험 부족 → denosumab 우선 고려
-   - 대안: pamidronate 60–90 mg 2–4시간 정주 (신기능 저하 시 주입 속도 감속)
-5. Denosumab 120 mg SC — ES 2023은 IV bisphosphonate보다 denosumab을 조건부 선호 (특히 신부전·bisphosphonate 불응 시 우선) (저칼슘혈증 주의 — 특히 CKD·비타민 D 결핍; 재투여 일정은 반응에 따라 결정)
-6. 비타민 D 매개 (림프종, 육아종성 질환, 1,25(OH)2D 상승): prednisolone 40–60 mg/일
-7. Loop 이뇨제: 수액 충분히 공급 후 체액 과부하 시에만 사용
-8. 교정 Ca >18 mg/dL, 신경학적 증상, 신부전 동반 시 저칼슘 투석액 혈액투석 고려
-9. Ca, 전해질 q6–12h, 소변량 모니터링 바랍니다.
-
-[경도 (교정 Ca <12) 무증상]
-1. 즉각 치료 불필요, 탈수 방지 및 원인 평가 후 본과 외래 추적하겠습니다.`,
-pearls:['PTH 의존성(PHPT) vs 비의존성(PTHrP, 비타민 D, 골전이) 감별이 핵심','악성 고칼슘혈증은 bisphosphonate가 주 치료, 수액·calcitonin은 가교 치료'],
-ref:'Endocrine Society 2023 Treatment of hypercalcemia of malignancy guideline (El-Hajj Fuleihan G, JCEM 2023;108:507)'},
-
-{id:'ca2',cat:'ca',title:'원발성 부갑상선기능항진증 평가·수술 적응',dept:'건강검진, 신장내과, 비뇨의학과, 외과',
-req:'건강검진(또는 요로결석 평가)에서 고칼슘혈증과 PTH 상승이 확인되었습니다. 원발성 부갑상선기능항진증 평가 부탁드립니다.',
-reply:`상기 환자 고칼슘혈증 (Ca ___ mg/dL) 및 PTH 상승 (___ pg/mL)으로 원발성 부갑상선기능항진증 의심 하 의뢰 주셨습니다.
-
-[추가 평가]
-1. 반복 측정: Ca, albumin (또는 이온화 Ca), intact PTH, phosphorus
-2. 25(OH)D (결핍 시 20–30 ng/mL 이상으로 보충 — 고칼슘혈증이 악화되지 않는 범위)
-3. 24시간 소변 Ca, Cr — 가족성 저칼슘뇨성 고칼슘혈증(FHH) 감별 (Ca/Cr clearance ratio <0.01이면 FHH 의심)
-4. eGFR
-5. 골밀도 (요추, 고관절, 원위 요골) 및 척추 X-ray (무증상 척추골절 확인)
-6. 신장 영상 (초음파 또는 CT; 결석·신석회화증)
-
-[수술 적응] (하나라도 해당 시 부갑상선절제술 권고)
-1. 혈청 Ca > 정상 상한 + 1 mg/dL
-2. 골밀도 T-score ≤-2.5 (어느 부위든) 또는 척추골절
-3. eGFR <60 mL/min/1.73m²
-4. 24시간 소변 Ca >250 mg (여) / >300 mg (남)
-5. 신결석 또는 신석회화증
-6. 50세 미만
-※ 적응에 해당하지 않아도 수술 금기가 없으면 수술은 적절한 선택입니다.
-
-[국소화 검사] — 수술 결정 후 시행
-1. 경부 초음파 + sestamibi SPECT/CT 또는 4D-CT (또는 F-18 choline PET/CT)
-
-[수술하지 않는 경우]
-1. 매년 Ca, Cr/eGFR, 1–2년마다 골밀도 추적
-2. 고칼슘혈증 조절: cinacalcet / 골밀도 감소: 비스포스포네이트 또는 denosumab
-3. 결과 확인 후 본과 외래에서 수술 여부 상의하겠습니다.`,
-pearls:['국소화 검사는 진단 검사가 아님 — 생화학적 진단 후 수술 계획용','Thiazide·lithium 복용 시 중단 후 재평가'],
-ref:'Bilezikian JP et al. Evaluation and management of primary hyperparathyroidism: summary statement and guidelines from the Fifth International Workshop. JBMR 2022;37:2293'},
-
 {id:'ca3',cat:'ca',title:'갑상선·부갑상선 수술 후 저칼슘혈증',dept:'갑상선·내분비외과, 이비인후과',
 req:'갑상선 전절제술(또는 부갑상선절제술) 후 Ca ___ mg/dL, PTH ___ pg/mL로 저칼슘혈증 관리 부탁드립니다.',
 reply:`상기 환자 (갑상선 전절제술 / 부갑상선절제술) 후 저칼슘혈증 (Ca ___ mg/dL, 이온화 Ca ___, PTH ___ pg/mL, Mg ___)으로 의뢰 주셨습니다.
@@ -910,6 +851,65 @@ reply:`상기 환자 부갑상선기능저하증으로 calcitriol ___ mcg/일, e
 7. 경구 재개 후 기존 용량으로 복귀하고, 퇴원 1주 내 Ca 확인 바랍니다.`,
 pearls:['Calcitriol 반감기 짧음(5–8시간) → 장기 금식 시 수일 내 저칼슘혈증'],
 ref:'Khan AA et al. JBMR 2022 (Second International Workshop on Hypoparathyroidism)'},
+
+{id:'ca1',cat:'ca',title:'고칼슘혈증 (중등도~중증, 응급)',dept:'응급의학과, 혈액종양내과, 내과 병동',
+req:'혈청 칼슘 ___ mg/dL로 고칼슘혈증 소견 보여 평가 및 치료 부탁드립니다.',
+reply:`상기 환자 고칼슘혈증 (총 Ca ___ mg/dL, albumin ___ g/dL, 교정 Ca ___ mg/dL / 이온화 Ca ___)으로 의뢰 주셨습니다.
+
+[원인 감별 검사]
+1. intact PTH, PTHrP, 25(OH)D, 1,25(OH)2D, phosphorus, Mg, ALP, BUN/Cr
+2. SPEP/UPEP, free light chain (다발골수종 감별), TSH
+3. 투약 확인: thiazide, lithium, 칼슘·비타민 D 보충제, vitamin A
+
+[치료] (교정 Ca ≥14 mg/dL 또는 증상 동반 시)
+1. 유발 약제 중단: thiazide, lithium, 칼슘·비타민 D 보충제
+2. 수액: NS 200–300 mL/h로 시작, 소변량 100–150 mL/h 유지되도록 조절 (심부전·신부전 시 주의)
+3. Calcitonin 4 units/kg SC (또는 IM) q12h — 빠른 효과 (4–6시간), 48–72시간 이내 단기 보조 (tachyphylaxis)
+4. Zoledronic acid 4 mg IV (15분 이상 정주) — 효과 발현 2–4일
+   - 악성 고칼슘혈증 용량은 4 mg — 골전이·골수종 반복 투여용 CrCl별 감량표 (3.5/3.3/3.0 mg)는 적용하지 않음
+   - 신기능 저하 시: 수액 보충 후 투여, 주입 시간 15분 이상 엄수, 중증 신기능 저하 (혈청 Cr >4.5 mg/dL)는 사용 경험 부족 → denosumab 우선 고려
+   - 대안: pamidronate 60–90 mg 2–4시간 정주 (신기능 저하 시 주입 속도 감속)
+5. Denosumab 120 mg SC — ES 2023은 IV bisphosphonate보다 denosumab을 조건부 선호 (특히 신부전·bisphosphonate 불응 시 우선) (저칼슘혈증 주의 — 특히 CKD·비타민 D 결핍; 재투여 일정은 반응에 따라 결정)
+6. 비타민 D 매개 (림프종, 육아종성 질환, 1,25(OH)2D 상승): prednisolone 40–60 mg/일
+7. Loop 이뇨제: 수액 충분히 공급 후 체액 과부하 시에만 사용
+8. 교정 Ca >18 mg/dL, 신경학적 증상, 신부전 동반 시 저칼슘 투석액 혈액투석 고려
+9. Ca, 전해질 q6–12h, 소변량 모니터링 바랍니다.
+
+[경도 (교정 Ca <12) 무증상]
+1. 즉각 치료 불필요, 탈수 방지 및 원인 평가 후 본과 외래 추적하겠습니다.`,
+pearls:['PTH 의존성(PHPT) vs 비의존성(PTHrP, 비타민 D, 골전이) 감별이 핵심','악성 고칼슘혈증은 bisphosphonate가 주 치료, 수액·calcitonin은 가교 치료'],
+ref:'Endocrine Society 2023 Treatment of hypercalcemia of malignancy guideline (El-Hajj Fuleihan G, JCEM 2023;108:507)'},
+
+{id:'ca2',cat:'ca',title:'원발성 부갑상선기능항진증 평가·수술 적응',dept:'건강검진, 신장내과, 비뇨의학과, 외과',
+req:'건강검진(또는 요로결석 평가)에서 고칼슘혈증과 PTH 상승이 확인되었습니다. 원발성 부갑상선기능항진증 평가 부탁드립니다.',
+reply:`상기 환자 고칼슘혈증 (Ca ___ mg/dL) 및 PTH 상승 (___ pg/mL)으로 원발성 부갑상선기능항진증 의심 하 의뢰 주셨습니다.
+
+[추가 평가]
+1. 반복 측정: Ca, albumin (또는 이온화 Ca), intact PTH, phosphorus
+2. 25(OH)D (결핍 시 20–30 ng/mL 이상으로 보충 — 고칼슘혈증이 악화되지 않는 범위)
+3. 24시간 소변 Ca, Cr — 가족성 저칼슘뇨성 고칼슘혈증(FHH) 감별 (Ca/Cr clearance ratio <0.01이면 FHH 의심)
+4. eGFR
+5. 골밀도 (요추, 고관절, 원위 요골) 및 척추 X-ray (무증상 척추골절 확인)
+6. 신장 영상 (초음파 또는 CT; 결석·신석회화증)
+
+[수술 적응] (하나라도 해당 시 부갑상선절제술 권고)
+1. 혈청 Ca > 정상 상한 + 1 mg/dL
+2. 골밀도 T-score ≤-2.5 (어느 부위든) 또는 척추골절
+3. eGFR <60 mL/min/1.73m²
+4. 24시간 소변 Ca >250 mg (여) / >300 mg (남)
+5. 신결석 또는 신석회화증
+6. 50세 미만
+※ 적응에 해당하지 않아도 수술 금기가 없으면 수술은 적절한 선택입니다.
+
+[국소화 검사] — 수술 결정 후 시행
+1. 경부 초음파 + sestamibi SPECT/CT 또는 4D-CT (또는 F-18 choline PET/CT)
+
+[수술하지 않는 경우]
+1. 매년 Ca, Cr/eGFR, 1–2년마다 골밀도 추적
+2. 고칼슘혈증 조절: cinacalcet / 골밀도 감소: 비스포스포네이트 또는 denosumab
+3. 결과 확인 후 본과 외래에서 수술 여부 상의하겠습니다.`,
+pearls:['국소화 검사는 진단 검사가 아님 — 생화학적 진단 후 수술 계획용','Thiazide·lithium 복용 시 중단 후 재평가'],
+ref:'Bilezikian JP et al. Evaluation and management of primary hyperparathyroidism: summary statement and guidelines from the Fifth International Workshop. JBMR 2022;37:2293'},
 
 /* ---------------- 항혈소판·항응고 ---------------- */
 {id:'ap1',cat:'ap',title:'아스피린 복용 중 수술·시술 (본과 처방)',dept:'외과계, 소화기내과(내시경), 치과, 안과',
