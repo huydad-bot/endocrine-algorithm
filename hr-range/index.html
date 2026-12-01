@@ -71,7 +71,9 @@ details.fold[open]>summary{margin-bottom:10px}
 #tree span{margin-left:auto;font-size:11px;color:var(--mut);font-weight:400}
 #tree .ti{font-weight:700}
 #tree .tc{font-weight:600;color:#14365e;margin-top:6px;background:#eef1f6}
-#tree .th{padding-left:18px;color:#333}
+#tree .th{padding-left:26px;color:#333}
+#tree .chev{font-size:11px;width:12px;color:#d97706;flex:none}
+#tree .on .chev{color:#fde68a}
 #tree .ti:hover,#tree .tc:hover,#tree .th:hover{background:#e3ecf8}
 #tree .on{background:var(--acc)!important;color:#fff!important}
 #tree .on span{color:#dbe7f7}
@@ -93,7 +95,7 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 <header>
 <div class="hd-l">
 <h1>호르몬 참고범위 · 판정기준 및 단위 변환표</h1>
-<p>혈액 · 소변 · 타액 · 기타 체액 | 관용단위(Conventional) ↔ SI 단위 | 성인 기준 (별도 표기 제외) | v2026-12-01.1</p>
+<p>혈액 · 소변 · 타액 · 기타 체액 | 관용단위(Conventional) ↔ SI 단위 | 성인 기준 (별도 표기 제외)</p>
 </div>
 <div id="converter">
 <div class="cv-title">⇄ 단위 변환기</div>
@@ -101,7 +103,7 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 <select id="cvH"></select>
 </div>
 <div class="cv-row">
-<input type="number" id="cvV" min="0" step="any" aria-label="변환할 농도" placeholder="값">
+<input type="number" id="cvV" step="any" placeholder="값">
 <select id="cvD"><option value="c2s">관용→SI</option><option value="s2c">SI→관용</option></select>
 <span class="cv-out" id="cvO">—</span>
 </div>
@@ -175,7 +177,7 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 <h3>4. 국제단위(IU) 호르몬 — 질량 변환은 표준품 의존</h3>
 <ul>
 <li>IU는 WHO 국제표준품(IS) 기준의 생물학적 활성 단위입니다. 그래서 <b>고정된 몰 변환이 없고</b>, 표준품 세대별 계수만 존재합니다.</li>
-<li><b>프로락틴</b>: <code>1 ng/mL ≈ 21.2 mIU/L</code> (WHO 3rd IS 84/500). 실제 환산은 제조사 표준품 및 시약 설명서를 우선합니다.</li>
+<li><b>프로락틴</b>: <code>1 ng/mL ≈ 21.2 mIU/L</code> (WHO 3rd IS 84/500). 4th IS 83/573 기준 계수는 ≈ 20–21입니다.</li>
 <li><b>인슐린</b>: <code>1 µIU/mL = 6.00 pmol/L</code> (IFCC/ADA 권고). 과거에는 6.945를 썼습니다.</li>
 <li><b>TSH, LH, FSH, hCG, EPO</b>: 일반적으로 IU 체계만 사용하며 몰 변환은 쓰지 않습니다.</li>
 <li><b>AMH</b>: <code>1 ng/mL = 7.14 pmol/L</code> (관례적 계수)</li>
@@ -183,16 +185,16 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 <h3>5. 레닌·알도스테론 비(ARR)</h3>
 <ul>
 <li>PRA <code>1 ng/mL/h = 0.2778 ng/(L·s) = 1 µg/L/h</code></li>
-<li>직접레닌농도(DRC): <code>1 pg/mL ≈ 1.67 mIU/L</code> (=µIU/mL). PRA와 DRC는 서로 다른 측정량으로 환자별 직접 환산하지 않습니다.</li>
-<li>ARR 선별 기준 예시(Endocrine Society 2025):
-<br>· 알도스테론 ng/dL ÷ PRA ng/mL/h : <b>>20 (면역측정), >15 (LC-MS/MS)</b>
-<br>· 알도스테론 pmol/L ÷ PRA ng/mL/h : <b>>555 / >416 (면역측정 / LC-MS/MS)</b>
-<br>· 알도스테론 ng/dL ÷ DRC mIU/L : <b>>2.5 / >1.8 (면역측정 / LC-MS/MS)</b>
-<br>· 알도스테론 pmol/L ÷ DRC mIU/L : <b>>70 / >52 (면역측정 / LC-MS/MS)</b></li>
+<li>직접레닌농도(DRC): <code>1 pg/mL ≈ 1.67 mIU/L</code> (=µIU/mL). PRA <code>1 ng/mL/h ≈ 8.2 mIU/L</code> DRC입니다(검사법에 따라 5–12).</li>
+<li>ARR 선별 기준 예시(Endocrine Society 2016):
+<br>· 알도스테론 ng/dL ÷ PRA ng/mL/h : <b>20–30 이상</b>
+<br>· 알도스테론 pmol/L ÷ PRA ng/mL/h : <b>≈ 550–830 이상</b>
+<br>· 알도스테론 ng/dL ÷ DRC mIU/L : <b>≈ 2.4–3.7 이상</b>
+<br>· 알도스테론 pmol/L ÷ DRC mIU/L : <b>≈ 70–100 이상</b></li>
 </ul>
 <h3>6. 반올림·유효숫자</h3>
 <ul>
-<li>표의 원 기준값은 보존하고 변환값은 유효숫자 3자리 근사값으로 표시합니다. 계산기는 최대 8자리로 표시합니다. 경계값 판정은 원 단위로 하시는 것이 안전합니다.</li>
+<li>SI 변환값은 유효숫자 3자리로 반올림했습니다. 경계값 판정은 원 단위로 하시는 것이 안전합니다.</li>
 </ul>
 </div>
 </div>
@@ -205,16 +207,16 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 <ul>
 <li><b>1 mg 덱사메타손 억제검사</b>: 익일 08시 코르티솔 ≤1.8 µg/dL (≤50 nmol/L)이면 정상 억제</li>
 <li><b>ACTH(250 µg) 자극검사</b>: 30/60분 최고 코르티솔 ≥18 µg/dL (≥500 nmol/L)이면 정상. 신세대 면역측정법·LC-MS/MS에서는 ≈14–15 µg/dL (≈400–420 nmol/L)</li>
-<li><b>인슐린 저혈당 검사</b>: 혈당 <40 mg/dL 도달 시 코르티솔 ≥18 µg/dL이면 정상, GH >5.1 µg/L이면 정상 (성인 GHD 배제)</li>
+<li><b>인슐린 저혈당 검사</b>: 혈당 <40 mg/dL 도달 시 코르티솔 ≥18 µg/dL이면 정상, GH ≥5.1 µg/L이면 정상 (성인 GHD 배제)</li>
 <li><b>마키모렐린 검사</b>: GH ≥2.8 ng/mL이면 정상</li>
-<li><b>글루카곤 자극검사(GH)</b>: GH >3 µg/L이면 정상 (BMI <25 또는 BMI 25–30 & 사전확률 높음); BMI >30 또는 BMI 25–30 & 사전확률 낮음: >1 µg/L</li>
-<li><b>OGTT GH 억제</b>: 최저치 <1 µg/L (고감도 측정법 <0.4)이면 말단비대증 평가 참고 (IGF-1·임상 소견과 함께 해석)</li>
+<li><b>글루카곤 자극검사(GH)</b>: GH ≥3 µg/L이면 정상 (BMI 25–30 & 사전확률 높음: ≥1 µg/L)</li>
+<li><b>OGTT GH 억제</b>: 최저치 <1 µg/L (고감도 측정법 <0.4)이면 말단비대증 배제</li>
 </ul>
 </div>
 <div>
 <ul>
 <li><b>ACTH 자극 17-OHP</b>: 60분 ≥1,000 ng/dL (≥30 nmol/L)이면 비고전형 CAH 시사</li>
-<li><b>생리식염수 부하검사</b>: 알도스테론 >10 ng/dL (>277 pmol/L)이면 PA 가능성 높음 (검사법·프로토콜 의존), <5이면 배제 (좌위 SIT: >6 확진)</li>
+<li><b>생리식염수 부하검사</b>: 알도스테론 >10 ng/dL (>277 pmol/L)이면 PA 확진, <5이면 배제 (좌위 SIT: >6 확진)</li>
 <li><b>카프토프릴 검사</b>: 알도스테론 억제 <30% 또는 >11 ng/dL이면 PA 시사</li>
 <li><b>IPSS</b>: 중심/말초 ACTH 비 기저 ≥2 또는 CRH/DDAVP 후 ≥3이면 뇌하수체 기원</li>
 <li><b>부신정맥채혈(AVS)</b>: 선택성 지수 ≥2 (비자극) / ≥3–5 (ACTH 자극), 편측화 지수 ≥4 (자극) / ≥2 (비자극)</li>
@@ -226,12 +228,12 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 </details>
 
 <div class="card warn">
-<b>주의</b> — 참고범위는 <b>검사법(면역측정법 vs LC-MS/MS), 시약 제조사, 인구집단, 연령·성별·월경주기·채혈 시각·자세</b>에 따라 달라집니다. 이 표는 표준 교과서와 대표 검사실의 대표값을 모은 <b>참고용</b> 자료입니다. 진료 판단은 반드시 <b>해당 검사실의 참고범위</b>로 하셔야 합니다. ‘≈’ 표시는 기관 간 편차가 큰 대략값입니다. 변환값은 근사값이며 원 기준 단위로 판정하십시오.
+<b>주의</b> — 참고범위는 <b>검사법(면역측정법 vs LC-MS/MS), 시약 제조사, 인구집단, 연령·성별·월경주기·채혈 시각·자세</b>에 따라 달라집니다. 이 표는 표준 교과서와 대표 검사실의 대표값을 모은 <b>참고용</b> 자료입니다. 진료 판단은 반드시 <b>해당 검사실의 참고범위</b>로 하셔야 합니다. ‘≈’ 표시는 기관 간 편차가 큰 대략값입니다. SI 값은 관용단위 × 변환계수로 계산한 값이며 유효숫자 3자리로 반올림했습니다.
 <div style="margin-top:8px;color:var(--ink)"><span class="tag tag-r">참고범위</span>건강인 분포의 중앙 95% — 통계적 경계이며, 범위 안이라고 질환이 배제되지는 않습니다. &nbsp; <span class="tag tag-d">판정기준</span>진단·배제·치료 결정에 쓰는 임상 기준값(지침 근거) — 연한 주황 배경으로 표시합니다.</div>
 </div>
 <div class="card small">
-<b>주요 출처</b>: Harrison's Principles of Internal Medicine 21e, Appendix (Reference Values for Laboratory Tests); Tietz Textbook of Laboratory Medicine 7e; Mayo Clinic Laboratories Test Catalog; Roche Elecsys/Cobas 시약 설명서 참고범위; Travison TG et al. JCEM 2017 (테스토스테론 조화 참고범위); Endocrine Society 임상진료지침 (PA 2025, Cushing 2008, AI 2016, 성인 GHD 2011/AACE 2019, CAH 2018); ATA 2017 임신 갑상선 지침; Fenske W et al. NEJM 2018 / Refardt et al. NEJM 2023 (코펩틴); ESC 2021 심부전 지침 (나트륨이뇨펩타이드); ICSD-3 (하이포크레틴); SIOP CNS GCT 기준.<br>
-<br><b>개정 참고문헌:</b> <a href="https://doi.org/10.1210/clinem/dgaf284">PA 2025</a> · <a href="https://doi.org/10.1093/ejendo/lvad066">MACS 2023</a> · <a href="https://doi.org/10.1093/hropen/hoae065">POI 2024</a> · <a href="https://doi.org/10.1007/s11102-023-01360-1">말단비대증 합의</a> · <a href="https://doi.org/10.4158/GL-2019-0405">GHD 2019</a><br>분자량은 PubChem 및 UniProt 기준(펩타이드는 성숙형 단량체)입니다.
+<b>주요 출처</b>: Harrison's Principles of Internal Medicine 21e, Appendix (Reference Values for Laboratory Tests); Tietz Textbook of Laboratory Medicine 7e; Mayo Clinic Laboratories Test Catalog; Roche Elecsys/Cobas 시약 설명서 참고범위; Travison TG et al. JCEM 2017 (테스토스테론 조화 참고범위); Endocrine Society 임상진료지침 (PA 2016, Cushing 2008, AI 2016, 성인 GHD 2011/AACE 2019, CAH 2018); ATA 2017 임신 갑상선 지침; Fenske W et al. NEJM 2018 / Lancet 2023 (코펩틴); ESC 2021 심부전 지침 (나트륨이뇨펩타이드); ICSD-3 (하이포크레틴); SIOP CNS GCT 기준.<br>
+분자량은 PubChem 및 UniProt 기준(펩타이드는 성숙형 단량체)입니다.
 </div>
 </main>
 
@@ -251,21 +253,21 @@ const H=[
  ['08–10시','',7.2,63],
  ['[판정] 쿠싱 — ACTH 비의존(부신성) 시사','<',0,10],
  ['[판정] 쿠싱 — ACTH 의존 시사','>',0,20],
- ['[판정] 원발성 부신기능저하 (코르티솔 저하 동반, >2×ULN; ULN 63 예시)','>',0,126]],
+ ['[판정] 원발성 부신기능저하 (코르티솔 저하 동반, >2×ULN)','>',0,126]],
  n:'쿠싱에서 10–20 pg/mL은 불확정 구간이므로 CRH/DDAVP 자극으로 감별합니다. EDTA 냉장 채혈 후 신속히 원심분리하십시오.'},
 {c:'pit',sp:'b',ko:'성장호르몬',en:'GH (somatotropin)',cu:'ng/mL',su:'µg/L',f:1,mw:22000,r:[
  ['남 (기저, 공복)','≤',0,3],
  ['여 (기저, 공복)','≤',0,8],
- ['[판정] OGTT 최저치 — 말단비대증 평가 참고 (IGF-1·임상 소견과 함께 해석)','<',0,1],
+ ['[판정] OGTT 최저치 — 말단비대증 배제','<',0,1],
  ['[판정] OGTT 최저치 — 고감도 측정법','<',0,0.4],
  ['[판정] ITT 최고치 — 성인 GHD 배제','>',0,5.1],
- ['[판정] 글루카곤 자극 최고치 — 정상 (BMI <25 또는 25–30, 사전확률 높음)','>',3,0],
- ['[판정] 글루카곤 자극 최고치 — 정상 (BMI 25–30, 사전확률 낮음 / BMI >30)','>',1,0],
+ ['[판정] 글루카곤 자극 최고치 — 정상 (BMI <25)','≥',3,0],
+ ['[판정] 글루카곤 자극 최고치 — 정상 (BMI 25–30, 사전확률 높음 / BMI >30)','≥',1,0],
  ['[판정] 마키모렐린 최고치 — 정상','≥',2.8,0]],
  n:'박동성 분비 때문에 기저 단회 측정은 진단가치가 낮습니다. 몰 변환: 1 ng/mL ≈ 45.5 pmol/L (22 kDa).'},
 {c:'pit',sp:'b',ko:'인슐린유사성장인자-1',en:'IGF-1 (somatomedin C)',cu:'ng/mL',su:'nmol/L',f:0.1307,mw:7649,r:[
  ['20–30세','≈',115,355],['31–40세','≈',100,300],['41–50세','≈',85,260],['51–60세','≈',70,230],['61–70세','≈',60,210],['>70세','≈',50,190]],
- n:'<b>판정은 절대값이 아니라 연령·성별 ULN 대비 배수 또는 SDS로 합니다.</b> 전형적 임상 소견에서 IGF-1 >1.3×ULN이면 진단을 지지합니다(2024 합의). 경계값은 동일 검사법으로 반복하고 필요시 OGTT를 고려합니다. 치료 목표: 연령 정상범위 내(≤1.0×ULN). 성인 GHD에서는 IGF-1이 정상이어도 GHD를 배제할 수 없습니다. 간질환·영양불량·경구 에스트로겐에서 감소합니다.'},
+ n:'<b>판정은 절대값이 아니라 연령·성별 ULN 대비 배수 또는 SDS로 합니다.</b> 말단비대증 진단: 연령 ULN 초과. 치료 목표: 연령 정상범위 내(≤1.0×ULN). 성인 GHD에서는 IGF-1이 정상이어도 GHD를 배제할 수 없습니다. 간질환·영양불량·경구 에스트로겐에서 감소합니다.'},
 {c:'pit',sp:'b',ko:'IGF 결합단백-3',en:'IGFBP-3',cu:'µg/mL',su:'mg/L',f:1,r:[['성인','≈',3.4,7.8]],n:'연령 의존.'},
 {c:'pit',sp:'b',ko:'프로락틴',en:'Prolactin (PRL)',cu:'ng/mL',su:'mIU/L',f:21.2,r:[
  ['남','',4.0,15.2],
@@ -280,7 +282,7 @@ const H=[
  n:'Roche Elecsys 기준. 판정은 성호르몬과 함께 합니다: 낮은 T/E2 + LH 상승이면 원발성, 낮거나 부적절하게 정상이면 이차성. PCOS에서는 LH/FSH 비가 흔히 >2이지만 진단 기준은 아닙니다.'},
 {c:'pit',sp:'b',ko:'난포자극호르몬',en:'FSH',cu:'mIU/mL',su:'IU/L',f:1,r:[
  ['남','',1.5,12.4],['여 난포기','',3.5,12.5],['여 배란기','',4.7,21.5],['여 황체기','',1.7,7.7],['폐경 후','',25.8,134.8],
- ['[판정] 조기난소부전 (ESHRE 2024; 40세 미만, 월경 이상 ≥4개월; 불확실하면 4–6주 후 반복)','>',0,25]],
+ ['[판정] 조기난소부전 (ESHRE 2024; 4주 이상 간격 2회, 무월경 동반)','>',0,25]],
  n:'Roche Elecsys 기준. 45세 이상 여성의 폐경 진단은 임상적으로 하며 FSH는 필수가 아닙니다.'},
 {c:'pit',sp:'b',ko:'항이뇨호르몬 (바소프레신)',en:'ADH / AVP',cu:'pg/mL',su:'pmol/L',f:0.9225,mw:1084,r:[['정상 수분 상태','≤',0,4.7]],n:'혈장 삼투압과 함께 해석합니다. 불안정하고 혈소판에 결합해 측정이 어려우므로 코펩틴을 대체 지표로 씁니다.'},
 {c:'pit',sp:'b',ko:'코펩틴',en:'Copeptin (CT-proAVP)',cu:'pmol/L',su:'pmol/L',f:1,r:[
@@ -290,7 +292,7 @@ const H=[
  ['[판정] 고장성 식염수 후(Na ≥150) — 중추성 AVP 결핍','≤',0,4.9],
  ['[판정] 아르기닌 60분 — 일차성 다음증','>',0,3.8],
  ['[판정] 아르기닌 60분 — 중추성 AVP 결핍','≤',0,3.8]],
- n:'Fenske NEJM 2018; Refardt NEJM 2023. 아르기닌 3.8 기준은 고장성 식염수 검사보다 정확도가 낮습니다. 경계값은 확정하지 말고 추가 평가합니다. 고장성 식염수 검사는 전문 감독 및 빈번한 Na 측정이 필요합니다.'},
+ n:'Fenske NEJM 2018, Lancet 2023.'},
 {c:'pit',sp:'b',ko:'옥시토신',en:'Oxytocin',cu:'pg/mL',su:'pmol/L',f:0.993,mw:1007,r:[['성인 (연구용)','≈',1,10]],n:'표준화된 임상 측정법이 없습니다. 추출 여부에 따라 수십 배 차이가 납니다. 판정 기준 없음.'},
 // ── 갑상선
 {c:'thy',sp:'b',ko:'유리 티록신',en:'Free T4',cu:'ng/dL',su:'pmol/L',f:12.87,mw:776.87,r:[['성인','',0.93,1.7]],n:'임신 시에는 삼분기별 범위를 쓰십시오(면역측정법은 임신 후반 저평가). TSH와 짝지어 판정합니다. 비오틴 간섭에 주의.'},
@@ -314,10 +316,10 @@ const H=[
 {c:'thy',sp:'o',ko:'세침흡인 세척액 Tg',en:'FNA washout Tg (림프절)',cu:'ng/mL',su:'µg/L',f:1,r:[['[판정] 전이 시사 (흔한 기준)','>',0,1]],n:'기준이 다양합니다(>1, >10 ng/mL 또는 혈청 Tg 초과).'},
 {c:'thy',sp:'o',ko:'세침흡인 세척액 칼시토닌',en:'FNA washout calcitonin',cu:'pg/mL',su:'pmol/L',f:0.2926,mw:3418,r:[['[판정] 수질암 시사','>',0,39.6]],n:'기관별 기준이 다릅니다.'},
 // ── 부갑상선·골대사
-{c:'bone',sp:'b',ko:'부갑상선호르몬 (intact)',en:'Intact PTH (2세대; 절편 교차반응)',cu:'pg/mL',su:'pmol/L',f:0.1061,mw:9425,r:[
+{c:'bone',sp:'b',ko:'부갑상선호르몬 (intact)',en:'Intact PTH (1-84)',cu:'pg/mL',su:'pmol/L',f:0.1061,mw:9425,r:[
  ['성인','',15,65],
- ['[판정] 투석 CKD G5D 목표 (KDIGO 2017, 측정법 ULN의 2–9배; ULN 65 예시)','≈',130,585]],
- n:'<b>원발성 부갑상선기능항진은 절대값보다 칼슘과 짝지어 판정합니다.</b> 고칼슘혈증에서 PTH가 억제되지 않고 정상범위에 있어도 진단 가능합니다. 비타민 D 결핍(<20–30 ng/mL)이 있으면 먼저 교정하십시오. 2세대/3세대 측정법 간 차이가 있으며 EDTA 혈장이 더 안정적입니다.'},
+ ['[판정] 투석 CKD G5D 목표 (KDIGO 2017, 측정법 ULN의 2–9배)','≈',130,585]],
+ n:'<b>원발성 부갑상선기능항진은 절대값보다 칼슘과 짝지어 판정합니다.</b> 고칼슘혈증에서 PTH가 정상 상단 이상(부적절하게 정상)이어도 진단 가능합니다. 비타민 D 결핍(<20–30 ng/mL)이 있으면 먼저 교정하십시오. 2세대/3세대 측정법 간 차이가 있으며 EDTA 혈장이 더 안정적입니다.'},
 {c:'bone',sp:'b',ko:'부갑상선호르몬 관련 펩타이드',en:'PTHrP',cu:'pmol/L',su:'pmol/L',f:1,r:[['성인','≤',0,4.2]],n:'Mayo 기준. 고칼슘혈증 + PTH 억제 + PTHrP 상승이면 악성 고칼슘혈증(HHM)입니다.'},
 {c:'bone',sp:'b',ko:'25-히드록시비타민 D',en:'25(OH)D',cu:'ng/mL',su:'nmol/L',f:2.496,mw:400.6,r:[
  ['[판정] 결핍','<',0,20],
@@ -345,13 +347,13 @@ const H=[
  ['[판정] ACTH 자극 최고치 — 정상 (구세대 면역측정법)','≥',18,0],
  ['[판정] ACTH 자극 최고치 — 정상 (신세대/LC-MS/MS)','≈≥',14.5,0],
  ['[판정] 1 mg DST 익일 08시 — 정상 억제','≤',0,1.8],
- ['[판정] 1 mg DST — MACS (부신우연종, 명백한 쿠싱 소견 없음; ESE 2023)','>',0,1.8],
+ ['[판정] 1 mg DST — 자율성 코르티솔 분비 (ESE 2023)','>',0,5],
  ['[판정] 자정 혈청 (수면 중) — 쿠싱 시사','>',0,1.8]],
- n:'<b>참고범위 하한(≈6)은 통계적 경계일 뿐 부신기능저하를 배제하는 값이 아닙니다.</b> 건강인과 부신기능저하 환자의 분포가 3–15 µg/dL에서 겹칩니다. GC 유발 AI(ESE/ES 2024): <5이면 GC 유지, 5–10이면 유지 후 재검, >10이면 감량 진행. DST >1.8은 명백한 쿠싱 소견이 없는 부신우연종에서 MACS에 해당합니다. ACTH 비의존성 및 간섭 요인을 확인하고 필요시 DST를 반복합니다. 경구 에스트로겐·임신(CBG↑)에서는 총 코르티솔이 높아 해석에 주의하십시오. 구세대 면역측정법 참고범위는 ≈5–23 µg/dL입니다.'},
+ n:'<b>참고범위 하한(≈6)은 통계적 경계일 뿐 부신기능저하를 배제하는 값이 아닙니다.</b> 건강인과 부신기능저하 환자의 분포가 3–15 µg/dL에서 겹칩니다. GC 유발 AI(ESE/ES 2024): <5이면 GC 유지, 5–10이면 유지 후 재검, >10이면 감량 진행. 1 mg DST 1.8–5는 가능한 자율성 분비입니다. 경구 에스트로겐·임신(CBG↑)에서는 총 코르티솔이 높아 해석에 주의하십시오. 구세대 면역측정법 참고범위는 ≈5–23 µg/dL입니다.'},
 {c:'adr',sp:'s',ko:'코르티솔 (타액, 심야 23시)',en:'Late-night salivary cortisol',cu:'ng/dL',su:'nmol/L',f:0.02759,mw:362.46,r:[
  ['LC-MS/MS (참고 상한)','<',0,100],
  ['면역측정법 (예: Roche, 참고 상한)','≈<',0,250],
- ['[판정] 쿠싱 선별 양성 예시 — LC-MS/MS ULN 100, 반복 검사','>',0,100]],
+ ['[판정] 쿠싱 시사 — 검사실 상한 초과, 2회 이상','>',0,100]],
  n:'측정법에 따라 기준이 크게 다르므로 검사실 상한을 기준으로 판정하십시오. 교대근무자에서는 부적합합니다. 감초·흡연·잇몸 출혈에 주의.'},
 {c:'adr',sp:'s',ko:'코르티솔 (타액, 아침 07–09시)',en:'Morning salivary cortisol',cu:'ng/dL',su:'nmol/L',f:0.02759,mw:362.46,r:[['LC-MS/MS','≈',100,750]],n:''},
 {c:'adr',sp:'u',ko:'24시간 소변 유리 코르티솔',en:'Urinary free cortisol (UFC)',cu:'µg/24h',su:'nmol/24h',f:2.759,mw:362.46,r:[
@@ -361,26 +363,26 @@ const H=[
 {c:'adr',sp:'b',ko:'알도스테론',en:'Aldosterone',cu:'ng/dL',su:'pmol/L',f:27.75,mw:360.4,r:[
  ['앙와위 (정상 Na 섭취)','',3,16],
  ['기립/좌위','',4,31],
- ['[판정] PA 선별 조건 (면역측정, 레닌 억제 및 ARR 상승 동반)','≥',10,0],['[판정] PA 선별 조건 (LC-MS/MS, 레닌 억제 및 ARR 상승 동반)','≥',7.5,0],
- ['[판정] 저칼륨/저항성 고혈압 + 현저한 레닌 억제 + 높은 알도스테론 → 억제검사 생략 고려 (면역측정 예시)','>',0,20],
- ['[판정] 생리식염수 부하 후 — PA 가능성 높음 (검사법·프로토콜 의존) (앙와위)','>',0,10],
- ['[판정] 생리식염수 부하 후 — PA 가능성 낮음 (완전 배제 아님)','<',0,5],
- ['[판정] 좌위 생리식염수 부하 후 — PA 가능성 높음 (검사법·프로토콜 의존)','>',0,6],
+ ['[판정] PA 선별 양성 조건 (ARR 상승과 함께, 흔한 기준)','≥',10,0],
+ ['[판정] 자발 저칼륨 + 레닌 억제 + 알도스테론 >20 → 확진검사 생략 가능','>',0,20],
+ ['[판정] 생리식염수 부하 후 — PA 확진 (앙와위)','>',0,10],
+ ['[판정] 생리식염수 부하 후 — PA 배제','<',0,5],
+ ['[판정] 좌위 생리식염수 부하 후 — PA 확진','>',0,6],
  ['[판정] 카프토프릴 후 — PA 시사','>',0,11]],
- n:'ARR 단위별 기준은 하단 변환 원리 5번을 참조하십시오. 면역측정법 기준이며 LC-MS/MS는 ≈30% 낮습니다. 저칼륨은 교정 후 측정하십시오. 2025 ES: 억제검사는 수술 희망 및 중간 사전확률에서 선택적으로 시행합니다. 현저한 레닌 억제(PRA <0.2 또는 DRC <2)와 알도스테론 >20(면역측정) 또는 >15(LC-MS/MS)인 저칼륨/저항성 고혈압에서는 생략을 고려합니다.'},
+ n:'ARR 단위별 기준은 하단 변환 원리 5번을 참조하십시오. 면역측정법 기준이며 LC-MS/MS는 ≈30% 낮습니다. 저칼륨은 교정 후 측정하십시오.'},
 {c:'adr',sp:'b',ko:'혈장 레닌 활성도',en:'Plasma renin activity (PRA)',cu:'ng/mL/h',su:'ng/(L·s)',f:0.2778,r:[
  ['기립 (정상 Na)','',0.6,4.3],
  ['앙와위','≈',0.2,1.6],
- ['[판정] 레닌 억제 (PA 선별 시)','≤',0,1]],
- n:'1 ng/mL/h = 1 µg/L/h. 약물 영향: ACEi·ARB·이뇨제는 상승, β차단제는 감소. ARR 계산 시 검사실 정량한계와 검증된 기준을 사용하며 임의로 PRA를 대체하지 않습니다.'},
+ ['[판정] 레닌 억제 (PA 선별 시)','<',0,1]],
+ n:'1 ng/mL/h = 1 µg/L/h. 약물 영향: ACEi·ARB·이뇨제는 상승, β차단제는 감소. ARR 계산 시 PRA 하한을 0.5–1로 대체하는 것이 관례입니다.'},
 {c:'adr',sp:'b',ko:'직접 레닌 농도',en:'Direct renin concentration (DRC)',cu:'pg/mL',su:'mIU/L',f:1.67,r:[
  ['기립','≈',2.6,27.6],
  ['앙와위','≈',1.7,23.9],
- ['[판정] 레닌 억제 (PA 선별 시)','≤',0,8.2,'s']],
- n:'mIU/L = µIU/mL. 계수 1.67은 근사치이며, 대표 범위는 mIU/L 기준 기립 4.4–46.1, 앙와위 2.8–39.9입니다(Liaison). 2025 ES 선별 기준 DRC ≤8.2 mIU/L; 검사법별 기준 우선.'},
+ ['[판정] 레닌 억제 (PA 선별 시)','≈<',0,6]],
+ n:'mIU/L = µIU/mL. 계수 1.67은 근사치이며, 대표 범위는 mIU/L 기준 기립 4.4–46.1, 앙와위 2.8–39.9입니다(Liaison). 레닌 억제 기준은 대략 <8–10 mIU/L입니다.'},
 {c:'adr',sp:'u',ko:'24시간 소변 알도스테론',en:'Urinary aldosterone',cu:'µg/24h',su:'nmol/24h',f:2.775,mw:360.4,r:[
  ['정상 Na 섭취','',2,20],
- ['[판정] 경구 Na 부하 후 PA 가능성 높음 (검사법·프로토콜 의존) (UNa >200 mEq/일)','>',0,12]],
+ ['[판정] 경구 Na 부하 후 PA 확진 (UNa >200 mEq/일)','>',0,12]],
  n:'18-글루쿠로니드 측정법이 많습니다. Mayo 기준은 >12, Cleveland Clinic 기준은 >14입니다.'},
 {c:'adr',sp:'b',ko:'DHEA-황산염',en:'DHEA-S',cu:'µg/dL',su:'µmol/L',f:0.02714,mw:368.5,r:[
  ['남 20–29세','',280,640],['남 30–39세','',120,520],['남 40–49세','',95,530],['남 50–59세','',70,310],['남 60–69세','',42,290],['남 ≥70세','',28,175],
@@ -443,12 +445,14 @@ const H=[
 {c:'gon',sp:'b',ko:'에스트론',en:'Estrone (E1)',cu:'pg/mL',su:'pmol/L',f:3.698,mw:270.4,r:[['남','≈',10,60],['여 폐경 전','≈',17,200],['폐경 후','≈',7,40]],n:''},
 {c:'gon',sp:'b',ko:'프로게스테론',en:'Progesterone',cu:'ng/mL',su:'nmol/L',f:3.180,mw:314.5,r:[
  ['남','',0.2,1.4],['여 난포기','',0.2,1.5],['여 황체기','',1.7,27],['폐경 후','<',0,0.2],
- ['[판정] 중기 황체기(21일째) — 배란 확인','>',0,3]],
- n:'채혈 시점은 다음 월경 예정일 7일 전이 적절합니다. 단일 프로게스테론으로 황체기능의 충분성을 판단할 수 없습니다.'},
+ ['[판정] 중기 황체기(21일째) — 배란 확인','>',0,3],
+ ['[판정] 중기 황체기 — 충분한 황체기능 (흔한 기준)','>',0,10]],
+ n:'채혈 시점은 다음 월경 예정일 7일 전이 적절합니다.'},
 {c:'gon',sp:'b',ko:'항뮐러관호르몬',en:'AMH',cu:'ng/mL',su:'pmol/L',f:7.14,r:[
  ['여 가임기 (일반적 정상 난소예비능)','≈',1.0,4.0],
  ['남','≈',1.4,14.8],
- ['[판정] 난소예비능 저하 (Bologna 기준)','≈<',0,1.1]],
+ ['[판정] 난소예비능 저하 (Bologna 기준)','≈<',0,1.1],
+ ['[판정] PCOM 대체 지표 (2023 국제 PCOS 지침, 검사법 의존)','≈>',0,3.2]],
  n:'연령에 따라 감소합니다. 2023 PCOS 지침은 성인에서 초음파 대신 AMH 사용을 허용하지만, 단일 보편 기준값은 제시하지 않습니다. 검사법 간 차이가 큽니다(Gen II vs Elecsys).'},
 {c:'gon',sp:'b',ko:'인히빈 B',en:'Inhibin B',cu:'pg/mL',su:'ng/L',f:1,r:[['남','≈',25,325],['여 난포기 초기','≈',10,200]],n:'남성 세르톨리 세포 기능(무정자증에서 저하), 과립막세포종 추적 표지자.'},
 // ── 임신·태반
@@ -458,8 +462,8 @@ const H=[
  ['임신 3주','',5,50],['임신 4주','',5,426],['임신 5주','',18,7340],['임신 6주','',1080,56500],['임신 7–8주','',7650,229000],['임신 9–12주','',25700,288000],['임신 13–16주','',13300,254000],['임신 17–24주','',4060,165400],['임신 25–40주','',3640,117000],
  ['[판정] 임신 음성','<',0,5],
  ['[판정] 임신 양성','>',0,25],
- ['[판정] 질식초음파 판별 구역 참고값 — 단독 진단 불가','≈',1500,3500]],
- n:'임신 주수는 최종 월경일 기준입니다. 5–25는 불확정이므로 48시간 후 재검하십시오. 48시간 변화는 초기 농도에 따라 다릅니다. 임신낭 미확인만으로 자궁외임신이나 비정상 임신을 확진하지 말고 연속 hCG 및 초음파로 평가합니다. 이성 항체·hook 효과에 주의.'},
+ ['[판정] 판별 구역 — 질식초음파로 자궁내 임신낭이 보여야 함','≈',1500,3500]],
+ n:'임신 주수는 최종 월경일 기준입니다. 5–25는 불확정이므로 48시간 후 재검하십시오. 정상 임신 초기에는 48시간에 ≥35–50% 상승합니다. 이성 항체·hook 효과에 주의.'},
 {c:'preg',sp:'u',ko:'소변 hCG (정성)',en:'Urine hCG',cu:'mIU/mL',su:'IU/L',f:1,r:[['[판정] 검출 한계 (대부분 키트)','≥',20,0]],n:'희석뇨에서 위음성이 생길 수 있습니다.'},
 {c:'preg',sp:'o',ko:'뇌척수액 β-hCG',en:'CSF β-hCG',cu:'mIU/mL',su:'IU/L',f:1,r:[['[판정] 분비성 GCT 기준 (SIOP, 혈청 또는 CSF)','>',0,50]],n:'AFP >25 ng/mL 그리고/또는 hCG >50 IU/L이면 비배아종성 GCT로 분류합니다.'},
 // ── 췌장·위장관·신경내분비
@@ -472,7 +476,7 @@ const H=[
  ['[판정] 저혈당(<55 mg/dL) 시 — 내인성 인슐린 분비','≥',0.6,0],
  ['[판정] 당뇨 분류 — 중증 결핍, 1형 시사 (무작위/자극)','<',0,0.6],
  ['[판정] 당뇨 분류 — 2형 가능성 높음 (무작위)','>',0,1.8]],
- n:'0.6–1.8 ng/mL (0.2–0.6 nmol/L)은 중간 구간입니다. 신부전에서는 위상승합니다. 당뇨 분류 기준은 진단 3년 이후 분류가 불확실할 때 식후 5시간 이내 무작위 검체와 동시 혈당을 해석합니다. 저혈당 또는 공복이면 필요시 반복합니다(ADA/EASD 2021 1형 합의).'},
+ n:'0.6–1.8 ng/mL (0.2–0.6 nmol/L)은 중간 구간입니다. 신부전에서는 위상승합니다. 당뇨 분류 기준은 진단 3년 이후, 동시 혈당 >144 mg/dL일 때 적용합니다(ADA/EASD 2021 1형 합의).'},
 {c:'panc',sp:'b',ko:'프로인슐린',en:'Proinsulin',cu:'pmol/L',su:'pmol/L',f:1,r:[
  ['공복','≤',0,18.8],
  ['[판정] 저혈당(<55 mg/dL) 시 — 인슐린종 시사','≥',5,0]],
@@ -484,7 +488,7 @@ const H=[
 {c:'panc',sp:'b',ko:'가스트린',en:'Gastrin',cu:'pg/mL',su:'pmol/L',f:0.4766,mw:2098,r:[
  ['공복','<',0,100],
  ['[판정] ZES 진단 (위산 pH <2 동반, 10×ULN)','>',0,1000]],
- n:'그 사이 구간은 세크레틴 자극검사를 합니다(≥120 pg/mL 상승이면 양성). PPI(ZES 의심 시 임의 중단 금지; 전문의 감독하 위산 평가), 위축성 위염, H. pylori, 신부전에서 상승합니다.'},
+ n:'그 사이 구간은 세크레틴 자극검사를 합니다(≥120 pg/mL 상승이면 양성). PPI(1주 이상 중단 권장), 위축성 위염, H. pylori, 신부전에서 상승합니다.'},
 {c:'panc',sp:'b',ko:'혈관활성장펩타이드',en:'VIP',cu:'pg/mL',su:'pmol/L',f:0.3007,mw:3326,r:[
  ['공복','<',0,75],
  ['[판정] VIPoma 시사 (분비성 설사 동반)','>',0,200]],
@@ -497,7 +501,7 @@ const H=[
  ['성인','',2,9],
  ['[판정] 카르시노이드 증후군 강하게 시사','>',0,25]],
  n:'바나나·토마토·호두·아보카도·키위·파인애플 등을 검사 72시간 전부터 제한하십시오. 혈장 5-HIAA로 대체할 수 있습니다.'},
-{c:'panc',sp:'b',ko:'GLP-1 / GIP / 그렐린 (연구용)',en:'GLP-1, GIP, ghrelin',cu:'pmol/L',su:'pmol/L',f:1,r:[['연구용 — 공통 참고범위 없음','NA',0,0]],n:'임상 표준 참고범위와 판정 기준이 없습니다. 측정법(total/active)에 따라 다르며 DPP-4 억제제 처리 채혈이 필요합니다.'},
+{c:'panc',sp:'b',ko:'GLP-1 / GIP / 그렐린',en:'GLP-1, GIP, ghrelin',cu:'pmol/L',su:'pmol/L',f:1,r:[['공복 (연구용)','≈',5,20]],n:'임상 표준 참고범위와 판정 기준이 없습니다. 측정법(total/active)에 따라 다르며 DPP-4 억제제 처리 채혈이 필요합니다.'},
 // ── 기타
 {c:'oth',sp:'b',ko:'에리트로포이에틴',en:'Erythropoietin (EPO)',cu:'mIU/mL',su:'IU/L',f:1,r:[['성인','≈',4,27]],n:'빈혈 정도와 함께 해석합니다. 진성다혈증에서는 낮고(WHO 부기준: 정상 하한 미만), 이차성 적혈구증가증에서는 높습니다.'},
 {c:'oth',sp:'b',ko:'B형 나트륨이뇨펩타이드',en:'BNP',cu:'pg/mL',su:'pmol/L',f:0.2887,mw:3464,r:[
@@ -517,16 +521,16 @@ const H=[
 {c:'oth',sp:'o',ko:'뇌척수액 하이포크레틴-1 (오렉신-A)',en:'CSF hypocretin-1 (orexin-A)',cu:'pg/mL',su:'pmol/L',f:0.281,mw:3561,r:[
  ['정상','>',0,200],
  ['[판정] 기면증 1형 (ICSD-3)','≤',0,110]],
- n:'110–200 pg/mL은 중간값입니다. 동일 표준화 검사에서 정상 대조군 평균의 1/3 이하도 진단 기준입니다.'},
+ n:'110–200 pg/mL은 중간값입니다.'},
 {c:'oth',sp:'o',ko:'부갑상선 세침흡인 세척액 PTH',en:'FNA washout PTH',cu:'pg/mL',su:'pmol/L',f:0.1061,mw:9425,r:[['[판정] 부갑상선 조직 시사','>',0,100]],n:'혈청 PTH보다 높으면 부갑상선 조직을 시사합니다. 기준이 다양합니다.'}
 ];
 
-const fmt=(x,n=3)=>Number.isFinite(x)?Number(x.toPrecision(n)).toLocaleString('en-US',{maximumSignificantDigits:n}):'범위 초과'; const exact=x=>x.toLocaleString('en-US',{maximumSignificantDigits:15});
+const fmt=x=>{if(x===0)return'0';const a=Math.abs(x);let s;if(a>=1000)s=Math.round(x).toLocaleString('en-US');else s=String(parseFloat(x.toPrecision(3)));return s;};
 function rng(row,h,which){const[cond,op,lo,hi,base]=row;const f=h.f;const toC=v=>base==='s'?v/f:v;const toS=v=>base==='s'?v:v*f;const g=which==='c'?toC:toS;const u=which==='c'?h.cu:h.su;
- if(op==='NA')return '—'; const original=(base==='s'?which==='s':which==='c'); const show=v=>original?exact(v):fmt(v); const approx=op.startsWith('≈')||(!original&&f!==1)?'≈ ':'';const o=op.replace('≈','');
- if(o==='')return approx+show(g(lo))+' – '+show(g(hi))+' '+u;
- if(o==='<'||o==='≤')return approx+o+' '+show(g(hi))+' '+u;
- return approx+o+' '+show(g(lo!==0?lo:hi))+' '+u;}
+ const approx=op.startsWith('≈')?'≈ ':'';const o=op.replace('≈','');
+ if(o==='')return approx+fmt(g(lo))+' – '+fmt(g(hi))+' '+u;
+ if(o==='<'||o==='≤')return approx+o+' '+fmt(g(hi))+' '+u;
+ return approx+o+' '+fmt(g(lo!==0?lo:hi))+' '+u;}
 function convTxt(h){if(h.f===1&&h.cu===h.su)return'동일 단위 (변환 불필요)';if(h.f===1)return`1 ${h.cu} = 1 ${h.su}`;
  return `× ${fmtF(h.f)} → ${h.su}<br>× ${fmtF(1/h.f)} → ${h.cu}`+(h.mw?`<br><span class="note">MW ${h.mw.toLocaleString()}</span>`:'');}
 const fmtF=x=>String(parseFloat(x.toPrecision(4)));
@@ -537,18 +541,21 @@ const st=document.getElementById('specTabs'),tree=document.getElementById('tree'
 const q=document.getElementById('q');q.oninput=()=>{SEL=-1;CA='all';draw();};
 const md=document.getElementById('modes');[...md.children].forEach(b=>b.onclick=()=>{MODE=b.dataset.m;[...md.children].forEach(x=>x.classList.toggle('on',x===b));draw();});
 const isDec=r=>r[0].startsWith('[판정]');
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[µμ]/g,'u').replace(/[\s–—-]/g,'').replace(/코티솔/g,'코르티솔');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPEN=new Set();
 function pick(ca,sel){CA=ca;SEL=sel;draw();document.querySelector('.tblwrap').scrollTop=0;}
 
-function draw(){const s=norm(q.value);const filt=!s;st.style.opacity=filt?1:.45;
+function togCat(c){if(CA===c&&SEL<0&&OPEN.has(c)){OPEN.delete(c);draw();return;}OPEN.add(c);pick(c,-1);}
+function draw(){const s=q.value.trim().toLowerCase();const filt=!s;st.style.opacity=filt?1:.45;
  /* 1) 좌측: 검체·검색·표시모드로 거른 호르몬 목록 */
  const V=[];H.forEach((h,i)=>{if(filt&&SP!=='all'&&h.sp!==SP)return;
-  const hay=norm([h.ko,h.en,h.cu,h.su,h.n,CATS[h.c],...h.r.map(r=>r[0]),h.en==='Free T4'?'FT4':h.en==='Free T3'?'FT3':''].join(' '));if(s&&!hay.includes(s))return;
+  const hay=(h.ko+' '+h.en+' '+h.cu+' '+h.su+' '+h.n+' '+CATS[h.c]).toLowerCase();if(s&&!hay.includes(s))return;
   const rows=h.r.filter(r=>MODE==='all'||(MODE==='dec')===isDec(r));if(rows.length)V.push({h,i,rows});});
- if(SEL>=0&&!V.some(v=>v.i===SEL)){SEL=-1;CA='all';} if(CA!=='all'&&!V.some(v=>v.h.c===CA))CA='all'; let th=`<div class="ti all ${CA==='all'&&SEL<0?'on':''}" onclick="pick('all',-1)">전체 보기 <span>${V.length}</span></div>`;
+ let th=`<div class="ti all ${CA==='all'&&SEL<0?'on':''}" onclick="pick('all',-1)">전체 보기 <span>${V.length}</span></div>`;
  Object.keys(CATS).forEach(c=>{const g=V.filter(v=>v.h.c===c);if(!g.length)return;
-  th+=`<div class="tc ${CA===c&&SEL<0?'on':''}" onclick="pick('${c}',-1)">${CATS[c]} <span>${g.length}</span></div>`;
-  g.forEach(v=>{th+=`<div class="th ${SEL===v.i?'on':''}" onclick="pick('${c}',${v.i})" title="${esc(v.h.en)}">${v.h.ko}<i class="dot ${SPEC[v.h.sp][1]}"></i></div>`;});});
+  const op=OPEN.has(c)||!filt;
+  th+=`<div class="tc ${CA===c&&SEL<0?'on':''}" onclick="togCat('${c}')"><b class="chev">${op?'▾':'▸'}</b>${CATS[c]} <span>${g.length}</span></div>`;
+  if(op)g.forEach(v=>{th+=`<div class="th ${SEL===v.i?'on':''}" onclick="pick('${c}',${v.i})" title="${esc(v.h.en)}">${v.h.ko}<i class="dot ${SPEC[v.h.sp][1]}"></i></div>`;});});
  tree.innerHTML=V.length?th:'<div class="note" style="padding:8px">검색 결과 없음</div>';
  document.getElementById('cnt').textContent=V.length+(filt?'':' · 전체 검색');
  /* 2) 우측: 선택 범위의 값 표 */
@@ -558,8 +565,8 @@ function draw(){const s=norm(q.value);const filt=!s;st.style.opacity=filt?1:.45;
  R.forEach(({h,rows})=>{
   if(h.c!==lastCat){html+=`<tr><td colspan="5" style="background:#14365e;color:#fff;font-weight:600">${CATS[h.c]}</td></tr>`;lastCat=h.c;}
   html+=`<tr class="hrow"><td colspan="5">${h.ko} <span class="en">${h.en}</span><span class="badge ${SPEC[h.sp][1]}">${SPEC[h.sp][0]}</span></td></tr>`;
-  rows.forEach((r,i)=>{const d=isDec(r);const lab=(d?'<span class="tag tag-d">판정</span>':'<span class="tag tag-r">참고</span>')+esc(r[0].replace('[판정] ',''));
-   html+=`<tr class="${d?'dec':''}"><td>${lab}</td><td class="num">${esc(rng(r,h,'c'))}</td><td class="num">${esc(rng(r,h,'s'))}</td>${i===0?`<td class="conv" rowspan="${rows.length}">${convTxt(h)}</td><td class="note" rowspan="${rows.length}">${h.n||''}</td>`:''}</tr>`;});
+  rows.forEach((r,i)=>{const d=isDec(r);const lab=(d?'<span class="tag tag-d">판정</span>':'<span class="tag tag-r">참고</span>')+r[0].replace('[판정] ','');
+   html+=`<tr class="${d?'dec':''}"><td>${lab}</td><td class="num">${rng(r,h,'c')}</td><td class="num">${rng(r,h,'s')}</td>${i===0?`<td class="conv" rowspan="${rows.length}">${convTxt(h)}</td><td class="note" rowspan="${rows.length}">${h.n||''}</td>`:''}</tr>`;});
  });
  document.querySelector('#tbl tbody').innerHTML=html||'<tr><td colspan="5" class="note">해당 항목 없음</td></tr>';}
 draw();
@@ -567,9 +574,9 @@ draw();
 const cvH=document.getElementById('cvH'),cvV=document.getElementById('cvV'),cvD=document.getElementById('cvD'),cvO=document.getElementById('cvO'),cvF=document.getElementById('cvF');
 H.forEach((h,i)=>{if(h.f===1&&h.cu===h.su)return;const o=document.createElement('option');o.value=i;o.textContent=`${h.ko} (${h.en}) [${SPEC[h.sp][0]}] ${h.cu} ↔ ${h.su}`;cvH.appendChild(o);});
 function cv(){const h=H[cvH.value];const v=parseFloat(cvV.value);cvF.textContent=`공식: ${h.cu} × ${fmtF(h.f)} = ${h.su}  |  ${h.su} × ${fmtF(1/h.f)} = ${h.cu}`+(h.mw?`  |  MW ${h.mw}`:'');
- if(cvV.value===''){cvO.textContent='—';return;} if(!Number.isFinite(v)||v<0){cvO.textContent='0 이상의 유한값 입력';return;} const result=cvD.value==='c2s'?v*h.f:v/h.f; if(!Number.isFinite(result)){cvO.textContent='변환 범위 초과';return;}
- cvO.textContent=cvD.value==='c2s'?`${v} ${h.cu} = ${fmt(v*h.f,8)} ${h.su}`:`${v} ${h.su} = ${fmt(v/h.f,8)} ${h.cu}`;}
-cvH.onchange=()=>{cvV.value="";cv();}; [cvV,cvD].forEach(e=>e.oninput=cv);cv();
+ if(isNaN(v)){cvO.textContent='—';return;}
+ cvO.textContent=cvD.value==='c2s'?`${v} ${h.cu} = ${fmt(v*h.f)} ${h.su}`:`${v} ${h.su} = ${fmt(v/h.f)} ${h.cu}`;}
+[cvH,cvV,cvD].forEach(e=>e.oninput=cv);cv();
 </script>
 </body>
 </html>
