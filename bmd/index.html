@@ -134,6 +134,9 @@ table.bmd tr.cand td{background:var(--wnb)}
 .mb{font:inherit;font-size:.74rem;font-weight:700;padding:2px 8px;min-height:28px;border-radius:6px;border:1.5px solid var(--wn);background:var(--sf);color:var(--wn);cursor:pointer}
 .mb[data-v=diff]{border-color:var(--bd);color:var(--bd)}
 .mb:hover{filter:brightness(.95)}
+.pt{margin:10px 0 12px;padding:8px 11px;border-radius:8px;background:var(--sf);border:1px dashed var(--ln);font-size:.86rem;line-height:1.55;color:var(--ink)}
+.verdict .alt{margin-top:8px;padding:6px 9px;border-radius:7px;background:var(--wnb);color:var(--ink);font-weight:600}
+.pt b{display:block;font-size:.76rem;color:var(--mu,#667);margin-bottom:2px}
 table.bmd select{width:8.6em}
 table.bmd input:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:600px){table.bmd input[type=number]{width:4.2em}table.bmd select{font-size:.8rem}}
@@ -200,7 +203,7 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
   <section class="card dt"><h2><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="8" height="4" rx="1.5"/><rect x="8" y="10" width="8" height="4" rx="1.5"/><rect x="8" y="17.5" width="8" height="4" rx="1.5"/></svg></span>요추 평가 과정</h2><div id="spineBox" class="empty">요추 값 없음</div></section>
   <section class="card dt"><h2><span class="ic" style="--c:var(--wn)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>임상 참고</h2><ul class="notes" id="notes"></ul></section>
   <section class="card dt"><h2><span class="ic" style="--c:var(--ok)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>건강보험 급여 참고 <span class="hint" style="font-weight:500">(2026.8.1 기준)</span></h2><ul class="notes" id="ins"></ul></section>
-  <section class="card emrc"><h2><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg></span>골밀도 검사 판정</h2><ul class="notes" id="warn"></ul><pre id="emr">—</pre><button class="cp" id="cpBtn" type="button">요약 복사</button> <span id="cpMsg" class="hint"></span></section>
+  <section class="card emrc"><h2><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg></span>골밀도 검사 판정</h2><ul class="notes" id="warn"></ul><pre id="emr">—</pre><div id="ptBox"></div><button class="cp" id="cpBtn" type="button">요약 복사</button> <span id="cpMsg" class="hint"></span></section>
 </div>
 </main>
 
@@ -235,8 +238,8 @@ details p,details li{font-size:.92rem}
   <summary>요추 배제 방식</summary>
   <ol>
     <li>제외 사유(골절·금속·퇴행 변화 등)를 지정한 요추를 먼저 제외.</li>
-    <li>남은 요추 중 인접 요추와 T점수 차이가 기준(&gt;1.0 또는 ≥1.0)을 넘는 쌍이 있으면, 나머지 요추 중앙값에서 가장 먼 요추를 <b>제외 후보</b>로 표시하고 판정을 보류. 판독자가 영상 확인 후 [제외] 또는 [유지]를 선택. 차이 비교는 T점수끼리만 함.</li>
-    <li>후보가 가장 낮은 요추이면 경고 — 영상에서 구조적 이상이 확인될 때만 제외.</li>
+    <li>남은 요추 중 인접 요추와 T점수 차이가 기준(&gt;1.0 또는 ≥1.0)을 넘는 쌍이 있으면, 그 쌍에서 T점수가 <b>더 높은</b> 요추(골절·골극·퇴행 변화·석회화는 BMD를 올림)를 <b>제외 후보</b>로 삼음(쌍이 여럿이면 나머지 요추 중앙값에서 가장 먼 것). 차이 비교는 T점수끼리만 함.</li>
+    <li>후보는 <b>자동으로 제외</b>하고 판정을 계산. 영상에서 이상이 없으면 제외 사유/상태에서 "확인 후 유지"로 다시 포함. 제외된 요추가 가장 낮은 요추이면 경고 — 영상에서 구조적 이상이 확인될 때만 제외.</li>
     <li>요추가 2개 남을 때까지 반복. 2개가 서로 기준 이상 차이 나면 더 제외하지 않고 경고.</li>
     <li>제외가 없으면 L1–L4 장비 합계값, 제외가 있으면 해당 조합의 장비값(예: L1–L3)을 우선 사용. 입력이 없으면 남은 요추 T/Z 평균을 자동 계산값(근사)으로 사용하고 판정문에 "(자동 계산)"으로 표시. 요추 조합이 바뀌면 이전 조합의 장비값은 삭제.</li>
     <li>개별 요추 없이 결과지 합계값만 입력하면 요추별 배제 검토는 하지 않음. 이때 제외 사유를 지정하면 해당 조합의 결과지 값을 입력해야 판정.</li>
@@ -290,7 +293,7 @@ function spineAnalysis(thr){
   const has = v => v.t!=null || v.z!=null;
   const anyVert = vs.some(has);
   if (!anyVert && num('t_LTOT')==null && num('z_LTOT')==null) return null;
-  const res = {vs, excluded, log, inc:[], usable:false, t:null, z:null, src:'', missing:[], diffBad:[], keep:[]};
+  const res = {vs, excluded, log, inc:[], usable:false, t:null, z:null, src:'', missing:[], diffBad:[], keep:[], auto:[], autoLow:[]};
   if (!anyVert) { // 개별 요추 없이 결과지 합계값만 입력
     res.totalOnly = true; res.inc = vs.filter(v => !excluded[v.k]); res.nEx = 4 - res.inc.length;
     if (!res.nEx) { res.usable = true; res.t = num('t_LTOT'); res.z = num('z_LTOT'); res.src = 'L1–L4 결과지 합계값 (개별 요추 미입력 — 요추별 배제 검토 안 함)'; res.label='L1–L4'; return res; }
@@ -313,19 +316,18 @@ function spineAnalysis(thr){
       const live = pairs.filter(([a,b]) => a.why!=='keep' && b.why!=='keep');
       if (!live.length) break;
       if (inc.length === 2) { res.warnPair = inc.map(v=>v.k); break; }
-      const pickable = [...new Set(live.flat())];
+      // 골절·골극·퇴행 변화·석회화는 BMD를 올리므로, 차이 나는 쌍에서 T점수가 더 높은 요추를 후보로 삼음
+      const pickable = [...new Set(live.map(([a,b]) => a.t >= b.t ? a : b))];
       let pick=null, best=-1;
       for (const v of pickable) { const d = Math.abs(v.t - median(inc.filter(o=>o!==v).map(o=>o.t))); if (d>best){best=d;pick=v;} }
       const idx = inc.indexOf(pick);
       const nb = inc.filter((o,i)=>Math.abs(idx-i)===1).map(o=>`${o.k} ${f1(o.t)}`).join(', ');
-      if (pick.why==='diff') {
-        excluded[pick.k] = `인접 요추와 T점수 차이 ${sym}1.0, 판독자 확인`;
-        log.push(`${pick.k}(T ${f1(pick.t)}): 인접 요추(${nb})와 차이 ${sym} 1.0 → 판독자 확인 후 제외`);
-        inc = inc.filter(v => v!==pick); continue;
-      }
-      res.candidate = {k:pick.k, t:pick.t, nb, lowest: pick.t <= Math.min(...inc.map(v=>v.t))};
-      log.push(`${pick.k}(T ${f1(pick.t)}): 인접 요추(${nb})와 차이 ${sym} 1.0 → <b>제외 후보</b> (영상 확인 후 제외/유지 선택)`);
-      break;
+      // 자동 제외 — 제외 사유에 "차이로 제외"로 표시, 판독자가 "확인 후 유지"로 바꾸면 다시 포함
+      const lowest = pick.t <= Math.min(...inc.map(v=>v.t));
+      excluded[pick.k] = `인접 요추와 T점수 차이 ${sym}1.0`;
+      res.auto.push(pick.k); if (lowest) res.autoLow.push(pick.k);
+      log.push(`${pick.k}(T ${f1(pick.t)}): 인접 요추(${nb})와 차이 ${sym} 1.0 → <b>자동 제외</b>`);
+      inc = inc.filter(v => v!==pick);
     }
   }
   res.keep.forEach(k => log.push(`${k}: 인접 요추와 차이 기준 초과이나 판독자 확인 — 포함 유지`));
@@ -390,6 +392,7 @@ function scaleHTML(v, m){
   <div class="ticks">${[lo,...(m==='t'?[-2.5,-1]:[-2]),0,hi].map(x=>`<span style="left:${pos(x)}%">${x===0?'0':(x>0?'+':'−')+Math.abs(x).toFixed(x===hi?0:1)}</span>`).join('')}</div>`;
 }
 
+let autoSet = new Set();   // 자동으로 "차이로 제외"를 채운 요추
 function render(commit = true){   // commit=false: 입력 도중 (값 확정 전)
   const simple = document.body.classList.contains('simple');   // 간단 모드: 골밀도 수치만으로 분류 (취약골절·위험인자 미반영)
   const sex = radio('sex'), age = num('age'), meno = radio('meno'), fx = simple ? 'none' : $('fx').value, thr = radio('thr');
@@ -397,6 +400,9 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const G = group(sex, age, meno);
   $('rfBox').classList.toggle('hide', !G || G.m!=='z');
   const notes=[], ins=[], hold=[], warns=[];
+  $('ptBox').innerHTML = '';
+  // 지난번 자동 표시는 지우고 매번 새로 판단 (값이 바뀌면 제외 요추도 바뀜)
+  autoSet.forEach(k => { if ($('x_'+k).value==='diff') $('x_'+k).value=''; });
   let sp = spineAnalysis(thr);
   // 요추 조합이 바뀌면 이전 조합의 장비 재계산값은 폐기
   const combo = sp && sp.nEx>0 && sp.inc.length>=2 ? sp.inc.map(v=>v.k).join('·') : '';
@@ -414,11 +420,15 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
     sp = spineAnalysis(thr);
   }
 
+  // 자동 제외 요추는 제외 사유 칸에 "차이로 제외"로 표시
+  autoSet = new Set(sp ? sp.auto : []);
+  autoSet.forEach(k => $('x_'+k).value='diff');
+
   // 요추 표 상태 표시
   ['L1','L2','L3','L4'].forEach(k=>{
     const ex = sp && sp.excluded[k], cand = sp && sp.candidate && sp.candidate.k===k, miss = sp && sp.missing.includes(k);
     $('row_'+k).classList.toggle('ex', !!ex); $('row_'+k).classList.toggle('cand', !!cand);
-    const html = ex ? `<span class="tag">제외</span>`
+    const html = ex ? (sp.auto.includes(k) ? `<span class="tag">자동 제외</span>` : `<span class="tag">제외</span>`)
       : cand ? `<span class="tag wn">제외 후보</span><span class="cb"><button type="button" class="mb" data-k="${k}" data-v="diff">제외</button><button type="button" class="mb" data-k="${k}" data-v="keep">유지</button></span>`
       : miss ? `<span class="tag wn">미입력</span>`
       : (sp && sp.inc.some(v=>v.k===k) ? `<span class="tag ok">평가</span>` : '');
@@ -432,7 +442,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   if (anyScore && num('age')==null && $('age').value.trim()==='' && (sex==='M' || !menoTouched)) hold.push(sex==='M' ? '나이를 입력하십시오.' : '나이를 입력하거나 폐경 전/후를 직접 선택하십시오.');
   if (sp && sp.holdMsg) hold.push(sp.holdMsg);
   if (sp && sp.missing.length) hold.push(`요추 ${sp.missing.join('·')} 값이 비어 있습니다. 값을 입력하거나 제외 사유를 선택하십시오.`);
-  if (sp && sp.candidate) hold.push(`${sp.candidate.k}(T ${f1(sp.candidate.t)})가 인접 요추(${sp.candidate.nb})와 차이 ${thr==='ge'?'≥':'>'} 1.0인 제외 후보입니다. 영상 확인 후 [제외] 또는 [유지]를 선택하십시오.${sp.candidate.lowest?' ⚠ 가장 낮은 요추입니다 — 영상에서 구조적 이상이 확인될 때만 제외하십시오.':''}`);
+  if (sp && sp.auto.length) warns.push([sp.autoLow.length?'b':'w dt',`${sp.auto.join('·')}: 인접 요추와 T점수 차이 ${thr==='ge'?'≥':'>'} 1.0으로 자동 제외했습니다. 영상에서 이상이 없으면 제외 사유/상태에서 "확인 후 유지"를 선택하십시오.${sp.autoLow.length?` ⚠ ${sp.autoLow.join('·')}는 가장 낮은 요추입니다 — 영상에서 구조적 이상이 확인될 때만 제외하십시오.`:''}`]);
   if (comboMsg) warns.push(['w', comboMsg]);
   if (sp && sp.noT && !sp.missing.length) warns.push(['w',`${sp.inc.filter(v=>v.t==null).map(v=>v.k).join('·')} T점수가 없어 인접 요추 차이(T점수끼리 비교) 검토를 하지 않았습니다.`]);
   if (diffMsg) warns.push(['w', diffMsg]);
@@ -465,29 +475,55 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   }
   $('cpBtn').disabled = false;
 
+  // 판정 함수 (m: 't' 또는 'z')
+  const classify = (m) => {
+    const key = m;
+    const usable = sites.filter(s=>s[key]!=null);
+    const low = usable.reduce((a,s)=> a==null || s[key]<a[key] ? s : a, null);
+    let cat, title, desc;
+    if (!low) { title = m==='t'?'T점수 필요':'Z점수 필요'; desc = `${G.who}은 ${m==='t'?'T':'Z'}점수로 판정합니다. 해당 점수를 입력하십시오.`; cat=null; }
+    else if (m==='t') {
+      const v = low.t;
+      if (v<=-2.5) { cat = fx!=='none'?'sev':'op'; title = fx!=='none' ? '심한 골다공증' : '골다공증'; desc = fx!=='none' ? 'T점수 ≤ −2.5와 취약골절 동반 (severe/established osteoporosis)' : 'T점수 ≤ −2.5'; }
+      else if (fx!=='none') { cat='op'; title='골다공증 (임상 진단)'; desc = `취약골절에 근거한 진단 — 골밀도상 ${v<-1?'골감소증':'정상'} 범위 (대사성 골질환 배제 전제)`; }
+      else if (v<-1) { cat='pen'; title='골감소증'; desc='−2.5 < T점수 < −1.0'; }
+      else { cat='norm'; title='정상'; desc='T점수 ≥ −1.0'; }
+    } else {
+      const v = low.z, rf = !simple && ($('rfGC').checked||$('rfHypo').checked||$('rfOther').checked);
+      if (v<=-2.0 && (fx!=='none'||rf) && !G.ped) { cat='op'; title='골다공증 (ISCD 기준)'; desc = `Z점수 ≤ −2.0 + ${fx!=='none'?'취약골절':'주요 위험인자'}`; }
+      else if (v<=-2.0) { cat='zlow'; title='연령 기대치 이하'; desc='Z점수 ≤ −2.0 (below the expected range for age) — 골밀도만으로 골다공증 진단하지 않음, 이차 원인 감별'; }
+      else if (fx!=='none') { cat='pen'; title='연령 기대치 범위 내 (취약골절 동반)'; desc='Z점수 > −2.0이나 취약골절 동반 — 골밀도만으로 판단하지 말고 이차 원인·골격질환 평가 필요'; }
+      else { cat='zok'; title='연령 기대치 범위 내'; desc='Z점수 > −2.0 (within the expected range for age)'; }
+    }
+    return {low, cat, title, desc};
+  };
   const m = G.m, key = m;
-  const usable = sites.filter(s=>s[key]!=null);
-  const low = usable.reduce((a,s)=> a==null || s[key]<a[key] ? s : a, null);
-  let cat, title, desc;
-  if (!low) { title = m==='t'?'T점수 필요':'Z점수 필요'; desc = `${G.who}은 ${m==='t'?'T':'Z'}점수로 판정합니다. 해당 점수를 입력하십시오.`; cat=null; }
-  else if (m==='t') {
-    const v = low.t;
-    if (v<=-2.5) { cat = fx!=='none'?'sev':'op'; title = fx!=='none' ? '심한 골다공증' : '골다공증'; desc = fx!=='none' ? 'T점수 ≤ −2.5와 취약골절 동반 (severe/established osteoporosis)' : 'T점수 ≤ −2.5'; }
-    else if (fx!=='none') { cat='op'; title='골다공증 (임상 진단)'; desc = `취약골절에 근거한 진단 — 골밀도상 ${v<-1?'골감소증':'정상'} 범위 (대사성 골질환 배제 전제)`; }
-    else if (v<-1) { cat='pen'; title='골감소증'; desc='−2.5 < T점수 < −1.0'; }
-    else { cat='norm'; title='정상'; desc='T점수 ≥ −1.0'; }
-  } else {
-    const v = low.z, rf = !simple && ($('rfGC').checked||$('rfHypo').checked||$('rfOther').checked);
-    if (v<=-2.0 && (fx!=='none'||rf) && !G.ped) { cat='op'; title='골다공증 (ISCD 기준)'; desc = `Z점수 ≤ −2.0 + ${fx!=='none'?'취약골절':'주요 위험인자'}`; }
-    else if (v<=-2.0) { cat='zlow'; title='연령 기대치 이하'; desc='Z점수 ≤ −2.0 (below the expected range for age) — 골밀도만으로 골다공증 진단하지 않음, 이차 원인 감별'; }
-    else if (fx!=='none') { cat='pen'; title='연령 기대치 범위 내 (취약골절 동반)'; desc='Z점수 > −2.0이나 취약골절 동반 — 골밀도만으로 판단하지 말고 이차 원인·골격질환 평가 필요'; }
-    else { cat='zok'; title='연령 기대치 범위 내'; desc='Z점수 > −2.0 (within the expected range for age)'; }
-  }
+  let {low, cat, title, desc} = classify(m);
+  // 45–55세 여성 + 폐경 전/후 미선택 → 반대 기준 판정도 함께 제시
+  const menoAmb = sex==='F' && !menoTouched && age!=null && age>=45 && age<=55;
+  const alt = menoAmb ? classify(m==='t'?'z':'t') : null;
+  const altTxt = alt && alt.low ? `${m==='t'?'폐경 전이라면 (Z점수)':'폐경 후라면 (T점수)'}: ${alt.title} — ${alt.low.n} ${m==='t'?'Z':'T'} ${f1(alt.low[m==='t'?'z':'t'])}` : null;
+  if (menoAmb) warns.push(['b',`${age}세 여성 — 폐경 여부를 나이(50세)로 추정했습니다. 폐경 전/후에 따라 판정 기준(T/Z)이 달라지므로 월경 상태를 확인해 직접 선택하십시오.${alt && alt.low && alt.cat!==cat ? ' <b>두 기준의 판정이 다릅니다.</b>' : ''}`]);
+  // Z점수 판정군에서 이차 원인 체크 (상세 모드)
+  const rfList = (m==='z' && !simple) ? [['rfGC','스테로이드 약'],['rfHypo','성호르몬 부족'],['rfOther','뼈에 영향을 주는 질환·약물']].filter(([id])=>$(id).checked).map(([,n])=>n) : [];
+  if (cat==='zok' && rfList.length) warns.push(['w',`Z점수는 연령 기대치 범위 내이나 이차 원인(${rfList.join('·')})이 있습니다 — 정상으로 해석하지 말고 원인 치료와 1~2년 뒤 골밀도 추적을 고려하십시오.`]);
+  // 환자 설명용 문구 (Z점수 판정군)
+  // −2.0 < Z < −1.5: 판정은 "범위 내" 유지, 이차 원인 검사 고려 안내 (ISCD 기준 아님)
+  const zMid = cat==='zok' && low && low.z < -1.5 - 1e-9;
+  if (zMid && !rfList.length) warns.push(['w',`Z점수 ${f1(low.z)} (−2.0 < Z < −1.5): 연령 기대치 범위 내이나 평균보다 낮은 편입니다 — 이차 원인 검사(Ca·P·ALP, 25(OH)D, PTH, 신기능·간기능, TSH, 성호르몬, 복용 약물 등)를 고려하십시오. <span class="hint">※ ISCD 판정 기준이 아닌 일부 기관의 실무 기준(Z < −1.5)</span>`]);
+  const ptKey = cat==='zok' && rfList.length ? 'zokrf' : zMid ? 'zmid' : cat;
+  const PT = {
+    zokrf: `같은 나이·같은 성별인 사람들과 비교하면 아직 <u>보통 범위 안</u>이지만, <u>${rfList.join('·')}</u>처럼 뼈를 약하게 할 수 있는 원인이 있습니다. 그대로 두면 뼈가 더 약해질 수 있어 <u>원인을 치료</u>하고 1~2년 뒤 다시 검사해 변화를 확인합니다.`,
+    zmid: '같은 나이·같은 성별인 사람들과 비교하면 <u>보통 범위 안</u>이지만 <u>평균보다 낮은 편</u>입니다. 뼈에 영향을 주는 다른 원인(호르몬·비타민 D·복용 약물 등)이 없는지 <u>검사를 해보는 것</u>이 좋겠습니다.',
+    zok: `같은 나이·같은 성별인 사람들과 비교하면 <u>보통 범위 안</u>입니다.${low && low.z < 0 ? ' 그러나, 점수가 평균보다 약간 낮은편에 속합니다.' : ''}`,
+    zlow: '같은 나이·같은 성별 100명 중 <u>아래쪽 2~3명</u>에 해당할 만큼 뼈가 약합니다. 나이만으로는 설명되지 않아, 뼈를 약하게 하는 <u>다른 원인</u>(호르몬·비타민 D·복용 약물·장 흡수 문제 등)이 있는지 검사합니다. 원인을 치료하면 뼈가 좋아지는 경우가 많습니다.'
+  };
   const C = cat ? CAT[cat] : {c:'var(--ln)',b:'var(--sf)'};
   $('verdict').style.setProperty('--vc', C.c); $('verdict').style.setProperty('--vb', C.b);
-  $('verdict').innerHTML = `<div class="k">${G.who}${age!=null?` · ${age}세`:''} · 판정 기준 ${m==='t'?'T점수':'Z점수'}</div>
+  $('verdict').innerHTML = `<div class="k">${G.who}${menoAmb?' (추정)':''}${age!=null?` · ${age}세`:''} · 판정 기준 ${m==='t'?'T점수':'Z점수'}</div>
     <div class="v">${title}</div><div class="d">${desc}</div>
-    ${low?`<div class="d" style="margin-top:6px">최저 부위: <b>${low.n}</b> <span class="big">${m.toUpperCase()} ${f1(low[key])}</span></div>${scaleHTML(low[key], m)}`:''}`;
+    ${low?`<div class="d" style="margin-top:6px">최저 부위: <b>${low.n}</b> <span class="big">${m.toUpperCase()} ${f1(low[key])}</span></div>${scaleHTML(low[key], m)}`:''}${altTxt?`<div class="d alt">${altTxt}</div>`:''}`;
+  $('ptBox').innerHTML = PT[ptKey] && !(alt && alt.low && alt.cat!==cat) ? `<div class="pt"><b>💬 환자 설명</b>${PT[ptKey]}</div>` : '';
 
   // 부위표
   const lo=-4.5, hi=2, pos = x => ((Math.max(lo,Math.min(hi,x))-lo)/(hi-lo)*100);
@@ -513,8 +549,8 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const spT = sp && sp.usable ? sp.t : null, fnT = sites.filter(s=>/^FN/.test(s.k) && s.t!=null).map(s=>s.t);
   if (spT!=null && fnT.length) { const d = r1(Math.min(...fnT) - spT); if (d>=1.0-1e-9) notes.push(['w',`요추 T점수가 대퇴골경부보다 ${d.toFixed(1)} 낮음 (≥ 1.0): FRAX 주요골다공증골절위험 상향 보정을 고려하십시오.`]); }
   const spApprox = sp && (m==='t' ? sp.approxT : sp.approxZ);
-  if (spApprox && low && low.k==='LSP') warns.push(['w',`요추 ${sp.label} 값은 자동 계산(개별 점수 평균)입니다 — 확정 판정에는 장비값을 "${sp.nEx?'제외 후 합계':'L1–L4 합계'}" 칸에 입력하십시오.`]);
-  if (spApprox && low && low.k==='LSP') { const cut = m==='t' ? [-2.5,-1.0] : [-2.0]; const nc = cut.filter(c=>Math.abs(low[key]-c)<=0.15); if (nc.length) warns.push(['b',`자동 계산값이 판정 경계(${nc.map(f1).join(', ')}) 근처여서 장비값에 따라 판정이 바뀔 수 있습니다.`]); }
+  if (spApprox && low && low.k==='LSP') warns.push(['w dt',`요추 ${sp.label} 값은 자동 계산(개별 점수 평균)입니다 — 확정 판정에는 장비값을 "${sp.nEx?'제외 후 합계':'L1–L4 합계'}" 칸에 입력하십시오.`]);
+  if (spApprox && low && low.k==='LSP') { const cut = m==='t' ? [-2.5,-1.0] : [-2.0]; const nc = cut.filter(c=>Math.abs(low[key]-c)<=0.15); if (nc.length) warns.push(['b dt',`자동 계산값이 판정 경계(${nc.map(f1).join(', ')}) 근처여서 장비값에 따라 판정이 바뀔 수 있습니다.`]); }
   if (fx!=='none' && G.m==='t') notes.push(['b','취약골절 병력: 골밀도와 무관하게 골다공증 치료 대상입니다. 최근 골절(특히 2년 이내)은 초고위험군 평가와 골형성촉진제 우선 고려 대상인지 검토하십시오.']);
   if (m==='t' && cat==='pen' && fx==='none') notes.push(['','골감소증: FRAX(fraxplus.org, 대한민국) 10년 골절위험으로 치료 필요성을 평가하십시오. (국내 치료 기준 미정립, 미국·캐나다: 대퇴골절 ≥ 3% 또는 주요골절 ≥ 20%)']);
   if (!notes.length) notes.push(['g','특이 소견 없음']);
@@ -541,7 +577,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   ins.push(['',`추적검사 간격: ${allNorm?'정상 골밀도 → 2년':'1년 이상'} (스테로이드 3개월 이상·부갑상선항진증 약물치료 시 별도 기준)`]);
   $('ins').innerHTML = ins.map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
 
-  if (m==='z' && !G.ped) { const ts = sites.filter(s=>s.t!=null).map(s=>s.t); if (ts.length && Math.min(...ts) <= -2.5) warns.push(['w',`${G.who}은 Z점수로 판정합니다 — T점수(최저 ${f1(Math.min(...ts))})는 판정에 사용하지 않습니다.`]); }
+  if (m==='z' && !G.ped && !menoAmb) { const ts = sites.filter(s=>s.t!=null).map(s=>s.t); warns.push(['w',`${G.who}은 Z점수로 판정합니다${ts.length ? ` — T점수(최저 ${f1(Math.min(...ts))})는 판정에 사용하지 않습니다` : ''}.`]); }
   if (low && low.k==='RAD') warns.push(['w','최저 부위가 요골 1/3입니다 — 지침상 진단에는 쓰지만 급여 기준(중심골)에는 포함되지 않습니다.']);
   if (sp && sp.keep.length) warns.push(['w',`${sp.keep.join('·')}: 인접 요추와 차이가 기준을 넘지만 판독자 확인으로 포함했습니다.`]);
   if (!low) warns.unshift(['b',`${G.who}은 ${m==='t'?'T':'Z'}점수로 판정합니다 — ${m==='t'?'T':'Z'}점수를 입력하십시오.`]);
@@ -549,15 +585,16 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   showWarn(warns);
   // EMR
   const L = [];
-  L.push(`[골밀도 판정] ${age!=null?age+'세 ':''}${sex==='F'?'여성':'남성'}${sex==='F'?` (${{pre:'폐경 전',post:'폐경 후'}[meno]})`:''}, ${m==='t'?'T':'Z'}점수 기준`);
+  L.push(`[골밀도 판정] ${age!=null?age+'세 ':''}${sex==='F'?'여성':'남성'}${sex==='F'?` (${{pre:'폐경 전',post:'폐경 후'}[meno]}${menoAmb?' 추정':''})`:''}, ${m==='t'?'T':'Z'}점수 기준`);
   if (sp) L.push(`요추: ${sp.usable ? `${sp.label} T ${f1(sp.t)}${sp.approxT?'(자동 계산)':''} / Z ${f1(sp.z)}${sp.approxZ?'(자동 계산)':''}` : '평가 불가 (평가 가능 요추 2개 미만)'}${Object.keys(sp.excluded).length ? ` — 제외: ${Object.entries(sp.excluded).map(([k,v])=>`${k}(${v})`).join(', ')}` : ''}`);
   sites.filter(s=>s.k!=='LSP').forEach(s=>L.push(`${s.n}: T ${f1(s.t)} / Z ${f1(s.z)}`));
   if (fx!=='none') L.push(`취약골절: ${fx==='major'?'척추/대퇴골':'기타 부위'}`);
   const lowLine = low ? `최저: ${low.n} ${m.toUpperCase()} ${f1(low[key])}${low.k==='LSP' && spApprox ? ' (자동 계산)' : ''} → ${title}` : null;
   if (lowLine) L.push(lowLine);
+  if (altTxt) L.push(`※ 폐경 여부 미확인 — ${altTxt}`);
   L.push('(대한골대사학회 골다공증 진료지침 2026)');
   $('emr').textContent = document.body.classList.contains('simple')
-    ? (lowLine || `판정 불가 — ${m==='t'?'T':'Z'}점수 입력 필요`)
+    ? ((lowLine || `판정 불가 — ${m==='t'?'T':'Z'}점수 입력 필요`) + (altTxt ? `\n※ 폐경 여부 미확인 — ${altTxt}` : ''))
     : L.join('\n');
 }
 
@@ -579,7 +616,7 @@ $('tb').addEventListener('click', ev => { const b = ev.target.closest('.mb'); if
 ['t_LCMB','z_LCMB'].forEach(id => $(id).addEventListener('input', () => { comboMsg=''; }));
 document.addEventListener('input', () => render(false)); document.addEventListener('change', () => render(true));
 
-$('resetBtn').addEventListener('click',()=>{ document.querySelectorAll('input[type=number]').forEach(e=>{e.value='';e.classList.remove('bad');}); document.querySelectorAll('select').forEach(e=>e.selectedIndex=0); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false); document.querySelector('input[name=sex][value=F]').checked=true; document.querySelector('input[name=meno][value=post]').checked=true; document.querySelector('input[name=thr][value=gt]').checked=true; menoTouched=false; lastCombo=null; comboMsg=''; diffMsg=''; render(); });
+$('resetBtn').addEventListener('click',()=>{ document.querySelectorAll('input[type=number]').forEach(e=>{e.value='';e.classList.remove('bad');}); document.querySelectorAll('select').forEach(e=>e.selectedIndex=0); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false); document.querySelector('input[name=sex][value=F]').checked=true; document.querySelector('input[name=meno][value=post]').checked=true; document.querySelector('input[name=thr][value=gt]').checked=true; menoTouched=false; autoSet.clear(); lastCombo=null; comboMsg=''; diffMsg=''; render(); });
 
 $('sampleBtn').addEventListener('click',()=>{
   $('resetBtn').click();
