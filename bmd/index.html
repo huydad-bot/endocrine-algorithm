@@ -402,7 +402,7 @@ function fillCalc(sp){
   set('ct_LCMB', has?avg(sp.inc,'t'):null, num('t_LCMB')); set('cz_LCMB', has?avg(sp.inc,'z'):null, num('z_LCMB'));
 }
 let lastCombo = null, comboMsg = '', diffMsg = '', menoTouched = false;
-let devCombos = {}, lcmbAuto = null;   // 결과지에서 읽은 요추 조합값, 자동 입력된 조합 이름
+let devCombos = {}, lcmbAuto = null, impHead = null, impSide = {};   // impHead·impSide: 이어서 넣는 결과지용   // 결과지에서 읽은 요추 조합값, 자동 입력된 조합 이름
 const contiguous = inc => inc.every((v,i)=> i===0 || +v.k[1] === +inc[i-1].k[1]+1);
 
 function group(sex, age, meno){
@@ -666,7 +666,7 @@ $('tb').addEventListener('click', ev => { const b = ev.target.closest('.mb'); if
 document.addEventListener('input', ev => { if (ev.target.classList) ev.target.classList.remove('ocr','ocrq'); }, true);
 document.addEventListener('input', () => render(false)); document.addEventListener('change', () => render(true));
 
-$('resetBtn').addEventListener('click',()=>{ document.querySelectorAll('input[type=number]').forEach(e=>{e.value='';e.classList.remove('bad');}); document.querySelectorAll('select').forEach(e=>e.selectedIndex=0); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false); document.querySelector('input[name=sex][value=F]').checked=true; document.querySelector('input[name=meno][value=post]').checked=true; document.querySelector('input[name=thr][value=gt]').checked=true; menoTouched=false; autoSet.clear(); devCombos={}; lcmbAuto=null; document.querySelectorAll('.ocr,.ocrq').forEach(e=>e.classList.remove('ocr','ocrq')); $('impStat').textContent=''; $('impStat').className=''; $('impThumbs').innerHTML=''; $('impTxt').textContent=''; lastCombo=null; comboMsg=''; diffMsg=''; render(); });
+$('resetBtn').addEventListener('click',()=>{ document.querySelectorAll('input[type=number]').forEach(e=>{e.value='';e.classList.remove('bad');}); document.querySelectorAll('select').forEach(e=>e.selectedIndex=0); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false); document.querySelector('input[name=sex][value=F]').checked=true; document.querySelector('input[name=meno][value=post]').checked=true; document.querySelector('input[name=thr][value=gt]').checked=true; menoTouched=false; autoSet.clear(); devCombos={}; lcmbAuto=null; impHead=null; impSide={}; document.querySelectorAll('.ocr,.ocrq').forEach(e=>e.classList.remove('ocr','ocrq')); $('impStat').textContent=''; $('impStat').className=''; $('impThumbs').innerHTML=''; $('impTxt').textContent=''; lastCombo=null; comboMsg=''; diffMsg=''; render(); });
 
 $('sampleBtn').addEventListener('click',()=>{
   $('resetBtn').click();
@@ -879,7 +879,7 @@ async function readPdf(f){
 // 읽은 값을 입력 칸에 넣기
 function applyResult(all){
   const set = (id, o) => { if (!o) return false; const e=$(id); if(!e) return false; e.value=o.v.toFixed(1); e.classList.remove('ocr','ocrq'); e.classList.add(o.q?'ocrq':'ocr'); return true; };
-  let nSet = 0, nQ = 0; const sideSlot = {}; const got = [];
+  let nSet = 0, nQ = 0; const sideSlot = impSide; const got = [];
   const head = mergeRuns(all.map(a=>a.res));
   if (head.sex) { document.querySelector(`input[name=sex][value=${head.sex}]`).checked = true; got.push(head.sex==='F'?'여성':'남성'); }
   if (head.age!=null) { $('age').value = Math.floor(head.age); $('age').classList.add('ocr'); got.push(Math.floor(head.age)+'세'); }
@@ -901,22 +901,33 @@ function applyResult(all){
   lcmbAuto = null; render();
   const legend = `<span class="imp-leg" style="background:#FFF4C2;border-color:#E3B341"></span>인식값<span class="imp-leg" style="background:#FFE1CC;border-color:#D9622B"></span>확인 필요`;
   if (!nSet) stat('결과지에서 T·Z점수 표를 찾지 못했습니다. 표 부분이 선명하게 보이도록 다시 캡처하거나, 화면 캡처·PDF로 시도하십시오.', true);
-  else stat(`<b>${nSet}개 값</b>을 불러왔습니다${got.length?` (${got.join(', ')})`:''}${Object.keys(devCombos).length?' · 요추 조합값 '+Object.keys(devCombos).length+'개':''}. <b>반드시 원본과 대조</b>하십시오.${nQ?` <b style="color:var(--bd)">확인 필요 ${nQ}개</b>`:''}${legend}`);
+  else stat(`<b>${nSet}개 값</b>을 ${impThumbsCount()>1?'추가로 ':''}불러왔습니다${got.length?` (${got.join(', ')})`:''}${Object.keys(devCombos).length?' · 요추 조합값 '+Object.keys(devCombos).length+'개':''}. <b>반드시 원본과 대조</b>하십시오.${nQ?` <b style="color:var(--bd)">확인 필요 ${nQ}개</b>`:''}${legend}`);
 }
 
 async function importFiles(files){
   files = [...files].filter(f => /^image\//.test(f.type) || /\.pdf$/i.test(f.name) || f.type==='application/pdf');
   if (!files.length) return;
-  showImp(true); resetKeepImp();
-  $('impThumbs').innerHTML=''; $('impTxt').textContent=''; devCombos = {}; lcmbAuto = null;
+  showImp(true);
+  const nThumb0 = $('impThumbs').children.length;
   try {
     const all = [];
     for (const f of files) {
       if (/pdf/i.test(f.type) || /\.pdf$/i.test(f.name)) { stat(`${f.name} 여는 중…`); all.push(...await readPdf(f)); }
       else { const im = await fileToImg(f); thumb(im.src, f.name); all.push(await ocrCanvasRuns(im, f.name||'붙여넣은 이미지')); }
     }
-    $('impTxt').textContent = all.map(a=>a.text).join('\n\n========\n\n');
+    // 이어서 넣은 결과지는 앞의 값에 더함. 처음 넣거나 다른 환자로 보이면 새로 시작
+    const nh = mergeRuns(all.map(a=>a.res));
+    const other = impHead && ((nh.sex && impHead.sex && nh.sex!==impHead.sex) || (nh.age!=null && impHead.age!=null && Math.abs(nh.age-impHead.age)>1));
+    let note = '';
+    if (!impHead || other) {
+      const keep = [...$('impThumbs').children].slice(nThumb0), txt = $('impTxt').textContent;
+      resetKeepImp(); keep.forEach(a=>$('impThumbs').appendChild(a));
+      if (other) note = '<b style="color:var(--bd)">앞의 결과지와 성별·나이가 달라 다른 환자로 보고 이전 값을 지웠습니다.</b> ';
+    }
+    impHead = impHead || {sex: nh.sex, age: nh.age};
+    $('impTxt').textContent += ($('impTxt').textContent ? '\n\n========\n\n' : '') + all.map(a=>a.text).join('\n\n========\n\n');
     applyResult(all);
+    if (note) $('impStat').innerHTML = note + $('impStat').innerHTML;
   } catch (e) { stat(e.message || String(e), true); }
   curJob = '';
 }
@@ -930,6 +941,7 @@ $('fileIn').addEventListener('change', e => { e.stopPropagation(); importFiles(e
 ['dragenter','dragover'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('on'); }));
 ['dragleave','drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('on'); }));
 $('drop').addEventListener('drop', e => importFiles(e.dataTransfer.files));
+const impThumbsCount = () => $('impThumbs').children.length;
 const resetKeepImp = () => { $('resetBtn').click(); showImp(true); };   // 새 결과지 = 이전 입력 모두 지움
 document.addEventListener('paste', e => { const fs = [...(e.clipboardData||{}).items||[]].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean); if (fs.length) { e.preventDefault(); importFiles(fs); } });
 
