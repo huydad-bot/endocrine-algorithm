@@ -59,6 +59,19 @@ main{max-width:1320px;margin:0 auto;padding:20px max(3vw,14px) 40px;display:grid
 .sb:hover{background:var(--acs)}.sb:focus-visible{outline:3px solid var(--wn);outline-offset:1px}
 .card{box-shadow:0 1px 2px rgba(16,33,43,.06)}
 .emrc{border:2px solid var(--ac)}
+.drop{border:2px dashed var(--ln);border-radius:10px;padding:16px;text-align:center;color:var(--mu);font-size:.9rem;cursor:pointer;background:var(--bg,transparent);transition:border-color .15s,background .15s}
+.drop:hover,.drop.on{border-color:var(--ac);background:var(--acs);color:var(--ink)}
+.drop b{color:var(--ac)}
+#impStat{margin-top:8px;font-size:.86rem}
+#impStat.err{color:var(--bd)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs a{display:block;border:1px solid var(--ln);border-radius:6px;overflow:hidden;line-height:0}
+.thumbs img{height:90px;width:auto}
+#impTxt{white-space:pre-wrap;font-size:.75rem;max-height:240px;overflow:auto;background:var(--bg,#f6f7f9);padding:8px;border-radius:6px}
+table.bmd input.ocr{background:#FFF4C2;border-color:#E3B341}
+table.bmd input.ocrq{background:#FFE1CC;border-color:#D9622B;box-shadow:0 0 0 2px rgba(217,98,43,.25)}
+input.age.ocr{background:#FFF4C2;border-color:#E3B341}
+.imp-leg{display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-.1em;margin:0 3px 0 8px;border:1px solid}
 .disc ul{margin:0;padding-left:1.1em;color:var(--mu);font-size:.82rem;line-height:1.6}
 .disc li+li{margin-top:3px}
 .disc h2{font-size:.95rem}
@@ -88,6 +101,14 @@ input.age{width:4em;min-height:34px;padding:4px 8px}
 </style>
 <main>
 <div>
+  <section class="card" aria-labelledby="h-imp">
+    <h2 id="h-imp"><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span>결과지 불러오기 <span class="hint" style="font-weight:500">PDF · 사진 · 캡처 (여러 장 가능)</span></h2>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="결과지 파일 선택">파일을 끌어다 놓거나 <b>클릭해서 선택</b><br><small>화면 캡처는 이 페이지에서 Ctrl+V (Mac ⌘V)로 바로 붙여넣기</small>
+      <input type="file" id="fileIn" accept="image/*,.pdf,application/pdf" multiple hidden></div>
+    <div id="impStat" aria-live="polite"></div>
+    <div id="impThumbs" class="thumbs"></div>
+    <details class="dt" style="margin-top:8px"><summary class="hint">인식된 원문 보기</summary><pre id="impTxt"></pre></details>
+  </section>
   <section class="card" aria-labelledby="h-pt">
     <div class="h2row"><h2 id="h-pt"><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg></span>환자 정보</h2><div class="btns"><button class="sb" id="resetBtn" type="button">새로입력</button><button class="sb" id="sampleBtn" type="button">예시 입력</button></div></div>
     <div class="prow">
@@ -216,7 +237,8 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
       <li>Z점수 −1.5 미만에서의 이차 원인 검사 안내는 ISCD 판정 기준이 아닌 일부 기관의 실무 기준입니다.</li>
       <li>건강보험 급여기준은 2026.8.1 고시를 반영했으며 이후 변경될 수 있으므로 최신 고시를 확인하십시오.</li>
       <li>환자 설명 문구는 예시이며 환자의 상황과 이해 수준에 맞게 조정하여 설명하십시오.</li>
-      <li>입력한 값은 이 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다.</li>
+      <li>결과지 자동 인식(OCR)은 숫자나 부호를 잘못 읽을 수 있습니다. 노란색(인식값)·주황색(확인 필요) 칸은 반드시 원본 결과지와 대조하십시오.</li>
+      <li>입력한 값과 불러온 결과지는 이 브라우저 안에서만 처리되며 서버로 전송되거나 저장되지 않습니다. (처음 사용할 때 OCR 엔진 파일만 인터넷에서 내려받습니다)</li>
       <li>본 프로그램 사용으로 발생한 결과에 대해 제작자는 법적 책임을 지지 않습니다.</li>
     </ul>
   </section>
@@ -380,6 +402,7 @@ function fillCalc(sp){
   set('ct_LCMB', has?avg(sp.inc,'t'):null, num('t_LCMB')); set('cz_LCMB', has?avg(sp.inc,'z'):null, num('z_LCMB'));
 }
 let lastCombo = null, comboMsg = '', diffMsg = '', menoTouched = false;
+let devCombos = {}, lcmbAuto = null;   // 결과지에서 읽은 요추 조합값, 자동 입력된 조합 이름
 const contiguous = inc => inc.every((v,i)=> i===0 || +v.k[1] === +inc[i-1].k[1]+1);
 
 function group(sex, age, meno){
@@ -420,6 +443,15 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   // 지난번 자동 표시는 지우고 매번 새로 판단 (값이 바뀌면 제외 요추도 바뀜)
   autoSet.forEach(k => { if ($('x_'+k).value==='diff') $('x_'+k).value=''; });
   let sp = spineAnalysis(thr);
+  // 결과지에서 읽은 요추 조합값(L1–L2 등)이 있으면 "제외 후 합계" 장비값으로 자동 입력
+  if (Object.keys(devCombos).length && lcmbAuto!=='user') {
+    const lab = sp && sp.nEx>0 && sp.inc && sp.inc.length>=2 ? sp.label : null, d = lab ? devCombos[lab] : null;
+    if ((d?lab:null) !== lcmbAuto) {
+      [['t_LCMB','T'],['z_LCMB','Z']].forEach(([id,k]) => { const e=$(id), o=d&&d[k]; e.value = o ? o.v.toFixed(1) : ''; e.classList.toggle('ocr', !!o && !o.q); e.classList.toggle('ocrq', !!o && o.q); });
+      lcmbAuto = d ? lab : null; sp = spineAnalysis(thr);
+      lastCombo = sp && sp.nEx>0 && sp.inc.length>=2 ? sp.inc.map(v=>v.k).join('·') : '';   // 아래 '조합 바뀜' 정리에서 지우지 않도록
+    }
+  }
   // 요추 조합이 바뀌면 이전 조합의 장비 재계산값은 폐기
   const combo = sp && sp.nEx>0 && sp.inc.length>=2 ? sp.inc.map(v=>v.k).join('·') : '';
   if (lastCombo!==null && combo!==lastCombo && ($('t_LCMB').value!=='' || $('z_LCMB').value!=='')) {
@@ -629,10 +661,12 @@ document.querySelectorAll('input[name=sex]').forEach(e => e.addEventListener('ch
 
 ['L1','L2','L3','L4'].forEach(k => $('x_'+k).addEventListener('change', () => { diffMsg=''; }));
 $('tb').addEventListener('click', ev => { const b = ev.target.closest('.mb'); if (!b) return; diffMsg=''; $('x_'+b.dataset.k).value = b.dataset.v; render(); });
-['t_LCMB','z_LCMB'].forEach(id => $(id).addEventListener('input', () => { comboMsg=''; }));
+['t_LCMB','z_LCMB'].forEach(id => $(id).addEventListener('input', () => { comboMsg=''; if (lcmbAuto) lcmbAuto='user'; }));
+// 직접 고친 칸은 인식값 표시 해제
+document.addEventListener('input', ev => { if (ev.target.classList) ev.target.classList.remove('ocr','ocrq'); }, true);
 document.addEventListener('input', () => render(false)); document.addEventListener('change', () => render(true));
 
-$('resetBtn').addEventListener('click',()=>{ document.querySelectorAll('input[type=number]').forEach(e=>{e.value='';e.classList.remove('bad');}); document.querySelectorAll('select').forEach(e=>e.selectedIndex=0); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false); document.querySelector('input[name=sex][value=F]').checked=true; document.querySelector('input[name=meno][value=post]').checked=true; document.querySelector('input[name=thr][value=gt]').checked=true; menoTouched=false; autoSet.clear(); lastCombo=null; comboMsg=''; diffMsg=''; render(); });
+$('resetBtn').addEventListener('click',()=>{ document.querySelectorAll('input[type=number]').forEach(e=>{e.value='';e.classList.remove('bad');}); document.querySelectorAll('select').forEach(e=>e.selectedIndex=0); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false); document.querySelector('input[name=sex][value=F]').checked=true; document.querySelector('input[name=meno][value=post]').checked=true; document.querySelector('input[name=thr][value=gt]').checked=true; menoTouched=false; autoSet.clear(); devCombos={}; lcmbAuto=null; document.querySelectorAll('.ocr,.ocrq').forEach(e=>e.classList.remove('ocr','ocrq')); $('impStat').textContent=''; $('impStat').className=''; $('impThumbs').innerHTML=''; $('impTxt').textContent=''; lastCombo=null; comboMsg=''; diffMsg=''; render(); });
 
 $('sampleBtn').addEventListener('click',()=>{
   $('resetBtn').click();
@@ -646,6 +680,252 @@ $('cpBtn').addEventListener('click', async ()=>{
   catch(e){ const r=document.createRange(); r.selectNodeContents($('emr')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); $('cpMsg').textContent='선택됨 — Ctrl+C로 복사'; }
   setTimeout(()=>$('cpMsg').textContent='',2500);
 });
+
+// ===== 결과지 OCR 텍스트 해석 (GE Lunar · Hologic 표 형식) =====
+function parseReport(raw){
+  const out = {sex:null, age:null, kind:null, side:null, vendor:null, rows:[]};
+  const txt = raw.replace(/[«»—–−~]/g,'-');
+  const lines = txt.split(/\r?\n/);
+  // 성별
+  if (/\bfemale\b/i.test(txt)) out.sex = 'F'; else if (/\bmale\b/i.test(txt)) out.sex = 'M';
+  // 나이: 생년월일 + 검사일 우선, 없으면 "Age: 53.5 years"
+  const D = [...txt.matchAll(/((?:19|20)\d\d)\s?[-.\/]?\s?(\d\d)\s?[-.\/]?\s?(\d\d)/g)].map(m=>({i:m.index, d:new Date(+m[1], +m[2]-1, +m[3])})).filter(o=>!isNaN(o.d) && o.d.getFullYear()>1900);
+  const bIdx = txt.search(/birth/i);
+  let birth = null;
+  if (bIdx>=0) birth = D.find(o=>o.i>bIdx && o.i-bIdx<60) || null;
+  if (birth) {
+    const later = D.filter(o=>o!==birth && o.d>birth.d && o.d.getFullYear()>=2000 && o.d<=new Date(Date.now()+864e5*366)).map(o=>o.d).sort((a,b)=>b-a)[0];
+    if (later) { const a = (later-birth.d)/(365.2425*864e5); if (a>=5 && a<=110) out.age = Math.round(a*10)/10; }
+  }
+  if (out.age==null) {
+    const m = txt.match(/\bAge\W{0,3}\$?(\d{2,3})(?:[.,](\d))?\s*(?:y|years|yrs)/i);
+    if (m) { let a = +m[1]; if (m[2]) a += +m[2]/10; else if (a>110 && a<1100) a = a/10; if (a>=5 && a<=110) out.age = a; }
+  }
+  // 검사 종류·측정 측
+  if (/spine|lumbar|L1\s*-\s*L4/i.test(txt)) out.kind = 'spine';
+  if (/femur|\bhip\b|\bneck\b|troch/i.test(txt)) out.kind = out.kind ? 'both' : 'femur';
+  if (/radius|forearm|33\s*%/i.test(txt) && !out.kind) out.kind = 'radius';
+  const sm = txt.match(/\b(left|right)\s+femur|femur\s*\(?\s*(left|right|L|R)\b/i);
+  if (sm) out.side = /^l/i.test(sm[1]||sm[2]) ? 'L' : 'R';
+  // 표 순서: Lunar = BMD, YA%, T, AM%, Z / Hologic = BMD, T, PR%, Z, AM%
+  out.vendor = /\bYA\b|\bAM\b|lunar|encore|custom\s*korea/i.test(txt) ? 'lunar' : /\bPR\b|hologic|peak\s*ref/i.test(txt) ? 'hologic' : null;
+
+  const score = s => { if (s==null) return null; s = s.replace(/[|\]\)\[(}{'"`,]+$/,'').replace(/^[|\[(]+/,'').replace(/[oO]/g,'0').replace(/,/g,'.');
+    let v = null;
+    if (/^[-+]?\d\.\d\d$/.test(s)) s = s.slice(0,-1);   // "1.51" ← 뒤 글자 잡음
+    let nd = false;
+    if (/^[-+]?\d\.\d$/.test(s)) v = +s; else if (/^[-+]?\d\d$/.test(s)) { v = +s/10; nd = true; } else if (/^[-+]?\.\d$/.test(s)) v = +s;
+    return v!=null && Math.abs(v)<=7 ? {v, nd} : null; };
+  const pct = s => { if (s==null) return null; s = s.replace(/[^\d]/g,''); const p = +s; return /^\d{2,3}$/.test(s) && p>=20 && p<=200 ? p : null; };
+  // 점수 + 백분율로 부호 보정, 신뢰도 표시
+  const fix = (so, pv) => { if (so==null) return null; let v = so.v, q = false;
+    if (pv!=null) { if (pv<97 && v>0) v = -v; else if (pv>103 && v<0) v = -v; if (Math.abs(v - (pv-100)/11) > 1.3) q = true; }
+    else if (v>0 || so.nd) q = true;   // 백분율을 못 읽었는데 양수이거나 소수점이 빠졌으면 확인 필요
+    return {v: Math.round(v*10)/10, q}; };
+  // 열 위치를 백분율(정수 20–200)로 맞춤 → 앞뒤 글자가 빠져도 칸이 밀리지 않게
+  const isPct = s => !!s && !/^[|\[({]*[0Oo]/.test(s) && !/[.,]/.test(s) && pct(s)!=null;   // 0으로 시작하면 BMD
+  const readNums = (tok, vend) => {
+    const t = tok.slice(0,6);
+    let vd = vend || (/\d\.\d(?!\d)/.test(t[1]||'') ? 'hologic' : 'lunar');
+    let T = null, Z = null;
+    if (vd==='hologic') {   // BMD, T, PR%, Z, AM%
+      const i = t.findIndex((s,k)=>k>=1 && isPct(s)); if (i>=1) { T = fix(score(t[i-1]), pct(t[i]));
+        const j = t.findIndex((s,k)=>k>i+1 && isPct(s)); if (j>i+1) Z = fix(score(t[j-1]), pct(t[j])); else Z = fix(score(t[i+1]), null); }
+    } else {                // BMD, YA%, T, AM%, Z
+      const i = t.findIndex((s,k)=>k<=2 && isPct(s)); if (i>=0) { T = fix(score(t[i+1]), pct(t[i]));
+        const j = t.findIndex((s,k)=>k>i+1 && isPct(s)); if (j>i+1) Z = fix(score(t[j+1]), pct(t[j])); else Z = fix(score(t[i+3]), null); }
+    }
+    return {T, Z};
+  };
+
+  // 요추 행
+  const spine = [];
+  for (const ln of lines) {
+    const tk = ln.trim().split(/\s+/);
+    for (let i=0; i<tk.length; i++) {
+      const lab = tk[i].replace(/^[|\[(]+/,'');
+      if (/^L[0-9IlL|\-–.]{1,5}$/.test(lab) && tk.length-i-1 >= 4) {
+        const digits = lab.slice(1).replace(/[Il|]/g,'1').replace(/[^1-4]/g,'');
+        const r = readNums(tk.slice(i+1), out.vendor);
+        spine.push({lab, digits, ...r}); break;
+      }
+      if (/^total$/i.test(lab) && tk.length-i-1 >= 4 && out.kind!=='femur') { const r = readNums(tk.slice(i+1), out.vendor); spine.push({lab:'Total', digits:'14', total:true, ...r}); break; }
+    }
+  }
+  const ORD10 = ['L1','L2','L3','L4','L1–L2','L1–L3','L1–L4','L2–L3','L2–L4','L3–L4'];
+  if (spine.length===10) spine.forEach((r,i)=>out.rows.push({key:ORD10[i], T:r.T, Z:r.Z}));
+  else if (spine.length===5 && spine[4].total) spine.forEach((r,i)=>out.rows.push({key:i<4?'L'+(i+1):'L1–L4', T:r.T, Z:r.Z}));
+  else spine.forEach(r=>{ const d = r.digits; let key = null;
+    if (r.total) key = 'L1–L4';
+    else if (d.length===1) key = 'L'+d;
+    else if (d.length>=2 && +d[0] < +d[d.length-1]) key = `L${d[0]}–L${d[d.length-1]}`;
+    if (key && !out.rows.some(x=>x.key===key)) out.rows.push({key, T:r.T, Z:r.Z}); });
+
+  // 대퇴골·요골 행
+  if (out.kind==='femur' || out.kind==='both' || out.kind==='radius') for (const ln of lines) {
+    const m = ln.match(/\b(neck|total|33\s*%|1\/3|radius)\b\s*(left|right|mean)?/i);
+    if (!m) continue;
+    const name = m[1].toLowerCase();
+    if (name==='total' && out.kind==='spine') continue;
+    if (/upper|lower/i.test(ln.slice(0, m.index+5)) && name==='neck') continue;   // Upper/Lower Neck 제외
+    const tk = ln.slice(m.index + m[0].length).trim().split(/\s+/).filter(Boolean);
+    if (tk.length < 4) continue;
+    const side = m[2] ? (/^l/i.test(m[2]) ? 'L' : /^r/i.test(m[2]) ? 'R' : 'M') : out.side;
+    if (side==='M') continue;
+    const r = readNums(tk, out.vendor);
+    const key = name==='neck' ? 'FN' : name==='total' ? 'TH' : 'RAD';
+    out.rows.push({key, side, T:r.T, Z:r.Z});
+  }
+  return out;
+}
+
+// ================= 결과지 불러오기 (브라우저 안에서 OCR — 이미지는 외부로 전송되지 않음) =================
+const CDN = 'https://cdn.jsdelivr.net/npm/';
+const LIB = { tess: CDN+'tesseract.js@5.1.1/dist/tesseract.min.js', tessWorker: CDN+'tesseract.js@5.1.1/dist/worker.min.js',
+  tessCore: CDN+'tesseract.js-core@5.1.1', tessLang: CDN+'@tesseract.js-data/eng@1.0.0/4.0.0_best_int',
+  pdf: CDN+'pdfjs-dist@3.11.174/build/pdf.min.js', pdfWorker: CDN+'pdfjs-dist@3.11.174/build/pdf.worker.min.js' };
+const loaded = {};
+const loadScript = src => loaded[src] || (loaded[src] = new Promise((ok, no) => { const sc=document.createElement('script'); sc.src=src; sc.onload=ok; sc.onerror=()=>{ delete loaded[src]; no(new Error('라이브러리를 불러오지 못했습니다 (인터넷 연결 또는 병원 방화벽 확인): '+src)); }; document.head.appendChild(sc); }));
+let ocrWorker = null;
+const stat = (msg, err) => { $('impStat').innerHTML = msg; $('impStat').className = err ? 'err' : ''; };
+async function getWorker(){
+  if (ocrWorker) return ocrWorker;
+  stat('OCR 엔진 준비 중… (처음 한 번 약 10 MB 내려받기)');
+  await loadScript(LIB.tess);
+  ocrWorker = await Tesseract.createWorker('eng', 1, { workerPath: LIB.tessWorker, corePath: LIB.tessCore, langPath: LIB.tessLang,
+    logger: m => { if (m.status==='recognizing text' && curJob) stat(`${curJob} 인식 중… ${Math.round(m.progress*100)}%`); } });
+  await ocrWorker.setParameters({ preserve_interword_spaces: '1' });
+  return ocrWorker;
+}
+let curJob = '';
+
+// 이미지 전처리: 크기 맞춤 → 흑백 → (선택) 흐림으로 모니터 촬영 줄무늬 제거 → 대비 늘리기
+function prep(src, blurR){
+  const W0 = src.naturalWidth || src.width, H0 = src.naturalHeight || src.height;
+  const sc = W0 < 2000 ? 2600/W0 : W0 > 3400 ? 3000/W0 : 1;
+  const W = Math.round(W0*sc), H = Math.round(H0*sc);
+  const cv = document.createElement('canvas'); cv.width=W; cv.height=H;
+  const cx = cv.getContext('2d', {willReadFrequently:true}); cx.imageSmoothingQuality='high'; cx.drawImage(src, 0, 0, W, H);
+  const id = cx.getImageData(0,0,W,H), d = id.data, n = W*H;
+  let g = new Float32Array(n);
+  for (let i=0;i<n;i++) g[i] = 0.299*d[4*i]+0.587*d[4*i+1]+0.114*d[4*i+2];
+  if (blurR>0) for (let pass=0; pass<3; pass++) {   // 상자 흐림 3회 ≈ 가우시안
+    const t = new Float32Array(n);
+    for (let y=0;y<H;y++){ let acc=0; const o=y*W; for (let x=-blurR;x<=blurR;x++) acc+=g[o+Math.min(W-1,Math.max(0,x))];
+      for (let x=0;x<W;x++){ t[o+x]=acc/(2*blurR+1); acc+=g[o+Math.min(W-1,x+blurR+1)]-g[o+Math.max(0,x-blurR)]; } }
+    for (let x=0;x<W;x++){ let acc=0; for (let y=-blurR;y<=blurR;y++) acc+=t[Math.min(H-1,Math.max(0,y))*W+x];
+      for (let y=0;y<H;y++){ g[y*W+x]=acc/(2*blurR+1); acc+=t[Math.min(H-1,y+blurR+1)*W+x]-t[Math.max(0,y-blurR)*W+x]; } }
+  }
+  const hist = new Uint32Array(256); for (let i=0;i<n;i++) hist[Math.max(0,Math.min(255,g[i]|0))]++;
+  let lo=0, hi=255, c=0; while (lo<255 && (c+=hist[lo]) < n*0.01) lo++; c=0; while (hi>0 && (c+=hist[hi]) < n*0.01) hi--;
+  const k = hi>lo ? 255/(hi-lo) : 1;
+  for (let i=0;i<n;i++){ const v=Math.max(0,Math.min(255,(g[i]-lo)*k)); d[4*i]=d[4*i+1]=d[4*i+2]=v; d[4*i+3]=255; }
+  cx.putImageData(id,0,0); return cv;
+}
+const fileToImg = f => new Promise((ok,no) => { const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>no(new Error('이미지를 열 수 없습니다: '+f.name)); im.src=URL.createObjectURL(f); });
+const thumb = (url, name) => { const a=document.createElement('a'); a.href=url; a.target='_blank'; a.title=name+' — 클릭하면 원본 크기'; a.innerHTML=`<img alt="${name}" src="${url}">`; $('impThumbs').appendChild(a); };
+
+// 결과 점수 (모두 읽혔는지)
+const goodness = r => { const need = r.kind==='femur' ? ['FN','TH'] : ['L1','L2','L3','L4'];
+  return need.reduce((s,k)=>{ const x=r.rows.find(o=>o.key===k); return s + (x&&x.T&&!x.T.q?1:0) + (x&&x.Z&&!x.Z.q?1:0); },0) / (need.length*2); };
+// 여러 번 읽은 결과를 칸마다 다수결로 합침
+function mergeRuns(runs){
+  const pick = arr => { arr = arr.filter(v=>v!=null); if (!arr.length) return null;
+    const cnt = new Map(); arr.forEach(v=>cnt.set(v,(cnt.get(v)||0)+1)); return [...cnt.entries()].sort((a,b)=>b[1]-a[1])[0][0]; };
+  const out = {sex: pick(runs.map(r=>r.sex)), age: pick(runs.map(r=>r.age)), kind: pick(runs.map(r=>r.kind)), side: pick(runs.map(r=>r.side)), rows: []};
+  const keys = []; runs.forEach(r=>r.rows.forEach(x=>{ const id=x.key+'|'+(x.side||''); if(!keys.includes(id)) keys.push(id); }));
+  for (const id of keys) {
+    const [key, side] = id.split('|'), row = {key, side: side||null};
+    for (const f of ['T','Z']) {
+      const cands = runs.map(r=>r.rows.find(x=>x.key===key && (x.side||'')===side)).filter(Boolean).map(x=>x[f]).filter(Boolean);
+      const sure = cands.filter(c=>!c.q).map(c=>c.v);
+      if (sure.length) { const v = pick(sure); row[f] = {v, q: sure.filter(x=>x===v).length < sure.length}; }   // 서로 다르게 읽히면 확인 필요
+      else if (cands.length) row[f] = {v: pick(cands.map(c=>c.v)), q:true};
+    }
+    out.rows.push(row);
+  }
+  return out;
+}
+async function ocrCanvasRuns(srcImg, label){
+  const w = await getWorker(), runs = [], texts = [];
+  for (const [i, br] of [[1,0],[2,1],[3,2]]) {
+    curJob = `${label} (${i}/3회)`;
+    const { data } = await w.recognize(prep(srcImg, br));
+    const r = parseReport(data.text); runs.push(r); texts.push(data.text);
+    if (i===1 && goodness(r)===1) break;   // 깨끗한 캡처는 한 번으로 충분
+    if (i===2 && goodness(mergeRuns(runs))===1 && goodness(runs[1])===1) break;
+  }
+  return { res: mergeRuns(runs), text: texts.join('\n----\n') };
+}
+async function readPdf(f){
+  await loadScript(LIB.pdf); pdfjsLib.GlobalWorkerOptions.workerSrc = LIB.pdfWorker;
+  const doc = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise, out = [];
+  for (let p=1; p<=Math.min(doc.numPages, 6); p++) {
+    const page = await doc.getPage(p);
+    // 1) 글자가 들어 있는 PDF면 바로 읽기
+    const tc = await page.getTextContent(), byY = new Map();
+    tc.items.forEach(it => { const y = Math.round(it.transform[5]/3); if(!byY.has(y)) byY.set(y,[]); byY.get(y).push(it); });
+    const text = [...byY.entries()].sort((a,b)=>b[0]-a[0]).map(([,a])=>a.sort((u,v)=>u.transform[4]-v.transform[4]).map(i=>i.str).join(' ')).join('\n');
+    const vp = page.getViewport({scale: 2.5}), cv = document.createElement('canvas'); cv.width=vp.width; cv.height=vp.height;
+    await page.render({canvasContext: cv.getContext('2d'), viewport: vp}).promise;
+    thumb(cv.toDataURL('image/jpeg',0.7), `${f.name} p${p}`);
+    const r = parseReport(text);
+    if (r.rows.length) out.push({res: r, text});
+    else out.push(await ocrCanvasRuns(cv, `${f.name} ${p}쪽`));   // 2) 스캔 PDF는 그림으로 보고 OCR
+  }
+  return out;
+}
+
+// 읽은 값을 입력 칸에 넣기
+function applyResult(all){
+  const set = (id, o) => { if (!o) return false; const e=$(id); if(!e) return false; e.value=o.v.toFixed(1); e.classList.remove('ocr','ocrq'); e.classList.add(o.q?'ocrq':'ocr'); return true; };
+  let nSet = 0, nQ = 0; const sideSlot = {}; const got = [];
+  const head = mergeRuns(all.map(a=>a.res));
+  if (head.sex) { document.querySelector(`input[name=sex][value=${head.sex}]`).checked = true; got.push(head.sex==='F'?'여성':'남성'); }
+  if (head.age!=null) { $('age').value = Math.floor(head.age); $('age').classList.add('ocr'); got.push(Math.floor(head.age)+'세'); }
+  for (const {res} of all) for (const x of res.rows) {
+    let ids = null;
+    if (/^L[1-4]$/.test(x.key)) ids = ['t_'+x.key, 'z_'+x.key];
+    else if (x.key==='L1–L4') ids = ['t_LTOT','z_LTOT'];
+    else if (/^L\d–L\d$/.test(x.key)) { devCombos[x.key] = {T:x.T, Z:x.Z}; continue; }
+    else if (x.key==='FN' || x.key==='TH') {
+      const sd = x.side || res.side || '?';
+      if (!(sd in sideSlot)) sideSlot[sd] = Object.keys(sideSlot).length===0 ? '_L' : '_R';   // 처음 읽은 쪽 = 측정 측, 다른 쪽 = 반대측
+      ids = ['t_'+x.key+sideSlot[sd], 'z_'+x.key+sideSlot[sd]];
+    } else if (x.key==='RAD') ids = ['t_RAD','z_RAD'];
+    if (!ids) continue;
+    if (set(ids[0], x.T)) { nSet++; if (x.T.q) nQ++; }
+    if (set(ids[1], x.Z)) { nSet++; if (x.Z.q) nQ++; }
+  }
+  if (!menoTouched) estimateMeno();
+  lcmbAuto = null; render();
+  const legend = `<span class="imp-leg" style="background:#FFF4C2;border-color:#E3B341"></span>인식값<span class="imp-leg" style="background:#FFE1CC;border-color:#D9622B"></span>확인 필요`;
+  if (!nSet) stat('결과지에서 T·Z점수 표를 찾지 못했습니다. 표 부분이 선명하게 보이도록 다시 캡처하거나, 화면 캡처·PDF로 시도하십시오.', true);
+  else stat(`<b>${nSet}개 값</b>을 불러왔습니다${got.length?` (${got.join(', ')})`:''}${Object.keys(devCombos).length?' · 요추 조합값 '+Object.keys(devCombos).length+'개':''}. <b>반드시 원본과 대조</b>하십시오.${nQ?` <b style="color:var(--bd)">확인 필요 ${nQ}개</b>`:''}${legend}`);
+}
+
+async function importFiles(files){
+  files = [...files].filter(f => /^image\//.test(f.type) || /\.pdf$/i.test(f.name) || f.type==='application/pdf');
+  if (!files.length) return;
+  $('impThumbs').innerHTML=''; $('impTxt').textContent=''; devCombos = {}; lcmbAuto = null;
+  try {
+    const all = [];
+    for (const f of files) {
+      if (/pdf/i.test(f.type) || /\.pdf$/i.test(f.name)) { stat(`${f.name} 여는 중…`); all.push(...await readPdf(f)); }
+      else { const im = await fileToImg(f); thumb(im.src, f.name); all.push(await ocrCanvasRuns(im, f.name||'붙여넣은 이미지')); }
+    }
+    $('impTxt').textContent = all.map(a=>a.text).join('\n\n========\n\n');
+    applyResult(all);
+  } catch (e) { stat(e.message || String(e), true); }
+  curJob = '';
+}
+$('drop').addEventListener('click', () => $('fileIn').click());
+$('drop').addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); $('fileIn').click(); } });
+$('fileIn').addEventListener('change', e => { e.stopPropagation(); importFiles(e.target.files); e.target.value=''; });
+['dragenter','dragover'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('on'); }));
+['dragleave','drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('on'); }));
+$('drop').addEventListener('drop', e => importFiles(e.dataTransfer.files));
+document.addEventListener('paste', e => { const fs = [...(e.clipboardData||{}).items||[]].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean); if (fs.length) { e.preventDefault(); importFiles(fs); } });
 
 render();
 }
