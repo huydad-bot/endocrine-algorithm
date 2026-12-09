@@ -56,7 +56,7 @@ main{max-width:1320px;margin:0 auto;padding:20px max(3vw,14px) 40px;display:grid
 .h2row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}.h2row h2{margin-bottom:14px}
 .btns{display:flex;gap:6px;margin-left:auto}
 .sb{font:inherit;font-size:.8rem;font-weight:700;padding:4px 11px;min-height:32px;border-radius:7px;border:1.5px solid var(--ac);background:var(--sf);color:var(--ac);cursor:pointer}
-.sb:hover{background:var(--acs)}.sb:focus-visible{outline:3px solid var(--wn);outline-offset:1px}
+.sb:hover{background:var(--acs)}.sb.on{background:var(--ac);color:var(--sf)}.sb:focus-visible{outline:3px solid var(--wn);outline-offset:1px}
 .card{box-shadow:0 1px 2px rgba(16,33,43,.06)}
 .emrc{border:2px solid var(--ac)}
 .drop{border:2px dashed var(--ln);border-radius:10px;padding:16px;text-align:center;color:var(--mu);font-size:.9rem;cursor:pointer;background:var(--bg,transparent);transition:border-color .15s,background .15s}
@@ -101,7 +101,7 @@ input.age{width:4em;min-height:34px;padding:4px 8px}
 </style>
 <main>
 <div>
-  <section class="card" aria-labelledby="h-imp">
+  <section class="card hide" id="impCard" aria-labelledby="h-imp">
     <h2 id="h-imp"><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span>결과지 불러오기 <span class="hint" style="font-weight:500">PDF · 사진 · 캡처 (여러 장 가능)</span></h2>
     <div id="drop" class="drop" tabindex="0" role="button" aria-label="결과지 파일 선택">파일을 끌어다 놓거나 <b>클릭해서 선택</b><br><small>화면 캡처는 이 페이지에서 Ctrl+V (Mac ⌘V)로 바로 붙여넣기</small>
       <input type="file" id="fileIn" accept="image/*,.pdf,application/pdf" multiple hidden></div>
@@ -110,7 +110,7 @@ input.age{width:4em;min-height:34px;padding:4px 8px}
     <details class="dt" style="margin-top:8px"><summary class="hint">인식된 원문 보기</summary><pre id="impTxt"></pre></details>
   </section>
   <section class="card" aria-labelledby="h-pt">
-    <div class="h2row"><h2 id="h-pt"><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg></span>환자 정보</h2><div class="btns"><button class="sb" id="resetBtn" type="button">새로입력</button><button class="sb" id="sampleBtn" type="button">예시 입력</button></div></div>
+    <div class="h2row"><h2 id="h-pt"><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg></span>환자 정보</h2><div class="btns"><button class="sb" id="resetBtn" type="button">새로입력</button><button class="sb" id="impBtn" type="button" aria-expanded="false" aria-controls="impCard">결과지 불러오기</button><button class="sb" id="sampleBtn" type="button">예시 입력</button></div></div>
     <div class="prow">
       <span class="pl">성별</span>
       <div class="seg sm"><label><input type="radio" name="sex" value="F" checked><span>여성</span></label><label><input type="radio" name="sex" value="M"><span>남성</span></label></div>
@@ -907,6 +907,7 @@ function applyResult(all){
 async function importFiles(files){
   files = [...files].filter(f => /^image\//.test(f.type) || /\.pdf$/i.test(f.name) || f.type==='application/pdf');
   if (!files.length) return;
+  showImp(true); resetKeepImp();
   $('impThumbs').innerHTML=''; $('impTxt').textContent=''; devCombos = {}; lcmbAuto = null;
   try {
     const all = [];
@@ -919,12 +920,16 @@ async function importFiles(files){
   } catch (e) { stat(e.message || String(e), true); }
   curJob = '';
 }
+const showImp = on => { $('impCard').classList.toggle('hide', !on); $('impBtn').classList.toggle('on', on); $('impBtn').setAttribute('aria-expanded', on); };
+$('impBtn').addEventListener('click', () => { const on = $('impCard').classList.contains('hide'); showImp(on); if (on) { $('impCard').scrollIntoView({behavior:'smooth', block:'start'}); $('drop').focus({preventScroll:true}); } });
+$('resetBtn').addEventListener('click', () => showImp(false));   // 직접 입력 = 결과지 상자 닫기
 $('drop').addEventListener('click', () => $('fileIn').click());
 $('drop').addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); $('fileIn').click(); } });
 $('fileIn').addEventListener('change', e => { e.stopPropagation(); importFiles(e.target.files); e.target.value=''; });
 ['dragenter','dragover'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('on'); }));
 ['dragleave','drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('on'); }));
 $('drop').addEventListener('drop', e => importFiles(e.dataTransfer.files));
+const resetKeepImp = () => { $('resetBtn').click(); showImp(true); };   // 새 결과지 = 이전 입력 모두 지움
 document.addEventListener('paste', e => { const fs = [...(e.clipboardData||{}).items||[]].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean); if (fs.length) { e.preventDefault(); importFiles(fs); } });
 
 render();
