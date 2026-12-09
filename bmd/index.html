@@ -921,7 +921,8 @@ async function importFiles(files){
   curJob = '';
 }
 const showImp = on => { $('impCard').classList.toggle('hide', !on); $('impBtn').classList.toggle('on', on); $('impBtn').setAttribute('aria-expanded', on); };
-$('impBtn').addEventListener('click', () => { const on = $('impCard').classList.contains('hide'); showImp(on); if (on) { $('impCard').scrollIntoView({behavior:'smooth', block:'start'}); $('drop').focus({preventScroll:true}); } });
+$('impBtn').addEventListener('click', () => { const on = $('impCard').classList.contains('hide'); showImp(on); if (on) { const hh = document.querySelector('header').getBoundingClientRect().height;   // 고정 머리글에 가리지 않게
+    window.scrollTo({top: $('impCard').getBoundingClientRect().top + window.scrollY - hh - 12, behavior:'smooth'}); $('drop').focus({preventScroll:true}); } });
 $('resetBtn').addEventListener('click', () => showImp(false));   // 직접 입력 = 결과지 상자 닫기
 $('drop').addEventListener('click', () => $('fileIn').click());
 $('drop').addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); $('fileIn').click(); } });
