@@ -2,6 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) — 방문 통계(페이지 조회)만 보내며 입력값·결과지는 보내지 않음 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WNHV54P615"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WNHV54P615');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>골밀도 자동 판정</title>
 <meta name="claude:search" content="DXA 골밀도 검사 결과의 요추 L1-L4와 대퇴골 T점수·Z점수를 입력하면 부적합 요추를 배제하고 성별·나이·폐경 상태에 맞춰 골다공증을 판정하는 임상 계산 도구. 좌측에 입력표, 우측에 큰 판정 결과와 근거, 보험 급여 참고, 골밀도 검사 판정문이 표시된다. Bone density interpretation, T-score Z-score calculator.">
@@ -38,12 +46,25 @@ header .sp{flex:1}
 header .ttl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:2px}
 header .seg.mode{border-color:rgba(255,255,255,.8);border-radius:7px}header .seg.mode span{color:inherit;min-height:28px;line-height:20px;padding:3px 10px;font-size:.8rem}
 header .seg.mode label+label span{border-left-color:rgba(255,255,255,.5)}
+header .helpBtn{font:inherit;font-size:.8rem;font-weight:700;color:inherit;background:transparent;border:1.5px solid rgba(255,255,255,.8);border-radius:7px;padding:3px 10px;min-height:30px;cursor:pointer}
+header .helpBtn:hover{background:rgba(255,255,255,.15)}
+dialog.help{max-width:min(720px,94vw);width:100%;border:1px solid var(--ln);border-radius:14px;padding:0;background:var(--sf);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+dialog.help::backdrop{background:rgba(10,20,30,.45)}
+dialog.help .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--sf)}
+dialog.help .hd h2{margin:0;font-size:1.1rem}
+dialog.help .x{font:inherit;font-size:1.3rem;line-height:1;border:0;background:transparent;color:var(--mu);cursor:pointer;padding:4px 8px}
+dialog.help .bd{padding:6px 20px 18px;font-size:.92rem;line-height:1.65;max-height:75vh;overflow:auto}
+dialog.help h3{font-size:.98rem;margin:16px 0 4px;color:var(--ac)}
+dialog.help ol,dialog.help ul{margin:0;padding-left:1.2em}
+dialog.help li+li{margin-top:3px}
+dialog.help .mk{display:inline-block;padding:0 5px;border-radius:4px;border:1px solid}
+dialog.help .made{margin-top:18px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.86rem}
 header .seg.mode input:checked+span{background:#fff;color:#1F5E7E}
 :root[data-theme=dark] header .seg.mode input:checked+span{background:#0f171d;color:#7fbfdf}
 body.simple .dt{display:none!important}
 </style>
 <header>
-  <div><div class="ttl"><h1>골밀도 자동 판정</h1><div class="seg mode" role="group" aria-label="보기 모드"><label><input type="radio" name="mode" value="simple"><span>간단</span></label><label><input type="radio" name="mode" value="detail"><span>상세</span></label></div></div><div class="sub">대한골대사학회 골다공증 진료지침 2026 · ISCD 기준 · 심평원 급여기준(2026.8.1)</div><div class="sub">대한골대사학회 공식 승인 프로그램은 아닙니다. 프로그램 관련 문의 (jugkim@knu.ac.kr)</div></div>
+  <div><div class="ttl"><h1>골밀도 자동 판정</h1><div class="seg mode" role="group" aria-label="보기 모드"><label><input type="radio" name="mode" value="simple"><span>간단</span></label><label><input type="radio" name="mode" value="detail"><span>상세</span></label></div><button type="button" class="helpBtn" id="helpBtn" aria-haspopup="dialog">사용법</button></div><div class="sub">대한골대사학회 골다공증 진료지침 2026 · ISCD 기준 · 심평원 급여기준(2026.8.1)</div><div class="sub">대한골대사학회 공식 승인 프로그램은 아닙니다.</div></div>
 </header>
 
 <style>
@@ -235,19 +256,52 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
   <section class="card disc" aria-labelledby="h-disc"><h2 id="h-disc"><span class="ic" style="--c:var(--mu)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 16.5v.5"/></svg></span>면책 및 주의사항</h2>
     <ul>
       <li>본 프로그램은 진료 보조 및 교육용 참고 도구이며 의학적 진단이나 치료 결정을 대신하지 않습니다. 최종 판정은 영상 확인과 임상적 판단에 따라 판독의가 내려야 합니다.</li>
-      <li>자동 계산값(L1–L4 합계·제외 후 합계)은 개별 T·Z점수의 단순 평균으로 만든 근사값입니다. 확정 판정에는 장비가 산출한 값을 입력하십시오.</li>
-      <li>요추 자동 제외는 인접 요추 T점수 차이(ISCD 기준)와 판독 원칙(BMD를 높이는 인공물 의심)에 근거한 추정입니다. 반드시 영상에서 구조적 이상 여부를 확인하십시오.</li>
-      <li>폐경 여부를 나이로 추정한 경우 판정 기준(T점수/Z점수)이 실제와 다를 수 있습니다.</li>
-      <li>Z점수 −1.5 미만에서의 이차 원인 검사 안내는 ISCD 판정 기준이 아닌 일부 기관의 실무 기준입니다.</li>
       <li>건강보험 급여기준은 2026.8.1 고시를 반영했으며 이후 변경될 수 있으므로 최신 고시를 확인하십시오.</li>
       <li>환자 설명 문구는 예시이며 환자의 상황과 이해 수준에 맞게 조정하여 설명하십시오.</li>
-      <li>결과지 자동 인식(OCR)은 숫자나 부호를 잘못 읽을 수 있습니다. 노란색(인식값)·주황색(확인 필요) 칸은 반드시 원본 결과지와 대조하십시오.</li>
-      <li>입력한 값과 불러온 결과지는 이 브라우저 안에서만 처리되며 서버로 전송되거나 저장되지 않습니다. (처음 사용할 때 OCR 엔진 파일만 인터넷에서 내려받습니다)</li>
       <li>본 프로그램 사용으로 발생한 결과에 대해 제작자는 법적 책임을 지지 않습니다.</li>
     </ul>
   </section>
 </div>
 </main>
+<dialog class="help" id="helpDlg" aria-labelledby="helpTtl">
+  <div class="hd"><h2 id="helpTtl">사용법</h2><button type="button" class="x" id="helpX" aria-label="닫기">✕</button></div>
+  <div class="bd">
+    <h3>1. 값 넣기</h3>
+    <ol>
+      <li><b>직접 입력 (기본·가장 정확)</b>: 결과지를 보면서 각 부위의 <b>T점수·Z점수를 숫자로 입력</b>합니다. 입력하는 즉시 판정됩니다. 요추 조합값(L1–L4, 제외 후 합계)도 결과지 값을 그대로 넣으면 그 값이 우선합니다. <b>새로입력</b>은 모두 지우고 처음부터, <b>예시 입력</b>은 시연용 값입니다.</li>
+      <li><b>결과지 불러오기</b>: PDF·화면 캡처·사진을 끌어다 놓거나 선택하고, 캡처는 Ctrl+V(⌘V)로 붙여넣습니다. 요추·대퇴부처럼 여러 장은 한꺼번에 또는 한 장씩 이어서 넣으면 값이 합쳐지며, 성별·나이가 다른 결과지를 넣으면 다른 환자로 보고 새로 시작합니다.</li>
+      <li><b>📷 카메라 촬영 (휴대폰)</b>: 결과지 불러오기 안의 카메라 단추로 바로 찍습니다. 환자 정보 줄부터 결과 표까지 한 화면에, 정면에서 반사 없이 찍으십시오.</li>
+    </ol>
+    <p style="margin:6px 0 0">불러오기·촬영으로 채운 칸은 <span class="mk" style="background:#FFF4C2;border-color:#E3B341">노란색</span>, 확실하지 않은 칸은 <span class="mk" style="background:#FFE1CC;border-color:#D9622B">주황색</span>입니다. 자동 인식은 숫자나 부호를 잘못 읽을 수 있으므로 <b>반드시 원본과 대조</b>하고, 직접 고치면 표시가 사라집니다.</p>
+    <h3>2. 환자 정보</h3>
+    <ul>
+      <li>폐경 여부는 50세를 기준으로 추정합니다. 실제 월경 상태를 알면 <b>전/후를 직접 선택</b>하십시오.</li>
+      <li>45–55세 여성에서 직접 선택하지 않으면 T·Z 두 기준의 판정을 함께 보여줍니다.</li>
+    </ul>
+    <h3>3. 요추 제외</h3>
+    <ul>
+      <li>인접 요추와 T점수 차이가 1.0을 넘으면 <b>T점수가 높은 쪽</b>(골절·골극·퇴행 변화는 BMD를 올림)을 자동 제외하고 "차이로 제외"로 표시합니다. 최소 2개까지만 제외합니다.</li>
+      <li>숫자 차이만으로 정해진 추정이므로 <b>영상에서 확인</b>하고, 이상이 없으면 제외 사유에서 "확인 후 유지"를 고르십시오.</li>
+      <li>합계 칸의 자동 계산값은 개별 점수 평균(근사값)입니다. <b>장비값을 입력하면 장비값이 우선</b>하며, 결과지의 요추 조합값(L1–L2 등)은 자동으로 들어갑니다.</li>
+    </ul>
+    <h3>4. 판정 기준</h3>
+    <ul>
+      <li>폐경 후 여성·50세 이상 남성: <b>T점수</b> (WHO 기준, 유효 부위 중 최저값).</li>
+      <li>폐경 전 여성·50세 미만 남성: <b>Z점수</b> (≤ −2.0 연령 기대치 이하). 주요 위험인자(스테로이드·성선저하·기타)를 체크하면 판정과 안내에 반영됩니다. −2.0 < Z < −1.5이면 이차 원인 검사 고려를 안내합니다(ISCD 기준이 아닌 일부 기관 실무 기준).</li>
+    </ul>
+    <h3>5. 간단 / 상세</h3>
+    <ul>
+      <li><b>간단</b>: 판정 한 줄, 환자 설명, 꼭 필요한 경고만 보여줍니다.</li>
+      <li><b>상세</b>: 판정 근거, 자동 제외·근사값·경계값 안내, 취약골절 입력, 급여기준을 함께 보여줍니다.</li>
+    </ul>
+    <h3>6. 결과 쓰기</h3>
+    <ul>
+      <li><b>요약 복사</b>로 판정 문구를 EMR에 붙여넣습니다. <b>💬 환자 설명</b>은 환자에게 설명할 때 참고하는 문구입니다.</li>
+      <li>입력값과 불러온 결과지는 이 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 방문 통계(Google Analytics)는 페이지 조회만 집계하며 환자 정보는 포함하지 않습니다.</li>
+    </ul>
+    <div class="made">제작 : 경북대학교병원 내분비대사내과 김정국 (<a href="mailto:jugkim@knu.ac.kr">jugkim@knu.ac.kr</a>)</div>
+  </div>
+</dialog>
 
 <style>
 footer{max-width:1320px;margin:0 auto;padding:0 max(3vw,14px) 40px}
@@ -785,17 +839,25 @@ function parseReport(raw){
 
 // ================= 결과지 불러오기 (브라우저 안에서 OCR — 이미지는 외부로 전송되지 않음) =================
 const CDN = 'https://cdn.jsdelivr.net/npm/';
-const LIB = { tess: CDN+'tesseract.js@5.1.1/dist/tesseract.min.js', tessWorker: CDN+'tesseract.js@5.1.1/dist/worker.min.js',
+// 엔진 파일은 저장소의 bmd/ocr/ 폴더에서 먼저 불러오고, 없으면 외부 CDN으로 대체
+const LOC = new URL('ocr/', location.href).href;
+const LIB_LOCAL = { tess: LOC+'tesseract.min.js', tessWorker: LOC+'worker.min.js', tessCore: LOC.replace(/\/$/,''), tessLang: LOC.replace(/\/$/,''),
+  pdf: LOC+'pdf.min.js', pdfWorker: LOC+'pdf.worker.min.js' };
+const LIB_CDN = { tess: CDN+'tesseract.js@5.1.1/dist/tesseract.min.js', tessWorker: CDN+'tesseract.js@5.1.1/dist/worker.min.js',
   tessCore: CDN+'tesseract.js-core@5.1.1', tessLang: CDN+'@tesseract.js-data/eng@1.0.0/4.0.0_best_int',
   pdf: CDN+'pdfjs-dist@3.11.174/build/pdf.min.js', pdfWorker: CDN+'pdfjs-dist@3.11.174/build/pdf.worker.min.js' };
+let LIB = LIB_LOCAL, libChecked = null;
+const pickLib = () => libChecked || (libChecked = (async () => {
+  try { const r = await fetch(LIB_LOCAL.tess, {method:'HEAD', cache:'no-cache'}); LIB = r.ok ? LIB_LOCAL : LIB_CDN; } catch(e) { LIB = LIB_CDN; }
+})());
 const loaded = {};
 const loadScript = src => loaded[src] || (loaded[src] = new Promise((ok, no) => { const sc=document.createElement('script'); sc.src=src; sc.onload=ok; sc.onerror=()=>{ delete loaded[src]; no(new Error('라이브러리를 불러오지 못했습니다 (인터넷 연결 또는 병원 방화벽 확인): '+src)); }; document.head.appendChild(sc); }));
 let ocrWorker = null;
 const stat = (msg, err) => { $('impStat').innerHTML = msg; $('impStat').className = err ? 'err' : ''; };
 async function getWorker(){
   if (ocrWorker) return ocrWorker;
-  stat('OCR 엔진 준비 중… (처음 한 번 약 10 MB 내려받기)');
-  await loadScript(LIB.tess);
+  stat('OCR 엔진 준비 중… (처음 한 번 약 11 MB 내려받기)');
+  await pickLib(); await loadScript(LIB.tess);
   ocrWorker = await Tesseract.createWorker('eng', 1, { workerPath: LIB.tessWorker, corePath: LIB.tessCore, langPath: LIB.tessLang,
     logger: m => { if (m.status==='recognizing text' && curJob) stat(`${curJob} 인식 중… ${Math.round(m.progress*100)}%`); } });
   await ocrWorker.setParameters({ preserve_interword_spaces: '1' });
@@ -862,7 +924,7 @@ async function ocrCanvasRuns(srcImg, label){
   return { res: mergeRuns(runs), text: texts.join('\n----\n') };
 }
 async function readPdf(f){
-  await loadScript(LIB.pdf); pdfjsLib.GlobalWorkerOptions.workerSrc = LIB.pdfWorker;
+  await pickLib(); await loadScript(LIB.pdf); pdfjsLib.GlobalWorkerOptions.workerSrc = LIB.pdfWorker;
   const doc = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise, out = [];
   for (let p=1; p<=Math.min(doc.numPages, 6); p++) {
     const page = await doc.getPage(p);
@@ -941,6 +1003,9 @@ const showImp = on => { $('impCard').classList.toggle('hide', !on); $('impBtn').
 $('impBtn').addEventListener('click', () => { const on = $('impCard').classList.contains('hide'); showImp(on); if (on) { const hh = document.querySelector('header').getBoundingClientRect().height;   // 고정 머리글에 가리지 않게
     window.scrollTo({top: $('impCard').getBoundingClientRect().top + window.scrollY - hh - 12, behavior:'smooth'}); $('drop').focus({preventScroll:true}); } });
 $('resetBtn').addEventListener('click', () => showImp(false));   // 직접 입력 = 결과지 상자 닫기
+$('helpBtn').addEventListener('click', () => $('helpDlg').showModal());
+$('helpX').addEventListener('click', () => $('helpDlg').close());
+$('helpDlg').addEventListener('click', e => { if (e.target === $('helpDlg')) $('helpDlg').close(); });   // 바깥 클릭 닫기
 $('drop').addEventListener('click', () => $('fileIn').click());
 $('drop').addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); $('fileIn').click(); } });
 $('camBtn').addEventListener('click', () => $('camIn').click());
