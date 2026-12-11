@@ -135,7 +135,7 @@ main .seg label:active span{filter:brightness(.92)}
 /* 폐경 여부를 나이로 추정만 한 상태: 점선·연한 색으로 구분 (직접 클릭하면 진한 색) */
 #menoRow.est .seg.sm{border-style:dashed}
 #menoRow.est .seg.sm input:checked+span{background:var(--acs);color:var(--ac);box-shadow:none}
-#menoRow.est .seg.sm input:checked+span::before{content:'추정 '}
+#menoRow.est .seg.sm input:checked+span::before{content:none}
 #menoHint.ok{color:var(--ok);font-weight:600}
 /* 머리글 간단/상세·사용법 버튼 */
 header .seg.mode span{transition:background .15s,color .15s,box-shadow .15s}
