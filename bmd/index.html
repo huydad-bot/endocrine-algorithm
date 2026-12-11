@@ -121,6 +121,10 @@ select{padding:7px 8px;border:1.5px solid var(--ln);border-radius:8px;background
 .seg.sm span{padding:4px 11px;min-height:34px;line-height:24px;font-size:.88rem}
 input.age{width:4em;min-height:34px;padding:4px 8px}
 .prow+.hint{margin:6px 0 10px}
+details.rfl{margin:4px 0 0 26px;padding:6px 12px;font-size:.84rem;background:var(--bg)}
+details.rfl summary{font-size:.84rem;font-weight:700;min-height:28px}
+details.rfl ul{margin:2px 0 6px;padding-left:1.1em;line-height:1.55}
+details.rfl b{font-size:.82rem;color:var(--ac)}
 </style>
 <main>
 <div>
@@ -151,11 +155,24 @@ input.age{width:4em;min-height:34px;padding:4px 8px}
       </select>
     </div>
     <p class="hint dt">취약골절: 선 높이 이하 낙상 등 저에너지 손상에 의한 골절. 대사성 골질환이 없는 경우에 한해 골밀도와 무관하게 골다공증으로 진단합니다.</p>
-    <div id="rfBox" class="hide" style="margin-top:10px">
+    <div id="rfBox" class="hide dt" style="margin-top:10px">
       <div class="lab" style="margin-bottom:4px">주요 위험인자 (Z점수 판정군)</div>
       <label class="chk"><input type="checkbox" id="rfGC"><span>글루코코티코이드 치료</span></label>
       <label class="chk"><input type="checkbox" id="rfHypo"><span>성선저하증 (무월경·조기난소부전 포함)</span></label>
       <label class="chk"><input type="checkbox" id="rfOther"><span>기타 이차 골다공증 원인 질환·약물</span></label>
+      <details class="rfl"><summary>기타 이차 원인 — 해당 질환·약물 보기</summary>
+        <p class="hint" style="margin:2px 0 6px">대한골대사학회 골다공증 진료지침 2026, 표 2-1 이차골다공증의 원인. 진료기록·투약기록 또는 문진으로 하나라도 해당하면 체크합니다. <b>글루코코티코이드·성선저하증</b>은 위의 해당 항목에 체크합니다.</p>
+        <b>내분비대사질환</b>
+        <ul><li>당뇨병(1형, 2형), 쿠싱증후군, 갑상선기능항진증, 부갑상선항진증, 고프로락틴혈증, 말단비대증, 성장호르몬결핍증, 저인산효소증, 포르피린증, 임신</li></ul>
+        <b>영양, 위장관질환</b>
+        <ul><li>알코올 중독, 신경성식욕부진증, 칼슘 결핍, 비타민D 결핍, 흡수장애증후군(염증성 장질환, 위절제술 또는 우회술 포함), 만성 간질환, 완전정맥영양</li></ul>
+        <b>약물</b>
+        <ul><li>성선자극호르몬분비호르몬(GnRH), 메드록시프로게스테론 아세테이트, 방향화효소억제제, 갑상선호르몬 과다, 항경련제, 항암제, 면역억제제, 싸이아졸리딘다이온, 헤파린, 리튬, 양성자펌프억제제, SSRI, 항바이러스제(테노포비어DF)</li></ul>
+        <b>결합조직질환</b>
+        <ul><li>류마티스관절염, 전신홍반루푸스, 골형성부전증, 호모시스틴뇨증, 엘러스-단로스 증후군</li></ul>
+        <b>기타</b>
+        <ul><li>신기능저하/만성콩팥병, 신세뇨관산증, 고칼슘뇨증, 다발골수종, 전이암, 용혈빈혈, 지중해빈혈, 강직척추염, 만성폐쇄폐질환, 후천성면역결핍증, 장기이식, 부동화, 파킨슨병, 뇌성마비, 전신비만세포증, 고셔병</li></ul>
+      </details>
     </div>
   </section>
 
@@ -288,13 +305,14 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
     <ul>
       <li>폐경 후 여성·50세 이상 남성: <b>T점수</b> (WHO 기준, 유효 부위 중 최저값).</li>
       <li>폐경 전 여성·50세 미만 남성: <b>Z점수</b> (≤ −2.0 연령 기대치 이하). 50세 미만 남성은 골밀도만으로 골다공증을 진단하지 않습니다(ISCD).</li>
-      <li>주요 위험인자(스테로이드·성선저하·기타)를 체크하면 판정과 안내에 반영됩니다(ISCD가 아닌 IOF 및 폐경 전 골다공증 전문가 리뷰 기준).</li>
+      <li>Z점수 ≤ −2.0이면 이차골다공증 감별 대상입니다(대한골대사학회 진료지침 2026 표 7-1) — 진료 권유.</li>
+      <li><b>상세 모드</b>에서 주요 위험인자(스테로이드·성선저하·기타)나 취약골절을 체크하면 Z점수 ≤ −2.0일 때 "골다공증(임상 진단)"으로 판정합니다(ISCD가 아닌 IOF 및 폐경 전 골다공증 전문가 리뷰 기준). 간단 모드에서는 반영하지 않습니다.</li>
       <li><b>ISCD 기준 참고</b>: <a href="https://huydad-bot.github.io/Lab/bmd/ISCD-2023/" target="_blank" rel="noopener">https://huydad-bot.github.io/Lab/bmd/ISCD-2023/</a></li>
     </ul>
     <h3>5. 간단 / 상세</h3>
     <ul>
-      <li><b>간단</b>: 판정 한 줄, 환자 설명, 꼭 필요한 경고만 보여줍니다.</li>
-      <li><b>상세</b>: 판정 근거, 자동 제외·근사값·경계값 안내, 취약골절 입력, 급여기준을 함께 보여줍니다.</li>
+      <li><b>간단 — 검진센터 판독용</b>: 골밀도 수치만 입력하면 판정합니다. 진료기록을 확인해야 하는 취약골절·주요 위험인자 입력은 없으며 판정에 반영하지 않습니다. 판정 한 줄, 환자 설명, 꼭 필요한 경고(입력 오류, 판정 경계 등)만 보여줍니다. 폐경 전 여성·50세 미만 남성에서 Z점수 ≤ −2.0이면 "진료 권유"로 안내합니다.</li>
+      <li><b>상세 — 외래 진료용</b>: 진료의가 취약골절·주요 위험인자(이차 원인 목록 포함)를 입력해 임상 진단까지 판정합니다. 판정 근거, 요추 자동 제외 과정, 근사값·경계값 안내, 이차골다공증 검사 항목(진료지침 2026 표 7-2·7-3), 건강보험 급여기준을 함께 보여줍니다.</li>
     </ul>
     <h3>6. 결과 쓰기</h3>
     <ul>
@@ -320,7 +338,7 @@ details p,details li{font-size:.92rem}
   <table>
     <tr><th>대상</th><th>사용 점수</th><th>판정</th></tr>
     <tr><td>폐경 후 여성 · 50세 이상 남성</td><td>T점수</td><td>≥ −1.0 정상 / −1.0 ~ −2.5 골감소증 / ≤ −2.5 골다공증 / ≤ −2.5 + 취약골절: 심한 골다공증</td></tr>
-    <tr><td>폐경 전 여성 · 50세 미만 남성 · 소아청소년</td><td>Z점수</td><td>≤ −2.0 연령 기대치 이하(이차 원인 감별) / Z ≤ −2.0 + 취약골절 또는 주요 위험인자 → 골다공증(임상 진단; ISCD 기준 아님 — IOF·전문가 리뷰)</td></tr>
+    <tr><td>폐경 전 여성 · 50세 미만 남성 · 소아청소년</td><td>Z점수</td><td>≤ −2.0 연령 기대치 이하(이차 원인 감별 — 대한골대사학회 진료지침 2026 표 7-1) / Z ≤ −2.0 + 취약골절 또는 주요 위험인자 → 골다공증(임상 진단; ISCD 기준 아님 — IOF·전문가 리뷰)</td></tr>
   </table>
   <ul>
     <li>진단 부위: 요추(L1–L4), 대퇴골경부, 대퇴골전체 중 가장 낮은 값. 요추·대퇴 측정 불가 또는 부갑상선항진증에서는 요골 원위 1/3.</li>
@@ -493,7 +511,7 @@ function scaleHTML(v, m){
 
 let autoSet = new Set();   // 자동으로 "차이로 제외"를 채운 요추
 function render(commit = true){   // commit=false: 입력 도중 (값 확정 전)
-  const simple = document.body.classList.contains('simple');   // 간단 모드: 골밀도 수치만으로 분류 (취약골절 미반영; Z점수 판정군의 위험인자는 반영)
+  const simple = document.body.classList.contains('simple');   // 간단 모드(검진용): 골밀도 수치만으로 분류 — 취약골절·주요 위험인자 미반영
   const sex = radio('sex'), age = num('age'), meno = radio('meno'), fx = simple ? 'none' : $('fx').value, thr = radio('thr');
   $('menoRow').classList.toggle('hide', sex!=='F'); $('menoHint').classList.toggle('hide', sex!=='F');
   const G = group(sex, age, meno);
@@ -597,9 +615,9 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
       else if (v<-1) { cat='pen'; title='골감소증'; desc='−2.5 < T점수 < −1.0'; }
       else { cat='norm'; title='정상'; desc='T점수 ≥ −1.0'; }
     } else {
-      const v = low.z, rf = ($('rfGC').checked||$('rfHypo').checked||$('rfOther').checked);
+      const v = low.z, rf = !simple && ($('rfGC').checked||$('rfHypo').checked||$('rfOther').checked);
       if (v<=-2.0 && (fx!=='none'||rf) && !G.ped) { cat='op'; title='골다공증 (임상 진단)'; desc = `Z점수 ≤ −2.0 + ${fx!=='none'?'취약골절':'주요 위험인자'} (ISCD 기준 아님 — IOF·전문가 리뷰 기준)`; }
-      else if (v<=-2.0) { cat='zlow'; title='연령 기대치 이하'; desc='Z점수 ≤ −2.0 (below the expected range for age) — 골밀도만으로 골다공증 진단하지 않음, 이차 원인 감별'; }
+      else if (v<=-2.0) { cat='zlow'; title='연령 기대치 이하'; desc='Z점수 ≤ −2.0 (below the expected range for age) — 골밀도만으로 골다공증 진단하지 않음, 이차 원인 감별 (대한골대사학회 진료지침 2026 표 7-1)'; }
       else if (fx!=='none') { cat='pen'; title='연령 기대치 범위 내 (취약골절 동반)'; desc='Z점수 > −2.0이나 취약골절 동반 — 골밀도만으로 판단하지 말고 이차 원인·골격질환 평가 필요'; }
       else { cat='zok'; title='연령 기대치 범위 내'; desc='Z점수 > −2.0 (within the expected range for age)'; }
     }
@@ -613,7 +631,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const altTxt = alt && alt.low ? `${m==='t'?'폐경 전이라면 (Z점수)':'폐경 후라면 (T점수)'}: ${alt.title} — ${alt.low.n} ${m==='t'?'Z':'T'} ${f1(alt.low[m==='t'?'z':'t'])}` : null;
   if (menoAmb) warns.push(['b',`${age}세 여성 — 폐경 여부를 나이(50세)로 추정했습니다. 폐경 전/후에 따라 판정 기준(T/Z)이 달라지므로 월경 상태를 확인해 직접 선택하십시오.${alt && alt.low && alt.cat!==cat ? ' <b>두 기준의 판정이 다릅니다.</b>' : ''}`]);
   // Z점수 판정군에서 이차 원인 체크 (상세 모드)
-  const rfList = (m==='z') ? [['rfGC','스테로이드 약'],['rfHypo','성호르몬 부족'],['rfOther','뼈에 영향을 주는 질환·약물']].filter(([id])=>$(id).checked).map(([,n])=>n) : [];
+  const rfList = (m==='z' && !simple) ? [['rfGC','스테로이드 약'],['rfHypo','성호르몬 부족'],['rfOther','뼈에 영향을 주는 질환·약물']].filter(([id])=>$(id).checked).map(([,n])=>n) : [];
   if (cat==='zok' && rfList.length) warns.push(['w',`Z점수는 연령 기대치 범위 내이나 이차 원인(${rfList.join('·')})이 있습니다 — 정상으로 해석하지 말고 원인 치료와 1~2년 뒤 골밀도 추적을 고려하십시오.`]);
   // 환자 설명용 문구 (Z점수 판정군)
   const ptKey = cat==='zok' && rfList.length ? 'zokrf' : cat;
@@ -647,7 +665,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
     const lowT = Math.min(...sites.filter(s=>s.t!=null).map(s=>s.t));
     if (isFinite(lowT)) notes.push(['p',`참고: IOF는 사춘기 지연이 없는 20세 이상 성인에게 T점수 < −2.5 기준 적용을 제안 — 최저 T ${f1(lowT)}${lowT<-2.5?' (해당)':''}. FRAX는 40세 이상에서만 검증되어 있습니다.`]);
   }
-  if (G.m==='z' && low && low.z<=-2) notes.push(['w','이차 원인 평가: 칼슘·인·ALP·PTH·25(OH)D·신기능·갑상선기능, 성선 호르몬(LH·FSH·에스트로젠/테스토스테론), 프로락틴, 셀리악병 항체, 필요 시 코티솔·IGF-1·24시간 소변 칼슘.']);
+  if (G.m==='z' && low && low.z<=-2) notes.push(['w','이차골다공증 감별 대상: 폐경 전 여성·50세 미만 남성에서 Z점수 ≤ −2.0 (대한골대사학회 진료지침 2026 표 7-1). 기본 검사(표 7-2): 일반혈액검사, 간기능·신기능검사, ALP, 총단백·알부민, 칼슘·인, 갑상선기능(TSH·유리 T4), 24시간 소변 칼슘·나트륨·크레아티닌, PTH, 25(OH)D'+(sex==='M'?', 총 테스토스테론·성선자극호르몬':'')+'. 추가 검사(표 7-3, 의심 시): 혈청·소변 단백전기영동 또는 유리 카파/람다 경쇄(다발골수종), 24시간 소변 유리 코티솔 또는 야간 덱사메타손(1 mg) 억제검사(쿠싱증후군), 필요 시 골생검.']);
   if (G.m==='t') { const zs = sites.filter(s=>s.z!=null); const mz = zs.length? Math.min(...zs.map(s=>s.z)) : null;
     if (mz!=null && mz<=-2) notes.push(['w',`Z점수 ${f1(mz)} (≤ −2.0): 동일 연령 대비 낮은 골밀도 — 이차 골다공증 원인 평가를 고려하십시오.`]); }
   const spT = sp && sp.usable ? sp.t : null, fnT = sites.filter(s=>/^FN/.test(s.k) && s.t!=null).map(s=>s.t);
@@ -699,10 +717,12 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   if (fx!=='none') L.push(`취약골절: ${fx==='major'?'척추/대퇴골':'기타 부위'}`);
   const lowLine = low ? `최저: ${low.n} ${m.toUpperCase()} ${f1(low[key])}${low.k==='LSP' && spApprox ? ' (자동 계산)' : ''} → ${title}${m==='z' && cat==='op' ? ` [Z ≤ −2.0 + ${fx!=='none'?'취약골절':[['rfGC','글루코코티코이드 치료'],['rfHypo','성선저하증'],['rfOther','기타 이차 원인']].filter(([id])=>$(id).checked).map(([,n])=>n).join('·')}]` : ''}` : null;
   if (lowLine) L.push(lowLine);
+  const zRefer = m==='z' && cat==='zlow' && !G.ped ? '연령 기대치 이하 — 이차골다공증 감별 대상(대한골대사학회 진료지침 2026 표 7-1), 진료 권유' : null;
+  if (zRefer) L.push(zRefer);
   if (altTxt) L.push(`※ 폐경 여부 미확인 — ${altTxt}`);
   L.push('(대한골대사학회 골다공증 진료지침 2026)');
   $('emr').textContent = document.body.classList.contains('simple')
-    ? ((lowLine || `판정 불가 — ${m==='t'?'T':'Z'}점수 입력 필요`) + (altTxt ? `\n※ 폐경 여부 미확인 — ${altTxt}` : ''))
+    ? ((lowLine || `판정 불가 — ${m==='t'?'T':'Z'}점수 입력 필요`) + (zRefer ? `\n${zRefer}` : '') + (altTxt ? `\n※ 폐경 여부 미확인 — ${altTxt}` : ''))
     : L.join('\n');
 }
 
