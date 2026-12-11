@@ -287,7 +287,9 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
     <h3>4. 판정 기준</h3>
     <ul>
       <li>폐경 후 여성·50세 이상 남성: <b>T점수</b> (WHO 기준, 유효 부위 중 최저값).</li>
-      <li>폐경 전 여성·50세 미만 남성: <b>Z점수</b> (≤ −2.0 연령 기대치 이하). 주요 위험인자(스테로이드·성선저하·기타)를 체크하면 판정과 안내에 반영됩니다. −2.0 < Z < −1.5이면 이차 원인 검사 고려를 안내합니다(ISCD 기준이 아닌 일부 기관 실무 기준).</li>
+      <li>폐경 전 여성·50세 미만 남성: <b>Z점수</b> (≤ −2.0 연령 기대치 이하). 50세 미만 남성은 골밀도만으로 골다공증을 진단하지 않습니다(ISCD).</li>
+      <li>주요 위험인자(스테로이드·성선저하·기타)를 체크하면 판정과 안내에 반영됩니다(ISCD가 아닌 IOF 및 폐경 전 골다공증 전문가 리뷰 기준).</li>
+      <li><b>ISCD 기준 참고</b>: <a href="https://huydad-bot.github.io/Lab/bmd/ISCD-2023/" target="_blank" rel="noopener">https://huydad-bot.github.io/Lab/bmd/ISCD-2023/</a></li>
     </ul>
     <h3>5. 간단 / 상세</h3>
     <ul>
@@ -318,7 +320,7 @@ details p,details li{font-size:.92rem}
   <table>
     <tr><th>대상</th><th>사용 점수</th><th>판정</th></tr>
     <tr><td>폐경 후 여성 · 50세 이상 남성</td><td>T점수</td><td>≥ −1.0 정상 / −1.0 ~ −2.5 골감소증 / ≤ −2.5 골다공증 / ≤ −2.5 + 취약골절: 심한 골다공증</td></tr>
-    <tr><td>폐경 전 여성 · 50세 미만 남성 · 소아청소년</td><td>Z점수</td><td>≤ −2.0 연령 기대치 이하(이차 원인 감별) / ISCD: Z ≤ −2.0 + 취약골절 또는 주요 위험인자 → 골다공증</td></tr>
+    <tr><td>폐경 전 여성 · 50세 미만 남성 · 소아청소년</td><td>Z점수</td><td>≤ −2.0 연령 기대치 이하(이차 원인 감별) / Z ≤ −2.0 + 취약골절 또는 주요 위험인자 → 골다공증(임상 진단; ISCD 기준 아님 — IOF·전문가 리뷰)</td></tr>
   </table>
   <ul>
     <li>진단 부위: 요추(L1–L4), 대퇴골경부, 대퇴골전체 중 가장 낮은 값. 요추·대퇴 측정 불가 또는 부갑상선항진증에서는 요골 원위 1/3.</li>
@@ -596,7 +598,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
       else { cat='norm'; title='정상'; desc='T점수 ≥ −1.0'; }
     } else {
       const v = low.z, rf = ($('rfGC').checked||$('rfHypo').checked||$('rfOther').checked);
-      if (v<=-2.0 && (fx!=='none'||rf) && !G.ped) { cat='op'; title='골다공증 (ISCD 기준)'; desc = `Z점수 ≤ −2.0 + ${fx!=='none'?'취약골절':'주요 위험인자'}`; }
+      if (v<=-2.0 && (fx!=='none'||rf) && !G.ped) { cat='op'; title='골다공증 (임상 진단)'; desc = `Z점수 ≤ −2.0 + ${fx!=='none'?'취약골절':'주요 위험인자'} (ISCD 기준 아님 — IOF·전문가 리뷰 기준)`; }
       else if (v<=-2.0) { cat='zlow'; title='연령 기대치 이하'; desc='Z점수 ≤ −2.0 (below the expected range for age) — 골밀도만으로 골다공증 진단하지 않음, 이차 원인 감별'; }
       else if (fx!=='none') { cat='pen'; title='연령 기대치 범위 내 (취약골절 동반)'; desc='Z점수 > −2.0이나 취약골절 동반 — 골밀도만으로 판단하지 말고 이차 원인·골격질환 평가 필요'; }
       else { cat='zok'; title='연령 기대치 범위 내'; desc='Z점수 > −2.0 (within the expected range for age)'; }
@@ -614,13 +616,9 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const rfList = (m==='z') ? [['rfGC','스테로이드 약'],['rfHypo','성호르몬 부족'],['rfOther','뼈에 영향을 주는 질환·약물']].filter(([id])=>$(id).checked).map(([,n])=>n) : [];
   if (cat==='zok' && rfList.length) warns.push(['w',`Z점수는 연령 기대치 범위 내이나 이차 원인(${rfList.join('·')})이 있습니다 — 정상으로 해석하지 말고 원인 치료와 1~2년 뒤 골밀도 추적을 고려하십시오.`]);
   // 환자 설명용 문구 (Z점수 판정군)
-  // −2.0 < Z < −1.5: 판정은 "범위 내" 유지, 이차 원인 검사 고려 안내 (ISCD 기준 아님)
-  const zMid = cat==='zok' && low && low.z < -1.5 - 1e-9;
-  if (zMid && !rfList.length) warns.push(['w',`Z점수 ${f1(low.z)} (−2.0 < Z < −1.5): 연령 기대치 범위 내이나 평균보다 낮은 편입니다 — 이차 원인 검사(Ca·P·ALP, 25(OH)D, PTH, 신기능·간기능, TSH, 성호르몬, 복용 약물 등)를 고려하십시오. <span class="hint">※ ISCD 판정 기준이 아닌 일부 기관의 실무 기준(Z < −1.5)</span>`]);
-  const ptKey = cat==='zok' && rfList.length ? 'zokrf' : zMid ? 'zmid' : cat;
+  const ptKey = cat==='zok' && rfList.length ? 'zokrf' : cat;
   const PT = {
     zokrf: `같은 나이·같은 성별인 사람들과 비교하면 아직 <u>보통 범위 안</u>이지만, <u>${rfList.join('·')}</u>처럼 뼈를 약하게 할 수 있는 원인이 있습니다. 그대로 두면 뼈가 더 약해질 수 있어 <u>원인을 치료</u>하고 1~2년 뒤 다시 검사해 변화를 확인합니다.`,
-    zmid: '같은 나이·같은 성별인 사람들과 비교하면 <u>보통 범위 안</u>이지만 <u>평균보다 낮은 편</u>입니다. 뼈에 영향을 주는 다른 원인(호르몬·비타민 D·복용 약물 등)이 없는지 <u>검사를 해보는 것</u>이 좋겠습니다.',
     zok: `같은 나이·같은 성별인 사람들과 비교하면 <u>보통 범위 안</u>입니다.${low && low.z < 0 ? ' 그러나, 점수가 평균보다 약간 낮은편에 속합니다.' : ''}`,
     zlow: '같은 나이·같은 성별 100명 중 <u>아래쪽 2~3명</u>에 해당할 만큼 뼈가 약합니다. 나이만으로는 설명되지 않아, 뼈를 약하게 하는 <u>다른 원인</u>(호르몬·비타민 D·복용 약물·장 흡수 문제 등)이 있는지 검사합니다. 원인을 치료하면 뼈가 좋아지는 경우가 많습니다.'
   };
@@ -656,7 +654,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   if (spT!=null && fnT.length) { const d = r1(Math.min(...fnT) - spT); if (d>=1.0-1e-9) notes.push(['w',`요추 T점수가 대퇴골경부보다 ${d.toFixed(1)} 낮음 (≥ 1.0): FRAX 주요골다공증골절위험 상향 보정을 고려하십시오.`]); }
   const spApprox = sp && (m==='t' ? sp.approxT : sp.approxZ);
   if (spApprox && low && low.k==='LSP') warns.push(['w dt',`요추 ${sp.label} 값은 자동 계산(개별 점수 평균)입니다 — 확정 판정에는 장비값을 "${sp.nEx?'제외 후 합계':'L1–L4 합계'}" 칸에 입력하십시오.`]);
-  if (spApprox && low && low.k==='LSP') { const cut = m==='t' ? [-2.5,-1.0] : [-2.0]; const nc = cut.filter(c=>Math.abs(low[key]-c)<=0.15); if (nc.length) warns.push(['b dt',`자동 계산값이 판정 경계(${nc.map(f1).join(', ')}) 근처여서 장비값에 따라 판정이 바뀔 수 있습니다.`]); }
+  if (spApprox && low && low.k==='LSP') { const cut = m==='t' ? [-2.5,-1.0] : [-2.0]; const nc = cut.filter(c=>Math.abs(low[key]-c)<=0.15); if (nc.length) warns.push(['b',`요추 ${sp.label} 값은 자동 계산(개별 점수 평균)이며 판정 경계(${nc.map(f1).join(', ')}) 근처여서 장비값에 따라 판정이 바뀔 수 있습니다 — 결과지의 장비값을 "${sp.nEx?'제외 후 합계':'L1–L4 합계'}" 칸에 입력하십시오.`]); }
   if (fx!=='none' && G.m==='t') notes.push(['b','취약골절 병력: 골밀도와 무관하게 골다공증 치료 대상입니다. 최근 골절(특히 2년 이내)은 초고위험군 평가와 골형성촉진제 우선 고려 대상인지 검토하십시오.']);
   if (m==='t' && cat==='pen' && fx==='none') notes.push(['','골감소증: FRAX(fraxplus.org, 대한민국) 10년 골절위험으로 치료 필요성을 평가하십시오. (국내 치료 기준 미정립, 미국·캐나다: 대퇴골절 ≥ 3% 또는 주요골절 ≥ 20%)']);
   if (!notes.length) notes.push(['g','특이 소견 없음']);
@@ -683,7 +681,11 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   ins.push(['',`추적검사 간격: ${allNorm?'정상 골밀도 → 2년':'1년 이상'} (스테로이드 3개월 이상·부갑상선항진증 약물치료 시 별도 기준)`]);
   $('ins').innerHTML = ins.map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
 
-  if (m==='z' && !G.ped && !menoAmb) { const ts = sites.filter(s=>s.t!=null).map(s=>s.t); warns.push(['w',`${G.who}은 Z점수로 판정합니다${ts.length ? ` — T점수(최저 ${f1(Math.min(...ts))})는 판정에 사용하지 않습니다` : ''}.`]); }
+  if (m==='z' && !G.ped && !menoAmb) { const ts = sites.filter(s=>s.t!=null).map(s=>s.t); const rfClin = [['rfGC','글루코코티코이드 치료'],['rfHypo','성선저하증'],['rfOther','기타 이차 원인']].filter(([id])=>$(id).checked).map(([,n])=>n);
+    const why = cat==='op' ? ` 판정 근거: <b>Z점수 ≤ −2.0 + ${fx!=='none'?'취약골절':`주요 위험인자(${rfClin.join('·')})`}</b> → 골다공증(임상 진단). T점수가 아닌 Z점수와 위험인자로 판정한 결과입니다.` : '';
+    warns.push(['w',`${G.who}은 Z점수로 판정합니다${ts.length ? ` — T점수(최저 ${f1(Math.min(...ts))})는 판정에 사용하지 않습니다` : ''}.${why}`]);
+    // 주요 위험인자 체크 시: IOF는 이차 원인이 있는 젊은 성인에서 T점수 ≤ −2.5 기준 적용을 제안 (ISCD 기준 아님, 참고 표시만 — 판정은 Z점수 유지)
+    if (rfList.length && ts.length) { const mt = Math.min(...ts); warns.push(['w dt',`참고: 주요 위험인자(${rfClin.join('·')})가 있으면 IOF는 T점수 ≤ −2.5 기준 적용을 제안합니다 — 최저 T ${f1(mt)}${mt<=-2.5+1e-9?' (해당)':' (해당 없음)'}. 본 판정은 Z점수 기준이며, T점수 기준은 참고용입니다(ISCD 기준 아님).`]); } }
   if (low && low.k==='RAD') warns.push(['w','최저 부위가 요골 1/3입니다 — 지침상 진단에는 쓰지만 급여 기준(중심골)에는 포함되지 않습니다.']);
   if (sp && sp.keep.length) warns.push(['w',`${sp.keep.join('·')}: 인접 요추와 차이가 기준을 넘지만 판독자 확인으로 포함했습니다.`]);
   if (!low) warns.unshift(['b',`${G.who}은 ${m==='t'?'T':'Z'}점수로 판정합니다 — ${m==='t'?'T':'Z'}점수를 입력하십시오.`]);
@@ -695,7 +697,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   if (sp) L.push(`요추: ${sp.usable ? `${sp.label} T ${f1(sp.t)}${sp.approxT?'(자동 계산)':''} / Z ${f1(sp.z)}${sp.approxZ?'(자동 계산)':''}` : '평가 불가 (평가 가능 요추 2개 미만)'}${Object.keys(sp.excluded).length ? ` — 제외: ${Object.entries(sp.excluded).map(([k,v])=>`${k}(${v})`).join(', ')}` : ''}`);
   sites.filter(s=>s.k!=='LSP').forEach(s=>L.push(`${s.n}: T ${f1(s.t)} / Z ${f1(s.z)}`));
   if (fx!=='none') L.push(`취약골절: ${fx==='major'?'척추/대퇴골':'기타 부위'}`);
-  const lowLine = low ? `최저: ${low.n} ${m.toUpperCase()} ${f1(low[key])}${low.k==='LSP' && spApprox ? ' (자동 계산)' : ''} → ${title}` : null;
+  const lowLine = low ? `최저: ${low.n} ${m.toUpperCase()} ${f1(low[key])}${low.k==='LSP' && spApprox ? ' (자동 계산)' : ''} → ${title}${m==='z' && cat==='op' ? ` [Z ≤ −2.0 + ${fx!=='none'?'취약골절':[['rfGC','글루코코티코이드 치료'],['rfHypo','성선저하증'],['rfOther','기타 이차 원인']].filter(([id])=>$(id).checked).map(([,n])=>n).join('·')}]` : ''}` : null;
   if (lowLine) L.push(lowLine);
   if (altTxt) L.push(`※ 폐경 여부 미확인 — ${altTxt}`);
   L.push('(대한골대사학회 골다공증 진료지침 2026)');
