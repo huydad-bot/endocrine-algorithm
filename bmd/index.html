@@ -21,7 +21,7 @@
    COLOUR/TYPE: 지침 도구와 같은 청록 #1F5E7E, Pretendard
    LAYOUT: 2열(입력 | 결과 sticky), 900px 이하 1열 */
 :root{color-scheme:light dark;--fz:16px;
---bg:light-dark(#F2F5F7,#0f171d);--sf:light-dark(#fff,#16222a);--ink:light-dark(#16212B,#e6edf2);--mu:light-dark(#56646F,#9aabb8);
+--bg:light-dark(#EDEEF0,#0f171d);--sf:light-dark(#fff,#16222a);--ink:light-dark(#16212B,#e6edf2);--mu:light-dark(#56646F,#9aabb8);
 --ln:light-dark(#C9D3DA,#2d3c47);--ac:light-dark(#1F5E7E,#7fbfdf);--acs:light-dark(#E3EEF4,#1b3342);
 --ok:light-dark(#2C6A43,#7fd39c);--okb:light-dark(#E9F3EC,#16301f);--wn:light-dark(#85600F,#e9c06a);--wnb:light-dark(#FBF3DF,#33290f);
 --bd:light-dark(#A13D33,#f08f84);--bdb:light-dark(#FBEDEA,#3a1a16);--pu:light-dark(#6A4C93,#c3a8ec);--pub:light-dark(#F1ECF8,#2a2038)}
@@ -91,9 +91,9 @@ main{max-width:1320px;margin:0 auto;padding:20px max(3vw,14px) 40px;display:grid
 .thumbs a{display:block;border:1px solid var(--ln);border-radius:6px;overflow:hidden;line-height:0}
 .thumbs img{height:90px;width:auto}
 #impTxt{white-space:pre-wrap;font-size:.75rem;max-height:240px;overflow:auto;background:var(--bg,#f6f7f9);padding:8px;border-radius:6px}
-table.bmd input.ocr{background:#FFF4C2;border-color:#E3B341}
-table.bmd input.ocrq{background:#FFE1CC;border-color:#D9622B;box-shadow:0 0 0 2px rgba(217,98,43,.25)}
-input.age.ocr{background:#FFF4C2;border-color:#E3B341}
+table.bmd input.ocr{background:#FFF4C2;border-color:#E3B341;color:#16212B}
+table.bmd input.ocrq{background:#FFE1CC;border-color:#D9622B;color:#16212B;box-shadow:0 0 0 2px rgba(217,98,43,.25)}
+input.age.ocr{background:#FFF4C2;border-color:#E3B341;color:#16212B}
 .imp-leg{display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-.1em;margin:0 3px 0 8px;border:1px solid}
 .disc ul{margin:0;padding-left:1.1em;color:var(--mu);font-size:.82rem;line-height:1.6}
 .disc li+li{margin-top:3px}
@@ -107,7 +107,7 @@ input.age.ocr{background:#FFF4C2;border-color:#E3B341}
 .seg input:checked+span{background:var(--ac);color:var(--sf);font-weight:700}
 .seg input:focus-visible+span{outline:3px solid var(--wn);outline-offset:-3px}
 .seg label+label span{border-left:1px solid var(--ln)}
-input[type=number]{width:5.2em;font-size:1rem;padding:7px 8px;border:1.5px solid var(--ln);border-radius:8px;background:var(--bg);text-align:right;min-height:40px}
+input[type=number]{width:5.2em;font-size:1rem;padding:7px 8px;border:1.5px solid var(--ln);border-radius:8px;background:var(--sf);text-align:right;min-height:40px}
 input[type=number]:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
 input.bad{border-color:var(--bd)}
 select{padding:7px 8px;border:1.5px solid var(--ln);border-radius:8px;background:var(--bg);min-height:40px;font-size:.9rem;max-width:100%}
@@ -166,7 +166,7 @@ table.bmd th{font-size:.78rem;color:var(--mu);font-weight:700;text-align:center;
 table.bmd th:first-child{text-align:left}
 table.bmd td{padding:5px 4px;border-bottom:1px solid var(--ln);vertical-align:middle;text-align:center}
 table.bmd td:first-child{text-align:left;font-weight:700;white-space:nowrap}
-table.bmd tr.grp td{background:color-mix(in srgb,var(--gc,var(--ac)) 11%,var(--sf));color:var(--gc,var(--ac));font-weight:800;font-size:.84rem;padding:6px 10px;text-align:left;box-shadow:inset 4px 0 0 var(--gc,var(--ac))}
+table.bmd tr.grp td{background:var(--ac);color:light-dark(#fff,#0f171d);font-weight:800;font-size:.84rem;padding:7px 12px;text-align:left}   /* 부위 제목: 상단 제목과 같은 바탕색 + 흰 글자 */
 table.bmd tbody tr:not(.grp) td:first-child{padding-left:12px}
 table.bmd tr.ex td{background:var(--bdb)}
 table.bmd tr.ex td:first-child{text-decoration:line-through;color:var(--bd)}
@@ -272,7 +272,7 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
       <li><b>결과지 불러오기</b>: PDF·화면 캡처·사진을 끌어다 놓거나 선택하고, 캡처는 Ctrl+V(⌘V)로 붙여넣습니다. 요추·대퇴부처럼 여러 장은 한꺼번에 또는 한 장씩 이어서 넣으면 값이 합쳐지며, 성별·나이가 다른 결과지를 넣으면 다른 환자로 보고 새로 시작합니다.</li>
       <li><b>📷 카메라 촬영 (휴대폰)</b>: 결과지 불러오기 안의 카메라 단추로 바로 찍습니다. 환자 정보 줄부터 결과 표까지 한 화면에, 정면에서 반사 없이 찍으십시오.</li>
     </ol>
-    <p style="margin:6px 0 0">불러오기·촬영으로 채운 칸은 <span class="mk" style="background:#FFF4C2;border-color:#E3B341">노란색</span>, 확실하지 않은 칸은 <span class="mk" style="background:#FFE1CC;border-color:#D9622B">주황색</span>입니다. 자동 인식은 숫자나 부호를 잘못 읽을 수 있으므로 <b>반드시 원본과 대조</b>하고, 직접 고치면 표시가 사라집니다.</p>
+    <p style="margin:6px 0 0">입력 칸은 기본적으로 <b>배경색이 없고</b>, 불러오기·촬영으로 채운 칸만 <span class="mk" style="background:#FFF4C2;border-color:#E3B341">노란색</span>, 확실하지 않은 칸은 <span class="mk" style="background:#FFE1CC;border-color:#D9622B">주황색</span>입니다. 자동 인식은 숫자나 부호를 잘못 읽을 수 있으므로 <b>반드시 원본과 대조</b>하고, 직접 고치면 표시가 사라집니다.</p>
     <h3>2. 환자 정보</h3>
     <ul>
       <li>폐경 여부는 50세를 기준으로 추정합니다. 실제 월경 상태를 알면 <b>전/후를 직접 선택</b>하십시오.</li>
