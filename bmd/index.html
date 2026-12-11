@@ -121,6 +121,30 @@ select{padding:7px 8px;border:1.5px solid var(--ln);border-radius:8px;background
 .seg.sm span{padding:4px 11px;min-height:34px;line-height:24px;font-size:.88rem}
 input.age{width:4em;min-height:34px;padding:4px 8px}
 .prow+.hint{margin:6px 0 10px}
+/* 버튼·선택 상자 마우스 효과 */
+.sb{transition:background .15s,color .15s,transform .12s,box-shadow .15s}
+.sb:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(16,33,43,.15)}
+.sb:active{transform:translateY(0);box-shadow:none}
+main .seg span{transition:background .15s,color .15s,box-shadow .15s}
+main .seg label:hover input:not(:checked)+span{background:var(--acs);color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
+main .seg label:active span{filter:brightness(.92)}
+/* 환자 정보(성별·폐경): 선택된 칸에 ✓ 표시와 눌림 효과 */
+.prow .seg.sm input:checked+span::before{content:'✓ ';font-weight:800}
+.prow .seg.sm input:checked+span{box-shadow:inset 0 -3px 0 rgba(0,0,0,.22);animation:segPop .25s ease-out}
+@keyframes segPop{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+/* 폐경 여부를 나이로 추정만 한 상태: 점선·연한 색으로 구분 (직접 클릭하면 진한 색) */
+#menoRow.est .seg.sm{border-style:dashed}
+#menoRow.est .seg.sm input:checked+span{background:var(--acs);color:var(--ac);box-shadow:none}
+#menoRow.est .seg.sm input:checked+span::before{content:'추정 '}
+#menoHint.ok{color:var(--ok);font-weight:600}
+/* 머리글 간단/상세·사용법 버튼 */
+header .seg.mode span{transition:background .15s,color .15s,box-shadow .15s}
+header .seg.mode label:hover input:not(:checked)+span{background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)}
+header .seg.mode input:checked+span::before{content:'✓ ';font-weight:800}
+header .seg.mode input:checked+span{animation:segPop .25s ease-out}
+header .seg.mode label:active span{filter:brightness(.9)}
+header .helpBtn{transition:background .15s,transform .12s,box-shadow .15s}
+header .helpBtn:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.2)}
 details.rfl{margin:4px 0 0 26px;padding:6px 12px;font-size:.84rem;background:var(--bg)}
 details.rfl summary{font-size:.84rem;font-weight:700;min-height:28px}
 details.rfl ul{margin:2px 0 6px;padding-left:1.1em;line-height:1.55}
@@ -514,6 +538,8 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const simple = document.body.classList.contains('simple');   // 간단 모드(검진용): 골밀도 수치만으로 분류 — 취약골절·주요 위험인자 미반영
   const sex = radio('sex'), age = num('age'), meno = radio('meno'), fx = simple ? 'none' : $('fx').value, thr = radio('thr');
   $('menoRow').classList.toggle('hide', sex!=='F'); $('menoHint').classList.toggle('hide', sex!=='F');
+  $('menoRow').classList.toggle('est', !menoTouched); $('menoHint').classList.toggle('ok', menoTouched);
+  $('menoHint').textContent = menoTouched ? `✓ 폐경 ${meno==='pre'?'전':'후'}으로 직접 선택됨` : '폐경 여부는 50세 전후로 임의 추정(점선·연한 색) — 실제 폐경 여부를 알면 전/후를 클릭';
   const G = group(sex, age, meno);
   $('rfBox').classList.toggle('hide', !G || G.m!=='z');
   const notes=[], ins=[], hold=[], warns=[];
