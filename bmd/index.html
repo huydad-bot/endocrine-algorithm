@@ -137,6 +137,16 @@ main .seg label:active span{filter:brightness(.92)}
 #menoRow.est .seg.sm input:checked+span{background:var(--acs);color:var(--ac);box-shadow:none}
 #menoRow.est .seg.sm input:checked+span::before{content:none}
 #menoHint.ok{color:var(--ok);font-weight:600}
+table.rx{width:100%;border-collapse:collapse;font-size:.84rem;line-height:1.45}
+table.rx th{font-size:.76rem;color:var(--mu);font-weight:700;text-align:left;padding:6px 6px;border-bottom:1.5px solid var(--ln);vertical-align:bottom}
+table.rx td{padding:6px;border-bottom:1px solid var(--ln);vertical-align:top}
+table.rx td small{display:block;color:var(--mu);font-size:.74rem;font-weight:500}
+table.rx td.c{color:var(--ac);font-weight:700;font-size:.78rem;white-space:nowrap}
+table.rx th.f,table.rx th.m,table.rx td.f,table.rx td.m{text-align:center;width:4.6em}
+table.rx .y{color:var(--ok);font-weight:800}table.rx .n{color:var(--mu)}
+table.rx[data-sex=F] td.f,table.rx[data-sex=F] th.f,table.rx[data-sex=M] td.m,table.rx[data-sex=M] th.m{background:var(--acs)}
+.rxl{margin:10px 0 6px;padding-left:1.1em;font-size:.82rem;line-height:1.55;color:var(--ink)}.rxl li+li{margin-top:4px}
+#rxNote:empty{display:none}#rxNote{margin-bottom:10px;padding:8px 11px;border-radius:8px;background:var(--wnb);border-left:4px solid var(--wn);font-size:.86rem}
 .fxInfo{font:inherit;font-size:.85rem;font-weight:700;color:var(--ac);background:transparent;border:0;border-bottom:1.5px dashed var(--ac);padding:2px 0;cursor:pointer;text-align:left;transition:color .15s}
 .fxInfo:hover{color:var(--wn);border-bottom-color:var(--wn)}
 .fxInfo:focus-visible{outline:3px solid var(--wn);outline-offset:2px}
@@ -302,6 +312,20 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
   <section class="card dt"><h2><span class="ic" style="--c:var(--wn)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>임상 참고</h2><ul class="notes" id="notes"></ul></section>
   <section class="card dt"><h2><span class="ic" style="--c:var(--ok)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>건강보험 급여 참고 <span class="hint" style="font-weight:500">(2026.8.1 기준)</span></h2><ul class="notes" id="ins"></ul></section>
   <section class="card emrc"><h2><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg></span>골밀도 검사 판정</h2><ul class="notes" id="warn"></ul><pre id="emr">—</pre><div id="ptBox"></div><button class="cp" id="cpBtn" type="button">요약 복사</button> <span id="cpMsg" class="hint"></span></section>
+  <section class="card dt hide" id="rxCard" aria-labelledby="h-rx"><h2 id="h-rx"><span class="ic" style="--c:var(--ok)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg></span>골다공증 치료 가능 약제 <span class="hint" style="font-weight:500">(남/여)</span></h2>
+    <div id="rxNote"></div>
+    <div class="scroll"><table class="rx" id="rxTbl">
+      <thead><tr><th>계열</th><th>약제 · 용법</th><th class="f">폐경 후<br>여성</th><th class="m">남성</th><th>급여 요점</th></tr></thead>
+      <tbody><tr><td class="c">비스포스포네이트</td><td><b>알렌드로네이트</b><small>경구 70 mg/주, 5·10 mg/일, 비타민D 복합제, 액제·장용정</small></td><td class="f"><span class="y">●</span></td><td class="m"><span class="y">●</span></td><td class="i">일반원칙</td></tr><tr><td class="c"></td><td><b>리세드로네이트</b><small>경구 35 mg/주, 150 mg/월, 75 mg 연속 2일/월, 비타민D 복합제</small></td><td class="f"><span class="y">●</span></td><td class="m"><span class="y">●</span><small>35 mg/주 제형</small></td><td class="i">일반원칙</td></tr><tr><td class="c"></td><td><b>이반드로네이트</b><small>경구 150 mg/월, 정맥 3 mg/3개월</small></td><td class="f"><span class="y">●</span></td><td class="m"><span class="n">—</span></td><td class="i">일반원칙</td></tr><tr><td class="c"></td><td><b>졸레드로네이트</b><small>정맥 5 mg/년</small></td><td class="f"><span class="y">●</span></td><td class="m"><span class="y">●</span></td><td class="i">T ≤ −2.5: 1회, 골절: 3회, 추적 시 총 6회까지</td></tr><tr><td class="c">RANKL 억제제</td><td><b>데노수맙</b><small>피하 60 mg/6개월</small></td><td class="f"><span class="y">●</span></td><td class="m"><span class="y">●</span></td><td class="i">T ≤ −2.5: 1년(2회), 골절: 3년(6회), 추적 시 계속</td></tr><tr><td class="c">SERM</td><td><b>랄록시펜·바제독시펜</b><small>경구 1일 1회 (비타민D 복합제 있음)</small></td><td class="f"><span class="y">●</span></td><td class="m"><span class="n">—</span></td><td class="i">일반원칙</td></tr><tr><td class="c">호르몬요법</td><td><b>에스트로젠 등</b><small>경구·경피</small></td><td class="f"><span class="y">●</span><small>폐경기증후군 동반</small></td><td class="m"><span class="n">—</span></td><td class="i">폐경기증후군 + T ≤ −1.0, 매 12개월 재평가, 60세까지</td></tr><tr><td class="c">골형성촉진제</td><td><b>테리파라타이드 (포스테오)</b><small>피하 20 µg/일</small></td><td class="f"><span class="y">●</span></td><td class="m"><span class="y">●</span></td><td class="i">65세 이상 + T ≤ −2.5 + 골다공증성 골절 2개 이상 + 골흡수억제제 효과 없음/사용 불가 → 최대 24개월</td></tr><tr><td class="c"></td><td><b>테리파라타이드 아세테이트 (테리본)</b><small>피하</small></td><td class="f"><span class="y">●</span></td><td class="m"><span class="n">—</span></td><td class="i">65세 이상 폐경 후 여성, 조건 위와 같음 → 최대 72주</td></tr><tr><td class="c"></td><td><b>로모소주맙</b><small>피하 210 mg/월 × 12</small></td><td class="f"><span class="y">●</span></td><td class="m"><span class="n">비급여</span><small>적응증은 있음</small></td><td class="i">65세 이상 폐경 후 여성 + T ≤ −2.5 + 골절 2개 이상 + BP 효과 없음/사용 불가 → 12회</td></tr><tr><td class="c">보조</td><td><b>칼슘·비타민D (복합제 포함)</b><small>경구</small></td><td class="f"><span class="y">●</span></td><td class="m"><span class="y">●</span></td><td class="i">T ≤ −1.0 (골다공증 치료 목적)</td></tr></tbody></table></div>
+    <ul class="rxl">
+      <li><b>남성 허가 제형</b>(표 14-1·22-1): 알렌드로네이트 — 모든 제형, 리세드로네이트 — 35 mg/주, 35 mg + 콜레칼시페롤 5,600 IU/주(EC 장용정 제외), 테리파라타이드 — 1일 1회 20 µg 피하주사제형만.</li>
+      <li><b>일반원칙</b>(고시 제2026-42호): 허가사항 범위 내에서 중심골 DXA T ≤ −2.5, QCT ≤ 80 mg/cm³, 또는 골다공증성 골절(대퇴골·척추·요골·상완골·골반골·천골·발목) 확인 시. T ≤ −2.5는 1년, 골절은 3년 인정, 추적에서 T ≤ −2.5이면 계속. 추적 −2.5 &lt; T ≤ −2.0이면 1년씩 최대 2년 추가.</li>
+      <li><b>글루코코티코이드 투여 환자</b>(6개월 내 90일 초과, 프레드니솔론 총 450 mg 이상): 알렌드로네이트·리세드로네이트 경구제, 졸레드로네이트, 데노수맙. 폐경 후 여성·50세 이상 남성 T &lt; −1.5, 폐경 전 여성·50세 미만 남성 Z &lt; −3.0.</li>
+      <li>병용: 호르몬요법과 비호르몬요법, 비호르몬요법끼리는 병용 불가(칼슘 병용, 비스포스포네이트·SERM의 비타민D 복합제, 비스포스포네이트 + 활성형 비타민D3 단일제는 가능).</li>
+      <li>폐경 전 여성·50세 미만 남성: 비스포스포네이트는 뼈에 오래 남으므로 임신 계획이 있으면 주의(리세드로네이트 선호, 12개월 내 임신 계획 시 시작하지 않음), 데노수맙은 일차 치료로 권장하지 않음, SERM은 폐경 전 여성에 사용 금지(진료지침 2026 제22·23장).</li>
+    </ul>
+    <p class="hint">출처: 대한골대사학회 골다공증 진료지침 2026 표 14-1·표 22-1·제23장·제34장 보험지침. 약제별 최신 허가사항과 고시를 확인하십시오.</p>
+  </section>
   <section class="card disc" aria-labelledby="h-disc"><h2 id="h-disc"><span class="ic" style="--c:var(--mu)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 16.5v.5"/></svg></span>면책 및 주의사항</h2>
     <ul>
       <li>본 프로그램은 진료 보조 및 교육용 참고 도구이며 의학적 진단이나 치료 결정을 대신하지 않습니다. 최종 판정은 영상 확인과 임상적 판단에 따라 판독의가 내려야 합니다.</li>
@@ -574,6 +598,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const G = group(sex, age, meno);
   $('rfBox').classList.toggle('hide', !G || G.m!=='z');
   const notes=[], ins=[], hold=[], warns=[];
+  $('rxCard').classList.add('hide');
   $('ptBox').innerHTML = '';
   // 지난번 자동 표시는 지우고 매번 새로 판단 (값이 바뀌면 제외 요추도 바뀜)
   autoSet.forEach(k => { if ($('x_'+k).value==='diff') $('x_'+k).value=''; });
@@ -703,6 +728,14 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
     <div class="v">${title}</div><div class="d">${desc}</div>
     ${low?`<div class="d" style="margin-top:6px">최저 부위: <b>${low.n}</b> <span class="big">${m.toUpperCase()} ${f1(low[key])}</span></div>${scaleHTML(low[key], m)}`:''}${altTxt?`<div class="d alt">${altTxt}</div>`:''}`;
   $('ptBox').innerHTML = PT[ptKey] && !(alt && alt.low && alt.cat!==cat) ? `<div class="pt"><b>💬 환자 설명</b>${PT[ptKey]}</div>` : '';
+  // 골다공증 판정 시 치료 가능 약제 (상세 모드)
+  if (cat==='op' || cat==='sev') {
+    $('rxCard').classList.remove('hide'); $('rxTbl').dataset.sex = sex;
+    $('rxNote').innerHTML = m==='z' ? (sex==='F'
+      ? '<b>폐경 전 여성</b>: 표의 약제 대부분은 폐경 후 여성·남성 골다공증으로 허가되어 있어 급여 적용이 어렵습니다. 원인 질환 교정(성선저하증이면 여성호르몬 보충 우선)이 치료의 출발점입니다(진료지침 2026 제23장).'
+      : '<b>50세 미만 남성</b>: 남성 허가 약제(표의 "남성" ●)는 사용할 수 있으나, 지침상 약물치료는 Z ≤ −2.0 + 골다공증골절일 때 고려하며 이차 원인 교정이 우선입니다(진료지침 2026 제22장).')
+      : '';
+  }
 
   // 부위표
   const lo=-4.5, hi=2, pos = x => ((Math.max(lo,Math.min(hi,x))-lo)/(hi-lo)*100);
