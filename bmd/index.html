@@ -783,9 +783,9 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
 }
 
 // 간단/상세 모드
-let mode='simple'; try{ mode = localStorage.getItem('bmdMode')||'simple'; }catch(e){}
+let mode='simple';   // 항상 간단 모드로 시작 (이전에 쓴 모드를 기억하지 않음)
 const applyMode=()=>{ document.body.classList.toggle('simple', mode==='simple'); document.querySelector(`input[name=mode][value=${mode}]`).checked=true; };
-document.querySelectorAll('input[name=mode]').forEach(e=>e.addEventListener('change',()=>{ mode=e.value; applyMode(); render(); try{localStorage.setItem('bmdMode',mode);}catch(x){} }));
+document.querySelectorAll('input[name=mode]').forEach(e=>e.addEventListener('change',()=>{ mode=e.value; applyMode(); render(); }));
 applyMode();
 
 
