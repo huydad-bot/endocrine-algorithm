@@ -266,7 +266,7 @@ html[data-theme=dark] a{color:#8cc0f5}
 }
 .disc details.ver{margin-bottom:10px}.disc details.ver>summary{cursor:pointer;font-weight:700;color:var(--muted);width:max-content}.disc details.ver>summary:hover{color:var(--ink)}.disc .verb{margin-top:6px}
 .bwinfo{cursor:pointer;color:var(--pri);text-decoration:underline dotted;text-underline-offset:3px}.bwinfo.on{text-decoration:underline}.bwi{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--pri);color:#fff;font-size:.65rem;font-weight:800;text-decoration:none;vertical-align:1px}
-.bwhelp{margin-top:10px;padding:9px 14px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:10px;font-size:.85rem}.bwhelp ul{margin:4px 0 6px;padding-left:20px}.bwhelp li{padding:1px 0}.bwnote{font-size:.78rem;color:var(--muted)}
+.bwhelp{margin-top:10px;padding:9px 14px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:10px;font-size:.85rem}.bwhelp ul{margin:4px 0 6px;padding-left:20px}.bwhelp li{padding:1px 0!important;position:static!important;counter-increment:none!important;border:0!important;list-style:disc}.bwhelp ol li{list-style:decimal}.bwhelp li::before,.bwhelp li::after{display:none!important}.bwnote{font-size:.78rem;color:var(--muted)}
 .hbtn.np{background:#fff3cd;color:#7a4b00;border-color:#e0b04a;font-weight:700}
 html[data-theme=dark] .hbtn.np{background:#3a2e10;color:#f6d77a;border-color:#8a6d1e}
 </style>
@@ -304,7 +304,7 @@ html[data-theme=dark] .hbtn.np{background:#3a2e10;color:#f6d77a;border-color:#8a
   </div>
   <div id="main"></div>
   <div class="disc">
-    <details class="ver"><summary>버전 정보</summary><div class="verb"><b>버전</b> 2026-12-14 — β-hydroxybutyrate (ketone body) 표기, 약어집에 ketone body 추가 (β-OHB와 동일하지 않음 명시), DKA 주의에 요케톤 검사 한계 추가, BWPS 유발요인 목록·25–44점 치료 강도 주석, JTA TS1/TS2 진단기준 설명 추가, 점액수종 혼수 국내용 (L-tube levothyroxine + liothyronine, IV 긴급도입) 처방으로 개정, 고칼슘혈증 calcitonin 국내 공급 불안정 반영 (재고 있을 때만, 없으면 생략)<br>2026-12-01e — DKA 칼륨·중탄산염, HHS 해소 기준, Hartmann 계산 및 저장 경고 보완<br>2026-12-01d — 설정 저장 실패 시 입력 되돌림·반복 경고 수정, 중탄산염 KCl 조건 명시<br>2026-12-01c — 추가 검증: 저장 실패·격리·입력 범위·ASRA·전해질 안전성 보완<br>2026-12-01b — 3차 안전성 수정: BWPS 7항목 모두 입력 시에만 판정, 복제는 원본 템플릿만·이전 버전 문안 격리, HHS 인슐린 분기 기준(β-OHB &lt;3.0·pH ≥7.3·HCO3 ≥18) 및 계산기 K·pH·β-OHB 입력, 신부전·투석 KCl·수액 개별화, 분만 중 제1형 인슐린 유지, TPP·갈색세포종 처방 분리, ASRA 2025 저/고용량·재개 시점, 인슐린 기저 50% 우선 배분, 저Na 150 mL 계산 보정, 새 환자 초기화 범위 확대, JSON app·ver·중복 ID 검증<br>
+    <details class="ver"><summary>버전 정보</summary><div class="verb"><b>버전</b> 2026-12-15 — β-hydroxybutyrate (주요 ketone body) 표기, 외부 검토 반영: 갑상선 폭풍 β차단제 상태별 표·BWPS 저점수 임상 판단, 점액수종 혼수 T3 선택 처방·IV 전환 개별화·근거 수준·3% NaCl 증상 기준·재가온 속도 삭제, denosumab Day 1·8·15·29, 프롤리아 참고사항 이동, zoledronic acid CrCl·AKI 평가, tolvaptan 조기 과교정 대응, 저혈당 치료 우선, SIADH 탈염 설명 (요 Na+K), NaCl+furosemide 제한적, 고나트륨혈증 NS·고혈당 수액, 부분형 요붕증, DKA JBDS 중증 지표, 2021 K-TIRADS, 고칼륨혈증 calcium chloride·CPS 구분, CKD 칼슘 정주 개별화, 25(OH)D 정상 범위<br>2026-12-14 — β-hydroxybutyrate (주요 ketone body) 표기, 약어집에 ketone body 추가 (β-OHB와 동일하지 않음 명시), DKA 주의에 요케톤 검사 한계 추가, BWPS 유발요인 목록·25–44점 치료 강도 주석, JTA TS1/TS2 진단기준 설명 추가, 점액수종 혼수 국내용 (L-tube levothyroxine + liothyronine, IV 긴급도입) 처방으로 개정, 고칼슘혈증 calcitonin 국내 공급 불안정 반영 (재고 있을 때만, 없으면 생략), denosumab 120 mg 반복 용법·국내 허가 외·종료 시점 명시, 엑스지바 프리필드시린지 표기·프롤리아 예외 상황 명시, 저칼슘혈증 cholecalciferol 보충 이유·국내 대표 제제 설명 추가, SIADH tolvaptan 국내 허가 조건·입원 개시·30일·금기 추가, tolvaptan·삼스카·vaptan 약어집·검색 등록, SIADH NS 투여 시 Na 저하 기전, 삼투성 탈수초 증후군 진단·처치 설명 추가, 고나트륨혈증 치료 순서 문구 (자유수 보충 우선)·체액 상태별 수액 선택 추가<br>2026-12-01e — DKA 칼륨·중탄산염, HHS 해소 기준, Hartmann 계산 및 저장 경고 보완<br>2026-12-01d — 설정 저장 실패 시 입력 되돌림·반복 경고 수정, 중탄산염 KCl 조건 명시<br>2026-12-01c — 추가 검증: 저장 실패·격리·입력 범위·ASRA·전해질 안전성 보완<br>2026-12-01b — 3차 안전성 수정: BWPS 7항목 모두 입력 시에만 판정, 복제는 원본 템플릿만·이전 버전 문안 격리, HHS 인슐린 분기 기준(β-OHB &lt;3.0·pH ≥7.3·HCO3 ≥18) 및 계산기 K·pH·β-OHB 입력, 신부전·투석 KCl·수액 개별화, 분만 중 제1형 인슐린 유지, TPP·갈색세포종 처방 분리, ASRA 2025 저/고용량·재개 시점, 인슐린 기저 50% 우선 배분, 저Na 150 mL 계산 보정, 새 환자 초기화 범위 확대, JSON app·ver·중복 ID 검증<br>
     <b>2차</b> 2026-12-01 — HHS 인슐린 계산(0.05/0.1 units/kg/h 구분)·HHS Order set 추가, 환자별 회신 임시 작업화(자동 저장 폐지)·'새 환자' 버튼, 고칼슘혈증 항흡수제 단일 선택, 고칼륨혈증 혈당 측정 시점(UKKA 2023), DKA 인슐린 유지 예외·수액 감량 조건, 계산기 기본값 제거·인슐린 반올림, 미입력 칸 복사 경고, JSON 가져오기 검증, ASRA 2025<br>
     <b>이전 검토</b> 2026-11-30 — 의학적 안전성 검토 반영 (칼슘 계산기, DKA/HHS, 고칼슘혈증, 고칼륨혈증, 갑상선 폭풍, 점액수종, 요붕증, PCI 후 수술, DOAC 신경축 마취, 혈당 목표)</div></details><b>주요 근거 문헌</b><br>
     ADA Standards of Care 2026 (Sec 6, 7, 9, 15, 16), ADA 2024 Hyperglycemic Crises consensus, JBDS-IP DKA/HHS guidelines, SfE/AAGBI 2020 perioperative glucocorticoid guideline, ESE/ES 2024 glucocorticoid-induced adrenal insufficiency guideline, Endocrine Society PAI 2016·PPGL 2014·hypoglycemia 2009·pituitary incidentaloma 2011·hypopituitarism 2016·hypercalcemia of malignancy 2023 guidelines, ESE 2023 adrenal incidentaloma guideline, ATA 2014 hypothyroidism·2016 hyperthyroidism guidelines, JTA/JES 2016 thyroid storm guideline, AAOMS 2022 MRONJ position paper, 5th International Workshop on PHPT 2022, 2nd International Workshop on Hypoparathyroidism 2022, European hyponatraemia guideline 2014, UKKA 2023 hyperkalaemia guideline, UK pituitary apoplexy guideline 2011, ESC 2022 non-cardiac surgery guideline, 2024 AHA/ACC perioperative guideline, EHRA 2021 NOAC guide, ASRA 2025 (5th ed.) regional anesthesia in patients receiving antithrombotic therapy, KDIGO 2022/2024, ES/ESE 2025 pregnancy guideline, ASCO irAE guideline.
@@ -414,9 +414,9 @@ th:``,custom:``
 
 const QREF_BEFORE={el4:`<h3>고칼륨혈증 응급 처치 요약 (UKKA 2023)</h3>
 <table><tr><th>단계</th><th>약제</th><th>발현 / 비고</th></tr>
-<tr><td>심근 보호 (ECG 변화 시)</td><td>10% calcium gluconate 30 mL IV 10분</td><td>수분 내, 30–60분 지속 · ECG 변화 지속 시 반복 · K ≥6.5이나 ECG 정상이면 calcium 없이 연속 심전도 감시</td></tr>
+<tr><td>심근 보호 (ECG 변화 시)</td><td>10% calcium gluconate 30 mL IV 10분<br>심정지·임박: 10% calcium chloride 10 mL IV</td><td>수분 내, 30–60분 지속 · ECG 변화 지속 시 반복 · K ≥6.5이나 ECG 정상이면 calcium 없이 연속 심전도 감시</td></tr>
 <tr><td>세포내 이동 (K ≥6.5 또는 ECG 변화; 6.0–6.4는 고려)</td><td>Regular insulin 10 units + glucose 25 g IV 15분<br>Salbutamol 10–20 mg nebulizer (보조)</td><td>15–30분 · 투여 전 혈당 &lt;126 mg/dL이면 D10W 50 mL/h 5시간 · 혈당 투여 전, 15·30·60·90·120·180·240·300·360분</td></tr>
-<tr><td>체외 제거</td><td>Sodium zirconium cyclosilicate 10 g tid (≤72h)<br>Patiromer 8.4 g 1일 1회 / Calcium polystyrene sulfonate 15–30 g</td><td>1–4시간 이후 (CPS: 급성기 일상 사용 권고 안 함 — UKKA 2023) · 이뇨제(체액 과다 시) · 불응·AKI 시 투석</td></tr>
+<tr><td>체외 제거</td><td>Sodium zirconium cyclosilicate 10 g tid (≤72h)<br>Patiromer 8.4 g 1일 1회<br><span style="color:var(--muted)">(비응급 참고) Calcium polystyrene sulfonate 15–30 g — 급성기 일상 사용 권고 안 함 (UKKA 2023)</span></td><td>1–4시간 이후 · 이뇨제(체액 과다 시) · 불응·AKI 시 투석</td></tr>
 <tr><td>추적</td><td>K 1, 2, 4, 6, 24시간</td><td>원인 약제 중단·조정 (RAAS 억제제는 급성기 일시 중단 후 재개 시도)</td></tr></table>`};
 
 const ITEMS=[
@@ -569,7 +569,7 @@ ref:'ADA Standards of Care 2026; ACR Manual on Contrast Media 2024'},
 req:'혈당 ___ mg/dL, pH ___, HCO3 ___, ketone 양성 환자입니다. DKA 의심되어 치료 및 입원 부탁드립니다.',
 reply:`상기 환자 (DKA / HHS) 의심 하 의뢰 주셨습니다.
 
-1. 검사: ABGA(또는 VBG), 전해질, BUN/Cr, serum osmolality, β-hydroxybutyrate (ketone body), CBC, 요검사, 감염 평가 (CXR, 배양), ECG, 혈중 lipase, HbA1c, (필요시) C-peptide
+1. 검사: ABGA(또는 VBG), 전해질, BUN/Cr, serum osmolality, β-hydroxybutyrate (주요 ketone body), CBC, 요검사, 감염 평가 (CXR, 배양), ECG, 혈중 lipase, HbA1c, (필요시) C-peptide
 2. 수액: balanced crystalloid (또는 NS) 500–1,000 mL/h 첫 2–4시간 (심·신기능 저하 없는 경우) → 이후 혈역학·체액 상태·삼투압 추이에 따라 250–500 mL/h (고령·심부전·CKD는 소량씩 자주 재평가)
 3. 칼륨
    - K <3.5: 인슐린 보류하고 KCl 보충 먼저
@@ -882,13 +882,15 @@ reply:`상기 환자 고칼슘혈증 (총 Ca ___ mg/dL, albumin ___ g/dL, 교정
 [치료] (교정 Ca ≥14 mg/dL 또는 증상 동반 시)
 1. 유발 약제 중단: thiazide, lithium, 칼슘·비타민 D 보충제
 2. 수액: NS 200–300 mL/h로 시작, 소변량 100–150 mL/h 유지되도록 조절 (심부전·신부전 시 주의)
-3. Calcitonin 4 units/kg SC (또는 IM) q12h — 빠른 효과 (4–6시간), 48–72시간 이내 단기 보조 (tachyphylaxis)
+3. Calcitonin (원내 재고 있을 때만) 4 units/kg SC (또는 IM) q12h — 빠른 효과 (4–6시간), 48–72시간 이내 단기 보조 (tachyphylaxis)
    ※ 국내 살카토닌 주사제는 허가는 있으나 실제 공급이 불안정 — 원내 재고 있을 때만 사용, 없으면 생략하고 수액 + 항흡수제 즉시 투여 (중증·신경학적 증상이면 투석 조기 검토)
 4. Zoledronic acid 4 mg IV (15분 이상 정주) — 효과 발현 2–4일
    - 악성 고칼슘혈증 용량은 4 mg — 골전이·골수종 반복 투여용 CrCl별 감량표 (3.5/3.3/3.0 mg)는 적용하지 않음
-   - 신기능 저하 시: 수액 보충 후 투여, 주입 시간 15분 이상 엄수, 중증 신기능 저하 (혈청 Cr >4.5 mg/dL)는 사용 경험 부족 → denosumab 우선 고려
+   - 신기능 평가는 Cr 단독이 아니라 CrCl (Cockcroft–Gault)과 AKI 여부로 (고령·저체중은 Cr이 낮아도 신기능 저하 가능)
+   - 신기능 저하 시: 수액 보충 후 투여, 주입 시간 15분 이상 엄수 (필요 시 연장), 투여 후 Cr 추적
+   - CrCl <30, 진행 중인 AKI, 혈청 Cr >4.5 mg/dL (허가 임상시험 제외 기준): 사용 경험 부족 → denosumab 우선 고려
    - 대안: pamidronate 60–90 mg 2–4시간 정주 (신기능 저하 시 주입 속도 감속)
-5. Denosumab 120 mg SC — ES 2023은 IV bisphosphonate보다 denosumab을 조건부 선호 (특히 신부전·bisphosphonate 불응 시 우선) (저칼슘혈증 주의 — 특히 CKD·비타민 D 결핍; 재투여 일정은 반응에 따라 결정)
+5. Denosumab 120 mg SC (120 mg 제제 = 엑스지바 프리필드시린지 (국내 허가) 또는 바이오시밀러 (덴브레이스 등) — 국내 악성 고칼슘혈증은 허가 외, 원내 처방·급여 확인; 프롤리아 60 mg은 추적 섹션 참고사항) — ES 2023은 IV bisphosphonate보다 denosumab을 조건부 선호 (특히 신부전·bisphosphonate 불응 시 우선) (저칼슘혈증 주의 — 특히 CKD·비타민 D 결핍; 재투여 일정은 반응에 따라 결정)
 6. 비타민 D 매개 (림프종, 육아종성 질환, 1,25(OH)2D 상승): prednisolone 40–60 mg/일
 7. Loop 이뇨제: 수액 충분히 공급 후 체액 과부하 시에만 사용
 8. 교정 Ca >18 mg/dL, 신경학적 증상, 신부전 동반 시 저칼슘 투석액 혈액투석 고려
@@ -896,7 +898,7 @@ reply:`상기 환자 고칼슘혈증 (총 Ca ___ mg/dL, albumin ___ g/dL, 교정
 
 [경도 (교정 Ca <12) 무증상]
 1. 즉각 치료 불필요, 탈수 방지 및 원인 평가 후 본과 외래 추적하겠습니다.`,
-pearls:['PTH 의존성(PHPT) vs 비의존성(PTHrP, 비타민 D, 골전이) 감별이 핵심','악성 고칼슘혈증은 bisphosphonate가 주 치료, 수액·calcitonin은 가교 치료','국내 calcitonin 주사제 공급 불안정 — 없으면 생략해도 항흡수제 효과(2–4일)까지 수액·투석으로 가교'],
+pearls:['PTH 의존성(PHPT) vs 비의존성(PTHrP, 비타민 D, 골전이) 감별이 핵심','악성 고칼슘혈증은 bisphosphonate가 주 치료, 수액·calcitonin (원내 재고 있을 때만)은 가교 치료','국내 calcitonin 주사제 공급 불안정 — 없으면 생략해도 항흡수제 효과(2–4일)까지 수액·투석으로 가교'],
 ref:'Endocrine Society 2023 Treatment of hypercalcemia of malignancy guideline (El-Hajj Fuleihan G, JCEM 2023;108:507)'},
 
 {id:'ca2',cat:'ca',title:'원발성 부갑상선기능항진증 평가·수술 적응',dept:'건강검진, 신장내과, 비뇨의학과, 외과',
@@ -1099,12 +1101,12 @@ reply:`상기 환자 (CT / PET-CT / 경동맥 초음파)에서 우연히 발견�
 1. TSH, free T4 검사
    - TSH 억제 시 갑상선 스캔으로 기능성 결절 확인 (기능성 결절은 세침검사 불필요)
 2. 갑상선 초음파 시행하여 K-TIRADS에 따라 세침흡인검사 여부 결정
-   - K-TIRADS 5: ≥1 cm (선별적으로 >0.5 cm) / K-TIRADS 4: ≥1 cm / K-TIRADS 3: ≥1.5 cm / K-TIRADS 2: 원칙적으로 불필요
+   - 2021 K-TIRADS: K-TIRADS 5: >1 cm (선별적으로 >0.5 cm) / K-TIRADS 4: >1–1.5 cm (초음파 소견·위치·위험인자 고려) / K-TIRADS 3: ≥2 cm / K-TIRADS 2: 원칙적으로 불필요
 3. PET-CT에서 국소 FDG 섭취가 있는 결절은 악성 가능성이 높아 (약 30%) 크기와 무관하게 초음파 평가가 필요합니다.
    (미만성 섭취는 대개 만성 갑상선염)
 4. 원질환 치료 일정(예후, 수술 등)을 고려하여 평가 시기 조정 가능하며, 검사 결과에 따라 본과 외래에서 추적하겠습니다.`,
 pearls:['ACR: CT 우연종은 ≥1.5 cm(35세 이상)부터 초음파 권고','원질환 예후가 불량하면 평가 생략 가능'],
-ref:'대한갑상선학회 갑상선결절 및 분화갑상선암 진료권고안 2024; ACR white paper on incidental thyroid nodules 2015'},
+ref:'2021 K-TIRADS (Ha EJ et al. Korean J Radiol 2021;22:2094); 대한갑상선학회 갑상선결절 및 분화갑상선암 진료권고안 2024; ACR white paper on incidental thyroid nodules 2015'},
 
 /* ---------------- 당뇨병 추가: 임신·펌프·저혈당 ---------------- */
 {id:'dm8',cat:'dm',title:'임신성 당뇨병 (GDM) 진단 후 관리',dept:'산부인과',
@@ -1219,13 +1221,15 @@ reply:`상기 환자 반복 저혈당 (최저 ___ mg/dL, 발생 시점: 공복 /
    - 중증 질환: 패혈증, 간부전, 신부전, 심부전, 영양실조/악액질
    - 호르몬 결핍: 부신기능저하증 (아침 cortisol), 뇌하수체기능저하증
    - 비섬세포종양 (IGF-2 분비 대형 간엽성 종양)
-3. 저혈당 발생 시 (혈당 <55 mg/dL) 포도당 투여 전 채혈 (critical sample)
-   - 혈당 (정맥), insulin, C-peptide, proinsulin, β-hydroxybutyrate (ketone body), sulfonylurea 선별검사, cortisol
-   - 채혈 후 glucagon 1 mg IV (1분에 걸쳐) → 10, 20, 30분 혈당 (≥25 mg/dL 상승 시 인슐린 매개성 시사)
+3. 저혈당 발생 시 (혈당 <55 mg/dL) 가능하면 포도당 투여 전 채혈 (critical sample)
+   ※ 중증 증상·의식 저하·경련이 있으면 채혈·진단검사를 위해 저혈당 치료를 지연하지 않음 (치료가 우선, 채혈은 동시에 가능한 범위에서)
+   - 혈당 (정맥), insulin, C-peptide, proinsulin, β-hydroxybutyrate (주요 ketone body), sulfonylurea 선별검사, cortisol
+   - Glucagon 반응검사는 환자가 안정된 상태에서 진단 목적으로 시행 (계획된 금식검사 종료 시 등): glucagon 1 mg IV (1분에 걸쳐) → 10, 20, 30분 혈당 (≥25 mg/dL 상승 시 인슐린 매개성 시사)
 4. 결과 해석 (혈당 <55 mg/dL 시)
    - insulin ≥3 µU/mL, C-peptide ≥0.6 ng/mL, proinsulin ≥5 pmol/L, β-OHB ≤2.7 mmol/L → 내인성 고인슐린혈증 (인슐린종, sulfonylurea 등)
    - insulin 높고 C-peptide 낮음 → 외인성 인슐린
    - insulin·C-peptide 모두 억제 → 비인슐린 매개 (IGF-2, 부신기능저하, 간부전 등)
+     ※ 일부 인슐린 유사체는 검사법에 따라 insulin assay에서 측정되지 않을 수 있음 — 외인성 인슐린 의심 시 검사실과 상의, 신기능 (C-peptide·insulin 청소 감소), 필요 시 insulin antibody 확인
 5. 저혈당 예방: 혈당 q4–6h (필요 시 q1–2h), 저혈당 시 D50W 20–50 mL IV (2–5분에 걸쳐 서서히), 필요 시 D10W 지속 정주
 6. 외래 평가 시 필요하면 72시간 금식검사 시행하겠습니다.`,
 pearls:['Critical sample 없이 포도당 투여하면 진단 기회 상실','중환자 저혈당은 대부분 질환·약제 원인'],
@@ -1377,15 +1381,31 @@ reply:`상기 환자 SIADH 의심 저나트륨혈증 (Na ___, 혈청 삼투압 _
    - 요/혈청 전해질비 (요 Na + 요 K) / 혈청 Na: >1 → 수분 제한만으로 효과 없음 / 0.5–1 → 500 mL/일 이하 / <0.5 → 1 L/일
 3. 수분 제한 효과 없을 때 (2차)
    - 경구 urea 0.25–0.5 g/kg/일 (원내 조제 가능 여부 확인)
-   - 또는 염분 정제 (NaCl 1–3 g tid) + 저용량 loop 이뇨제 (furosemide 20–40 mg/일)
-   - Tolvaptan: 15 mg 1일 1회로 시작 (고령·과교정 위험 시 7.5 mg 고려 — 7.5 mg도 과교정이 드물지 않아 같은 감시 필요)
-     · 첫 24–48시간 수분 제한 해제, Na q6h 측정 (24시간 >10 mmol/L 상승 시 중단 및 D5W)
+   - 또는 (제한적 선택지) 염분 정제 (NaCl 1–3 g tid) + 저용량 loop 이뇨제 (furosemide 20–40 mg/일)
+     · European 2014 지침에 포함되나, 이후 무작위 연구 (EFFUSE-FLUID)에서 수분 제한 대비 추가 이득이 뚜렷하지 않고 AKI·저칼륨혈증 증가 — K·Cr 추적
+   - Tolvaptan (삼스카정): 15 mg 1일 1회로 시작 (고령·과교정 위험 시 7.5 mg 고려 — 7.5 mg도 과교정이 드물지 않아 같은 감시 필요)
+     · 첫 24시간 수분 제한 해제 (갈증대로 섭취), 시간당 소변량 확인
+     · Na 측정: 투여 전, 4–6시간, 12시간, 24시간 (필요 시 더 자주) — 24시간이 지나 한도 초과를 확인할 때까지 기다리지 않음
+     · 조기 대응 (기관 프로토콜 예시): 6시간에 >6 mmol/L 상승 → 과교정 예상, 수분 섭취 권장·D5W 등 예방 조치
+       12시간에 >8 mmol/L 상승 (ODS 고위험군은 >6) → 다음 투여 보류, D5W 투여 고려
+     · 목표 24시간 4–6 mmol/L 상승 / 한도: 일반 ≤10, ODS 고위험군 (Na ≤105, 알코올, 영양결핍, 저칼륨혈증, 간질환) ≤8 mmol/L
+     · Tolvaptan 효과 지속 중에는 V2 수용체 차단으로 desmopressin 효과가 제한될 수 있음 — 재저하는 D5W 위주로, 의사 재평가
+     · 중증 증상성 저나트륨혈증에는 사용하지 않음 (3% NaCl)
      · 간질환 환자 금기, 간기능 추적, 장기 사용 주의
      · 저용적 저나트륨혈증에는 사용 금지
+     · 국내 허가 조건 (삼스카정): 고혈량성·정상혈량성 저나트륨혈증 (심부전, SIADH 등) 중
+       혈청 Na <125 mEq/L, 또는 증상이 있으며 수분 제한으로 교정되지 않는 경우
+     · 최초 투여·재투여는 반드시 입원 중 시작, 저나트륨혈증 치료 기간은 최대 30일
+       (중단 후 수분 제한 재개, Na·체액 상태 관찰)
+     · 금기: Na를 긴급히 올려야 하는 경우 (중증 증상 → 3% NaCl), 갈증을 못 느끼거나 반응 못하는 환자,
+       무뇨, 체액 고갈, 고나트륨혈증, 임부·수유부
+     · 병용금기 (강력한 CYP3A 억제제): clarithromycin, itraconazole, voriconazole, ritonavir (nirmatrelvir/ritonavir 포함)
+     · 과교정 고위험군 (Na ≤120, 알코올 중독, 영양결핍, 저칼륨혈증)은 7.5 mg 시작 또는 사용 회피
+     · 급여 인정 기준 (2022.11.01 시행)은 원내 심사팀 확인
 4. 목표: 증상 없이 Na ≥130 mmol/L 유지 (만성 경도 저나트륨혈증도 낙상·골절·인지저하와 연관)
 5. 1주 후 Na 재확인, 본과 외래 추적하겠습니다.`,
-pearls:['Tolvaptan과 수분 제한 병용은 과교정 위험','SIADH에서 NS 투여는 오히려 Na를 낮출 수 있음 (요 삼투압 > 수액 삼투압)'],
-ref:'Spasovski G et al. Eur J Endocrinol 2014; Verbalis JG et al. Am J Med 2013'},
+pearls:['Tolvaptan과 수분 제한 병용은 과교정 위험','Tolvaptan 국내: Na <125 또는 증상+수분제한 불응, 입원 중 개시, 최대 30일','SIADH에서 NS 투여는 오히려 Na를 낮출 수 있음 (요 Na+K가 높게 유지될 때 — 요 삼투압만으로 판단하지 않음)'],
+ref:'Spasovski G et al. Eur J Endocrinol 2014; Verbalis JG et al. Am J Med 2013; 삼스카정 국내 허가사항 (식약처)'},
 
 {id:'el3',cat:'el',title:'신경외과 환자 저나트륨혈증 — SIADH vs 뇌염분소실(CSW)',dept:'신경외과, 신경과(중환자)',
 req:'지주막하출혈(또는 외상성 뇌손상, 뇌수술 후) 환자에서 저나트륨혈증이 발생했습니다. SIADH와 뇌염분소실 감별 및 치료 부탁드립니다.',
@@ -1425,9 +1445,15 @@ reply:`상기 환자 고나트륨혈증 (Na ___ mmol/L, 발생 시기: 급성(<4
 5. 신성 요붕증 원인: 고칼슘혈증, 저칼륨혈증, lithium
 
 [치료]
-1. 저혈량·쇼크가 있으면 먼저 NS로 순환 회복
+1. 자유수 보충이 우선 — 단, 저혈량·쇼크가 있으면 먼저 NS로 순환 회복 후 (체액 상태별)
+   - 쇼크·혈역학 불안정: NS로 순환 회복 먼저
+   - 저혈량 (안정): 0.45% NaCl로 용적 + 자유수 동시 보충 → 순환 회복 후 D5W 또는 물로 전환
+   - 정상혈량 (수분 섭취 부족, 요붕증): 자유수 (경구·L-tube 물 또는 D5W), 요붕증이면 desmopressin 병행
+   - 고혈량 (Na 과부하 — 고장성 식염수, NaHCO3 등): 자유수 + loop 이뇨제로 Na 배설, 신부전이면 투석 고려
+   - 어느 경우든 만성이면 24시간 Na 하강 ≤10 mmol/L
 2. 자유수 결손 (free water deficit) = TBW × (Na/140 − 1)  (TBW = 체중 × 0.5–0.6) → 본 환자 약 ___ L
-3. 보충: 경구 또는 L-tube 물 우선, 정주 시 D5W (고혈당 시 0.45% NaCl)
+3. 보충: 경구 또는 L-tube 물 우선, 정주 시 D5W
+   - 고혈당 동반: 고혈당만으로 0.45% NaCl로 바꾸지 않음 — 인슐린 조정하며 D5W 속도 조절, 필요 시 0.45% NaCl 고려 (체액 상태·혈당·유효 삼투압 기준); DKA/HHS면 해당 응급 프로토콜
    - 투여량 = 결손량 + 지속 손실 (불감 손실 30–40 mL/h + 소변량)
 4. 교정 속도
    - 만성 또는 발생 시점 불명: 24시간 Na 하강 ≤10 mmol/L
@@ -1435,7 +1461,8 @@ reply:`상기 환자 고나트륨혈증 (Na ___ mmol/L, 발생 시기: 급성(<4
 5. 모니터링: Na q2–4h (초기) → q4–6h, 섭취/배설량, 혈당 (D5W 고속 투여 시)
 6. 중추성 요붕증 의심 (다뇨 + 요 삼투압 <300 mOsm/kg)
    - Desmopressin 1 mcg SC (정맥로만 있으면 IV, 1–2분에 걸쳐)
-   - 투여 후 요 삼투압 >50% 상승 시 중추성, 변화 없으면 신성 시사
+   - 투여 후 요 삼투압 >50% 상승 시 중추성, 변화 없으면 신성 시사 — 완전형 요붕증의 전형적 반응
+     (부분 중추성·부분 신성 요붕증, 일차성 다음증은 반응이 겹쳐 이것만으로 확정 감별 어려움 → 추가 검사 (copeptin 등) 필요)
    - 재투여는 다뇨 재발 시, 투여 간격 최소 8시간, 투여 전 Na 확인
 7. 신성 요붕증: 원인 교정 (고칼슘·저칼륨 교정, lithium 조정), 필요 시 thiazide + 저염식
 8. 의식 저하로 갈증을 표현하지 못하는 환자는 일일 수분 투여량을 처방에 명시해 주십시오.
@@ -1453,6 +1480,7 @@ reply:`상기 환자 고칼륨혈증 (K ___ mmol/L, ECG: ________, Cr ___, HCO3 
 
 [K ≥6.5 mmol/L 또는 ECG 변화 (뾰족한 T파, PR 연장, QRS 확장)] — 응급 치료, 연속 심전도 감시
 1. ECG 변화가 있으면 10% calcium gluconate 30 mL IV 10분 (ECG 변화 지속 시 5–10분 후 반복) — ECG 정상이면 calcium 생략 가능
+   - 심정지·심정지 임박: 10% calcium chloride 10 mL IV 우선 고려 (가능하면 중심정맥·큰 정맥 — 조직 괴사)
    - Digoxin 복용 환자는 천천히 투여
 2. Regular insulin 10 units + glucose 25 g (D50W 50 mL 또는 D10W 250 mL) IV 15분
    - 투여 전 혈당 <126 mg/dL이면 이후 D10W 50 mL/h 5시간 추가
@@ -1547,8 +1575,8 @@ const PROTOS=[
 {id:'dka',ab:'DKA',name:'당뇨병성 케톤산증',color:'#c53030',tags:['ICU/HDU','인슐린 정주'],
 summary:'고혈당 + 케톤혈증 + 대사성 산증. 수액 → 칼륨 확인 → 인슐린 순서로 진행하고, 해소 후 피하 인슐린과 겹쳐서 전환한다.',
 sec:[
-{t:'crit',title:'진단 기준 및 중증도',items:['혈당 ≥200 mg/dL 또는 당뇨병 병력 (SGLT2 억제제 복용 시 혈당 정상 가능 — euglycemic DKA)','케톤: 혈중 β-hydroxybutyrate (ketone body) ≥3.0 mmol/L 또는 요 케톤 2+ 이상','산증: pH <7.3 및/또는 HCO3 <18 mmol/L'],
- extra:`<div class="sevg"><div class="sev s1"><b>경증</b>pH 7.25–7.30 · HCO3 15–18 · 의식 명료</div><div class="sev s2"><b>중등도</b>pH 7.00–7.24 · HCO3 10–15 · 의식 명료/졸림</div><div class="sev s3"><b>중증 → ICU</b>pH &lt;7.00 · HCO3 &lt;10 · 혼미/혼수, 쇼크, K &lt;3.5 또는 &gt;6.0</div></div>`},
+{t:'crit',title:'진단 기준 및 중증도',items:['혈당 ≥200 mg/dL 또는 당뇨병 병력 (SGLT2 억제제 복용 시 혈당 정상 가능 — euglycemic DKA)','케톤: 혈중 β-hydroxybutyrate (주요 ketone body) ≥3.0 mmol/L 또는 요 케톤 2+ 이상','산증: pH <7.3 및/또는 HCO3 <18 mmol/L'],
+ extra:`<div class="sevg"><div class="sev s1"><b>경증</b>pH 7.25–7.30 · HCO3 15–18 · 의식 명료</div><div class="sev s2"><b>중등도</b>pH 7.00–7.24 · HCO3 10–15 · 의식 명료/졸림</div><div class="sev s3"><b>중증 → ICU</b>pH &lt;7.00 · HCO3 &lt;10 · 혼미/혼수, 쇼크, K &lt;3.5 또는 &gt;6.0</div></div><div class="snote">JBDS 중증 지표 (HDU/ICU 고려): <b>β-OHB &gt;6.0 mmol/L</b>, HCO3 &lt;5, pH &lt;7.0, 입원 시 K &lt;3.5, GCS &lt;12, SpO2 &lt;92%, SBP &lt;90, HR &gt;100 또는 &lt;60, anion gap &gt;16</div>`},
 {t:'calc',title:'Anion gap · 삼투압 · 교정 Na 계산',html:CALC_DKA},
 {t:'steps',title:'초기 60분',items:['ABC, 정맥로 2개 확보, 심전도 모니터, 체중 측정','즉시 혈당·VBG·전해질·β-OHB 채혈 (결과 기다리지 않고 수액 시작)','<b>수액</b>: balanced crystalloid (또는 NS) 500–1,000 mL/h 첫 2–4시간 (심·신기능 저하 없는 경우; 고령·심부전·CKD는 소량씩 재평가)','<b>K 확인 후 인슐린 결정</b>: K &lt;3.5이면 인슐린 보류, KCl 10 mEq/h로 먼저 보충 (K &gt;3.5 되면 인슐린 시작)','<b>인슐린</b>: regular insulin 0.1 units/kg/h 지속 정주 (bolus 없이) — 정맥로 확보 지연 시 0.1 units/kg IV 또는 IM bolus 가능','유발요인 탐색: 감염, 인슐린 누락, 급성 심근경색·뇌졸중, 췌장염, 약제 (SGLT2i, 스테로이드, 항정신병약, 면역관문억제제), 신규 발병 제1형']},
 {t:'labs',title:'검사',groups:[['즉시',['혈당','VBG/ABGA','Na·K·Cl·HCO3','BUN·Cr','β-OHB','혈청 삼투압','CBC','ECG','요검사']],['원인·합병증',['lipase','CK','Ca·P·Mg','troponin','혈액·소변 배양','CXR','HbA1c','소변 hCG (가임기)']],['신규 진단 시',['C-peptide','GAD·IA-2·ZnT8 항체']]]},
@@ -1646,7 +1674,7 @@ sec:[
  ['Sulfonylurea (glimepiride·gliclazide·glibenclamide)','최소 24시간, CKD·고령은 48–72시간 — octreotide 고려'],
  ['알코올·기아·간부전','포도당 정주 + thiamine, 글루카곤 효과 제한'],
  ['Acarbose 병용','반드시 포도당 (설탕·다당류는 흡수 지연)']]},
-{t:'labs',title:'원인 미상 시 검사 (포도당 투여 전 채혈)',groups:[['Critical sample',['혈당 (정맥)','insulin','C-peptide','proinsulin','β-OHB','sulfonylurea 선별','cortisol']],['기타',['Cr','간기능','IGF-2 (종양 의심)','glucagon 1 mg 반응 (≥25 mg/dL 상승 = 인슐린 매개)']]]},
+{t:'labs',title:'원인 미상 시 검사 (가능하면 포도당 투여 전 채혈 — 중증 증상이면 치료를 지연하지 않음)',groups:[['Critical sample',['혈당 (정맥)','insulin','C-peptide','proinsulin','β-OHB','sulfonylurea 선별','cortisol']],['기타',['Cr','간기능','IGF-2 (종양 의심)','glucagon 1 mg 반응 (안정된 상태에서 진단 목적; ≥25 mg/dL 상승 = 인슐린 매개)']]]},
 {t:'fu',title:'재발 예방 및 추적',items:['원인 분석: 식사 누락, 신기능 저하, 약물 상호작용, 운동, 음주, 인슐린 주사 실수','인슐린 감량: 관련 인슐린 10–20% (중증은 20–50%) 감량','고령자 sulfonylurea·glinide 중단 또는 저혈당 위험 낮은 약제로 변경','가족에게 글루카곤 처방 및 교육, CGM (저혈당 알람) 적용','저혈당 무감지증: 2–3주간 저혈당을 엄격히 피하면 인지 회복 가능','운전: 혈당 확인 후 운전, 중증 저혈당 후 일정 기간 운전 자제']},
 {t:'warn',title:'주의 (Pitfalls)',items:['Sulfonylurea 저혈당은 초기 회복 후 수시간 뒤 재발 — 조기 퇴원 금지','반복 고농도 포도당 bolus → 인슐린 분비 재자극 (SU) → octreotide가 해결책','β차단제 복용자는 경고 증상 둔화','신부전 환자 인슐린 청소율 감소로 저혈당 지속']}
 ],ref:'ADA Standards of Care 2026, Section 6 & 16; Cryer PE et al. JCEM 2009;94:709'},
@@ -1691,7 +1719,7 @@ sec:[
  <label>심방세동<select id="bw6" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">없음</option><option value="10">있음</option></select></label>
  <label><span class="bwinfo" onclick="event.preventDefault();var d=document.getElementById('bw7info');d.hidden=!d.hidden;this.classList.toggle('on',!d.hidden)" title="클릭하면 유발요인 목록 표시">유발요인 <span class="bwi">?</span></span><select id="bw7" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">없음</option><option value="10">있음</option></select></label>
 </div><div class="bwhelp" id="bw7info" hidden><b>유발요인 (precipitating event) — 있으면 10점</b><ul><li>감염 (가장 흔함)</li><li>항갑상선제 임의 중단·복용 불량</li><li>수술 (갑상선·비갑상선 수술), 외상, 갑상선 과도한 촉진</li><li>요오드 부하: 요오드 조영제, 아미오다론</li><li>방사성요오드 치료 (치료 후 수일–2주)</li><li>분만·임신 관련 (전자간증, 포상기태 등 hCG 과다)</li><li>DKA·HHS, 저혈당</li><li>급성 심근경색, 폐색전증, 뇌졸중, 심한 정서적 스트레스</li><li>갑상선호르몬 과량 복용</li></ul><div class="bwnote">유발요인이 확인되지 않아도 갑상선 폭풍은 배제되지 않음 — 이 항목은 원인 탐색 목록으로도 활용. 근거: Burch &amp; Wartofsky 1993; JTA/JES 2016</div></div><div class="calc"><div class="out" id="bw_out"></div></div>`},
-{t:'steps',title:'적극적 치료 — BWPS ≥45 (또는 <span class="bwinfo" onclick="toggleJTA()" title="클릭하면 JTA 진단기준 표시">JTA TS1/TS2 <span class="bwi">?</span></span>) + 전신 대사부전 동반 시 (초기 bundle 동시 진행, 요오드만 1시간 지연)',pre:`<div class="bwhelp" id="jtainfo" hidden style="margin:0 0 12px"><b>JTA (일본갑상선학회) 갑상선 폭풍 진단기준</b> — TS1 = 확진, TS2 = 의심<br><b>필수 조건</b>: 갑상선중독증 (fT3 또는 fT4 상승)<br><b>증상 5개 항목</b><ol style="margin:4px 0 6px;padding-left:22px"><li><b>중추신경계</b>: 불안·초조, 섬망, 정신이상, 기면, 혼수 (JCS ≥1 또는 GCS ≤14)</li><li><b>발열</b> ≥38℃</li><li><b>빈맥</b> ≥130회/분 (심방세동이면 심박수 ≥130)</li><li><b>울혈성 심부전</b>: 폐부종, 폐야 절반 이상의 수포음, 심인성 쇼크, NYHA IV 또는 Killip ≥III</li><li><b>위장관·간</b>: 오심, 구토, 설사, 또는 총빌리루빈 ≥3.0 mg/dL</li></ol><div class="tw"><table class="tbl"><thead><tr><th>등급</th><th>조합</th></tr></thead><tbody><tr><td><b>TS1</b> (확진)</td><td>① 갑상선중독증 + 중추신경계 증상 + (발열·빈맥·심부전·위장관/간 중 ≥1)<br>② 갑상선중독증 + 발열·빈맥·심부전·위장관/간 중 ≥3</td></tr><tr><td><b>TS2</b> (의심)</td><td>① 갑상선중독증 + 발열·빈맥·심부전·위장관/간 중 2개<br>② TS1 조건을 충족하나 fT3·fT4 결과를 아직 얻지 못한 경우 (갑상선중독증 병력·안구돌출·갑상선종 등으로 의심)</td></tr></tbody></table></div><div class="bwnote" style="margin-top:6px">증상이 다른 질환으로 명백히 설명되면 해당 항목에서 제외 (예: 폐렴 발열, 뇌혈관질환 의식장애, 급성 심근경색 심부전, 바이러스 간염) — 단 그 질환이 폭풍의 유발요인일 수 있어 구분이 어려우면 폭풍 증상으로 간주. BWPS와 달리 점수가 아니라 장기 증상 조합으로 판정하며, 중추신경계 증상의 비중이 큼.<br>근거: Akamizu T et al. Thyroid 2012;22:661; Satoh T et al. JTA/JES guidelines. Endocr J 2016;63:1025</div></div>`,items:['<b>항갑상선제</b>: PTU 500–1,000 mg 부하 → 250 mg q4h (T4→T3 전환 억제) 또는 methimazole 20 mg q4–6h (60–80 mg/일)','<b>Hydrocortisone</b> 300 mg IV 부하 (NS 100 mL 희석, 30분에 걸쳐) → 100 mg IV q8h (각 3–5분에 걸쳐) — 항갑상선제와 함께 초기 투여, 요오드 이후로 미루지 않음','<b>β차단제</b> — 투여 전 심기능·혈역학 평가 (심초음파, BNP, 혈압): 심기능 정상·안정 시 propranolol 60–80 mg PO q4h / 심부전 동반 빈맥에는 propranolol 비권장 (JTA/JES 2016) → β1 선택적 단시간 작용제 (landiolol 또는 esmolol) 저용량 (esmolol 25–50 mcg/kg/min)부터 신중 적정 또는 β차단 보류 / <b>심인성 쇼크에서는 β차단 금지</b>','<b>요오드</b> (항갑상선제 투여 최소 1시간 후): SSKI 5방울 (250 mg) q6h 또는 Lugol 용액 8–10방울 q6–8h','<b>대증</b>: acetaminophen + 냉각 (aspirin 금지 — 갑상선호르몬 유리 증가), 수액, 산소, 영양 (thiamine)','<b>유발요인</b>: 감염 (배양·항생제), 수술, 요오드 조영제, 아미오다론, 분만, DKA, 항갑상선제 임의 중단'],extra:`<div class="snote"><b>적용 대상</b>: BWPS ≥45점 (또는 JTA TS1/TS2) + 전신 대사부전 동반 — 적극적 치료 (ATA 2016). <b>BWPS 25–44점</b>은 임상 판단: 장기 부전이 없으면 methimazole + β차단제 + 유발요인 치료부터 시작하고, hydrocortisone·요오드는 선택적으로 추가, 악화 시 전체 bundle로 확대.</div>`},
+{t:'steps',title:'적극적 치료 — BWPS ≥45 (또는 <span class="bwinfo" onclick="toggleJTA()" title="클릭하면 JTA 진단기준 표시">JTA TS1/TS2 <span class="bwi">?</span></span>) + 전신 대사부전 동반 시 (초기 bundle 동시 진행, 요오드만 1시간 지연)',pre:`<div class="bwhelp" id="jtainfo" hidden style="margin:0 0 12px"><b>JTA (일본갑상선학회) 갑상선 폭풍 진단기준</b> — TS1 = 확진, TS2 = 의심<br><b>필수 조건</b>: 갑상선중독증 (fT3 또는 fT4 상승)<br><b>증상 5개 항목</b><ol style="margin:4px 0 6px;padding-left:22px"><li><b>중추신경계</b>: 불안·초조, 섬망, 정신이상, 기면, 혼수 (JCS ≥1 또는 GCS ≤14)</li><li><b>발열</b> ≥38℃</li><li><b>빈맥</b> ≥130회/분 (심방세동이면 심박수 ≥130)</li><li><b>울혈성 심부전</b>: 폐부종, 폐야 절반 이상의 수포음, 심인성 쇼크, NYHA IV 또는 Killip ≥III</li><li><b>위장관·간</b>: 오심, 구토, 설사, 또는 총빌리루빈 ≥3.0 mg/dL</li></ol><div class="tw"><table class="tbl"><thead><tr><th>등급</th><th>조합</th></tr></thead><tbody><tr><td><b>TS1</b> (확진)</td><td>① 갑상선중독증 + 중추신경계 증상 + (발열·빈맥·심부전·위장관/간 중 ≥1)<br>② 갑상선중독증 + 발열·빈맥·심부전·위장관/간 중 ≥3</td></tr><tr><td><b>TS2</b> (의심)</td><td>① 갑상선중독증 + 발열·빈맥·심부전·위장관/간 중 2개<br>② TS1 조건을 충족하나 fT3·fT4 결과를 아직 얻지 못한 경우 (갑상선중독증 병력·안구돌출·갑상선종 등으로 의심)</td></tr></tbody></table></div><div class="bwnote" style="margin-top:6px">증상이 다른 질환으로 명백히 설명되면 해당 항목에서 제외 (예: 폐렴 발열, 뇌혈관질환 의식장애, 급성 심근경색 심부전, 바이러스 간염) — 단 그 질환이 폭풍의 유발요인일 수 있어 구분이 어려우면 폭풍 증상으로 간주. BWPS와 달리 점수가 아니라 장기 증상 조합으로 판정하며, 중추신경계 증상의 비중이 큼.<br>근거: Akamizu T et al. Thyroid 2012;22:661; Satoh T et al. JTA/JES guidelines. Endocr J 2016;63:1025</div></div>`,items:['<b>항갑상선제</b>: PTU 500–1,000 mg 부하 → 250 mg q4h (T4→T3 전환 억제) 또는 methimazole 20 mg q4–6h (60–80 mg/일)','<b>Hydrocortisone</b> 300 mg IV 부하 (NS 100 mL 희석, 30분에 걸쳐) → 100 mg IV q8h (각 3–5분에 걸쳐) — 항갑상선제와 함께 초기 투여, 요오드 이후로 미루지 않음','<b>β차단제</b> — 투여 전 심기능·혈역학 평가 (심초음파, BNP, 혈압): 심기능 정상·안정 시 propranolol 60–80 mg PO q4h / 심부전 동반 빈맥에는 propranolol 비권장 (JTA/JES 2016)<table class="tbl" style="margin-top:6px"><thead><tr><th>환자 상태</th><th>β차단제</th></tr></thead><tbody><tr><td>심기능 정상, 혈역학 안정</td><td>Propranolol</td></tr><tr><td>고박출성 심부전, 혈압 안정</td><td>Esmolol (또는 landiolol) 저용량부터 신중히 고려</td></tr><tr><td>좌심실 수축기능 저하, 혈압 유지</td><td>심초음파·혈역학 평가 후 저용량 esmolol 개별 고려 (빈맥이 심박출량 보상기전일 수 있음)</td></tr><tr><td>저박출성 심부전, <b>저혈압</b>, 저관류</td><td><b>β차단제 보류</b></td></tr><tr><td>심인성 쇼크</td><td><b>β차단제 투여 금지</b>, 순환보조 우선</td></tr></tbody></table>','<b>요오드</b> (항갑상선제 투여 최소 1시간 후): SSKI 5방울 (250 mg) q6h 또는 Lugol 용액 8–10방울 q6–8h','<b>대증</b>: acetaminophen + 냉각 (aspirin 금지 — 갑상선호르몬 유리 증가), 수액, 산소, 영양 (thiamine)','<b>유발요인</b>: 감염 (배양·항생제), 수술, 요오드 조영제, 아미오다론, 분만, DKA, 항갑상선제 임의 중단'],extra:`<div class="snote"><b>적용 대상</b>: BWPS ≥45점 (또는 JTA TS1/TS2) + 전신 대사부전 동반 — 적극적 치료 (ATA 2016). <b>BWPS 25–44점</b>은 임상 판단: 장기 부전이 없으면 methimazole + β차단제 + 유발요인 치료부터 시작하고, hydrocortisone·요오드는 선택적으로 추가, 악화 시 전체 bundle로 확대.</div>`},
 {t:'order',title:'처방 Order set',text:`[Thyroid storm]  체중 ___ kg
 1. ICU admission, ECG monitoring, V/S q1h, BWPS q12h
    심초음파·BNP — β차단제 선택 전 심기능 평가
@@ -1701,8 +1729,10 @@ sec:[
    * 항갑상선제와 함께 초기 투여 (요오드 투여까지 기다리지 않음)
 4. β차단제 (심기능에 따라 의사 선택)
    - 심기능 정상·혈역학 안정: Propranolol 60 mg PO q4h (경구 불가 시 L-tube) — hold: SBP <90 또는 HR <60
-   - 심부전/LV 기능 저하/저혈압 의심 (propranolol 비권장): Esmolol ___ mcg/kg/min IV (25–50에서 시작, bolus 생략 고려), 증량은 의사 지시
-   - 심인성 쇼크: β차단제 투여 금지
+   - 고박출성 심부전·혈압 안정, 또는 LV 수축기능 저하이나 혈압 유지 (심초음파·혈역학 평가 후, propranolol 비권장):
+     Esmolol ___ mcg/kg/min IV (25–50에서 시작, bolus 생략 고려), 증량은 의사 지시 — hold: SBP <90, 저관류 징후
+   - 저박출성 심부전·저혈압·저관류: β차단제 보류
+   - 심인성 쇼크: β차단제 투여 금지, 순환보조 우선
 5. 항갑상선제 첫 투여 1시간 후: SSKI 0.25 mL (5방울 = 요오드화칼륨 250 mg) PO q6h, 물 200 mL 이상에 희석
    (또는 Lugol 용액 ___ mL PO q6h — 원내 제형 농도 확인 후 mL로 처방)
 6. Acetaminophen 650 mg PO q6h prn BT ≥38℃ (1일 최대 3 g), cooling blanket
@@ -1719,7 +1749,7 @@ sec:[
  ['혈당, 전해질','q6–12h','고혈당 (스테로이드), 저칼륨']]},
 {t:'list',title:'불응 시 (24–48시간 내 호전 없음)',items:['치료적 혈장교환술','Lithium 300 mg q8h (요오드 사용 불가 시; 혈중농도 0.6–1.0 mEq/L)','응급 갑상선절제술 (경험 많은 외과의, 수술 전 최대한 안정화)','ECMO 등 기계적 순환보조 (갑상선중독성 심근병증)']},
 {t:'ok',title:'호전 후 전환',items:['해열, 심박수·의식 정상화 → hydrocortisone 감량·중단','PTU → methimazole 전환 (간독성), 용량 점진 감량','요오드는 fT4가 정상 근처로 감소하면 중단 (보통 1–2주 이내)','근치적 치료 계획: 요오드 부하 후 방사성요오드는 수개월 지연 → 갑상선절제술을 우선 고려하는 경우 많음']},
-{t:'warn',title:'주의 (Pitfalls)',items:['요오드를 항갑상선제보다 먼저 투여 → 호르몬 합성 기질 제공 (Jod-Basedow)','갑상선중독성 심근병증에서 고용량 경구 propranolol → 심인성 쇼크 — 단시간 작용형 정주로','Aspirin은 결합단백에서 T4·T3 유리 → 금기','파괴성 갑상선염 (무통성, ICI, 아미오다론 2형)에는 항갑상선제·요오드 효과 없음 — 스테로이드·β차단 위주']}
+{t:'warn',title:'주의 (Pitfalls)',items:['요오드를 항갑상선제보다 먼저 투여 → 호르몬 합성 기질 제공 (Jod-Basedow)','갑상선중독성 심근병증에서 고용량 경구 propranolol → 심인성 쇼크 — esmolol도 순환 붕괴를 일으킬 수 있음: 저혈압·저관류에서는 어떤 β차단제도 보류','Aspirin은 결합단백에서 T4·T3 유리 → 금기','파괴성 갑상선염 (무통성, ICI, 아미오다론 2형)에는 항갑상선제·요오드 효과 없음 — 스테로이드·β차단 위주']}
 ],ref:'Ross DS et al. 2016 ATA Guidelines for hyperthyroidism. Thyroid 2016;26:1343; Satoh T et al. JTA/JES guidelines for thyroid storm. Endocr J 2016;63:1025'},
 
 /* 6 Myxedema coma */
@@ -1727,7 +1757,7 @@ sec:[
 summary:'중증 갑상선기능저하 + 의식 저하·저체온. Hydrocortisone 먼저(또는 동시), 이후 levothyroxine 부하 — 국내는 IV 제형 미허가: L-tube 고용량 levothyroxine ± liothyronine으로 즉시 시작하고 IV 제형은 긴급도입 요청. 수동적 가온, 진정제 최소화.',
 sec:[
 {t:'crit',title:'진단 소견',items:['갑상선기능저하 (TSH 상승·fT4 저하; 중추성은 TSH 정상/낮음) + 의식 저하','저체온, 서맥, 저혈압, 저환기 (고탄산혈증)','저나트륨혈증, 저혈당, CK 상승, 심낭삼출','유발요인: 감염, 한랭 노출, 진정제·마약성 진통제, 뇌졸중, 심부전, 위장관 출혈, levothyroxine 중단, 아미오다론, lithium']},
-{t:'steps',title:'즉시 조치',items:['ICU, 기도 확보 — 고탄산혈증 시 기계환기 (조기 결정)','채혈: TSH, fT4, cortisol, ACTH 후 <b>hydrocortisone 100 mg IV STAT → 100 mg IV q8h (각 3–5분에 걸쳐)</b> — levothyroxine 전 또는 동시 (부신기능저하 배제 시까지)','<b>국내 현실 — 경관 투여로 즉시 시작</b>: levothyroxine 정제 분쇄 L-tube <b>300–500 mcg 부하</b> (고령·관상동맥질환·저체중은 200–300 mcg) → 1일 100–200 mcg. 장 부종으로 흡수 불확실 — fT4 q24–48h로 반응 확인','<b>Liothyronine (T3) 병용</b>: 테트로닌정 5 mcg (국내 허가) 분쇄 L-tube <b>5–10 mcg q8h</b> (고령·심질환은 2.5 mcg부터) — 탈요오드화 불필요, 흡수 불확실한 T4를 보완','<b>동시에 IV levothyroxine 긴급도입 요청</b> — 2026년 식약처 긴급도입 품목 (한국희귀·필수의약품센터; 원내 약제부 경유). 도착 시 IV 전환: 이미 경관 부하했으면 재부하 없이 IV 50–100 mcg 1일 1회 (경관 유지 용량 × 0.75), 경관 부하 전이면 IV 200–400 mcg 부하 (2–3분에 걸쳐)','저체온: 담요 등 <b>수동적 재가온</b> — 적극적 외부 가온은 혈관확장성 쇼크 유발','저혈압: NS·포도당 수액 (승압제 반응은 갑상선호르몬 보충 전 저하)','저나트륨혈증: 수분 제한, Na &lt;120 + 증상 시 3% NaCl 소량','감염 평가 (발열 없어도), 경험적 항생제 고려']},
+{t:'steps',title:'즉시 조치',items:['ICU, 기도 확보 — 고탄산혈증 시 기계환기 (조기 결정)','채혈: TSH, fT4, cortisol, ACTH 후 <b>hydrocortisone 100 mg IV STAT → 100 mg IV q8h (각 3–5분에 걸쳐)</b> — levothyroxine 전 또는 동시 (부신기능저하 배제 시까지)','<b>근거 수준 구분</b>: IV levothyroxine = 표준 권고 치료 / 경관 고용량 levothyroxine = IV 불가 시 증례·관찰연구 기반 대체 치료 / 경구 T3 병용 = 제한적 근거의 선택 치료','<b>국내 현실 — IV 확보 전 경관 투여로 즉시 시작</b>: levothyroxine 정제 분쇄 L-tube <b>300–500 mcg 부하</b> (고령·관상동맥질환·저체중은 200–300 mcg) → 1일 100–200 mcg. 장 부종으로 흡수 불확실 — fT4 q24–48h로 반응 확인','<b>Liothyronine (T3) — 선택 처방</b>: 매우 중증이거나 T4 치료 반응이 불충분할 때 추가 고려. 테트로닌정 5 mcg (국내 허가) 분쇄 L-tube 5–10 mcg q8h. <b>고령·관상동맥질환·부정맥은 가급적 회피 또는 최소 용량 (2.5 mcg)</b>. T3도 경장 흡수가 필요하여 흡수 문제를 해결하지는 못함','<b>동시에 IV levothyroxine 긴급도입 요청</b> — 2026년 식약처 긴급도입 품목 (한국희귀·필수의약품센터; 원내 약제부 경유). <b>도착 시 IV 전환 용량은 개별 결정</b>: 체중 기반 경구 유지 필요량 (약 1.6 mcg/kg/일)의 75%를 참고하되, 이미 투여한 경관 용량, 흡수 여부, fT4 변화, 연령·심장질환을 고려. 경관 부하 후 추가 IV 부하 여부도 개별 판단 (경관 부하 전이면 IV 200–400 mcg 부하, 2–3분에 걸쳐)','저체온: 담요 등 <b>수동적 재가온</b> — 적극적 외부 가온은 혈관확장성 쇼크 유발','저혈압: NS·포도당 수액 (승압제 반응은 갑상선호르몬 보충 전 저하)','저나트륨혈증: 수분 제한·저장성 수액 금지. 3% NaCl은 Na 수치가 아니라 <b>저나트륨혈증에 의한 중등도~중증 신경학적 증상</b>이 있을 때 소량 (중증 저나트륨혈증 프로토콜 기준, 교정 한도 준수)','감염 평가 (발열 없어도), 경험적 항생제 고려']},
 {t:'order',title:'처방 Order set',text:`[Myxedema coma]  체중 ___ kg
 1. ICU, ECG monitoring, core temperature q1h, ABGA q4–6h
 2. Lab (투약 전): TSH, fT4, T3, cortisol, ACTH, Na, BST, Cr, CK, CBC, cultures
@@ -1735,32 +1765,35 @@ sec:[
 4. Levothyroxine ___ mcg 정제 분쇄 L-tube loading × 1 (300–500 mcg; 고령·관상동맥질환·저체중 200–300 mcg)
    → Levothyroxine ___ mcg L-tube 1일 1회 (100–200 mcg, 의사 지정)
    * 경관영양은 가능하면 투여 전후 1시간 중단, 칼슘·철·PPI·sucralfate·담즙산결합제와 간격
-5. Liothyronine (테트로닌정 5 mcg) ___ mcg 분쇄 L-tube q8h (5–10 mcg; 고령·심질환은 2.5 mcg부터, 의사 지정)
+5. □ (선택 처방 — 매우 중증 또는 T4 반응 불충분 시) Liothyronine (테트로닌정 5 mcg) ___ mcg 분쇄 L-tube q8h
+     (5–10 mcg; 고령·관상동맥질환·부정맥은 가급적 회피 또는 2.5 mcg, 의사 지정)
    * hold: HR >110 지속, 흉통·새 부정맥·troponin 상승 시 notify
 6. 약제부: IV levothyroxine 긴급도입 요청 (한국희귀·필수의약품센터)
-   → 도착 시 의사 재지시로 IV 전환 (경관 부하 후면 재부하 없이 IV ___ mcg 1일 1회 = 경관 유지 용량 × 0.75)
-   * fT4 (T3) q24–48h — 의식·체온·fT4 반응 없으면 의사 재평가 (T3 증량·IV 확보 독려)
+   → 도착 시 의사 재지시로 IV 전환: IV ___ mcg 1일 1회
+     (체중 기반 유지 필요량 1.6 mcg/kg/일 × 0.75 참고, 기존 경관 용량·흡수·fT4·연령·심장질환 고려하여 의사 결정;
+      경관 부하 후 추가 IV 부하 여부도 의사 판단)
+   * fT4 (T3) q24–48h — 의식·체온·fT4 반응 없으면 의사 재평가 (IV 확보 독려, T3 추가 여부 검토)
 7. 수동적 재가온 (blanket), 적극적 외부 가온 금지
 8. 수액: ______ (D5NS 또는 NS 중 의사 지정) ___ mL/h — 저장성 수액 금지
 9. 진정제·마약성 진통제 최소화 (대사 지연)
 10. BST q4h, Na q6h, fT4 (T3) q24–48h`},
 {t:'table',title:'모니터링',head:['항목','주기','주의'],rows:[
  ['ECG 연속','지속','갑상선호르몬 투여 후 허혈·부정맥'],
- ['심부 체온','q1h','재가온 속도 0.5–1℃/h'],
+ ['심부 체온','q1h','수동적 재가온만 — 목표 재가온 속도를 맞추려 적극적 가온 금지'],
  ['ABGA','q4–6h','고탄산혈증 → 환기 조정'],
  ['Na·혈당','q4–6h','저나트륨 교정 속도 ≤8–10 mmol/L/24h'],
  ['fT4 (T3)','q24–48h','경관 투여 시 흡수 확인 필수 · TSH는 느리게 반응']]},
-{t:'ok',title:'회복 및 전환',items:['의식 회복·경구 가능 → 경구 levothyroxine (IV 사용했으면 IV 용량 ÷ 0.75), 체중 기반 유지 용량으로 조정','Liothyronine은 의식·활력징후 안정, fT4 상승 확인 후 중단','부신기능 정상 확인 후 hydrocortisone 감량·중단','TSH 4–6주 후 (중추성은 fT4로 추적)']},
+{t:'ok',title:'회복 및 전환',items:['의식 회복·경구 가능 → 경구 levothyroxine (IV 사용했으면 IV 용량 ÷ 0.75), 체중 기반 유지 용량으로 조정','Liothyronine을 사용했다면 의식·활력징후 안정, fT4 상승 확인 후 중단','부신기능 정상 확인 후 hydrocortisone 감량·중단','TSH 4–6주 후 (중추성은 fT4로 추적)']},
 {t:'warn',title:'주의 (Pitfalls)',items:['Hydrocortisone 없이 levothyroxine 단독 → 부신위기','과량 부하 → 심근경색·부정맥 (고령·관상동맥질환)','진정제·마약성 진통제·전신마취제에 극도로 민감','중증 질환 시 TSH가 기대만큼 높지 않을 수 있음 (중추성, 질환 동반)','IV 제형을 기다리느라 갑상선호르몬 투여를 지연하지 않음 — 경관 투여로 즉시 시작','Hydrocortisone 주사제도 2026년 공급 불안정으로 긴급도입 품목에 추가됨 — 원내 재고 확인']}
 ],ref:'Jonklaas J et al. ATA Guidelines for the treatment of hypothyroidism. Thyroid 2014;24:1670; 고용량 경구 levothyroxine: 안정민 외. 대한내과학회지 2009;76:S127, Oral levothyroxine for myxedema crisis case series. J Endocr Soc 2025 (bvaf202); 식약처 2026 긴급도입 의약품 전환 (레보티록신 주사제)'},
 
 /* 7 Hypercalcemic crisis */
 {id:'hca',ab:'HCa',name:'고칼슘혈증 위기',color:'#0f766e',tags:['응급','수액·bisphosphonate'],
-summary:'교정 Ca ≥14 mg/dL 또는 증상 동반 (의식 저하, AKI, 부정맥). 수액 (+ 재고 있으면 calcitonin)으로 빠르게, bisphosphonate/denosumab으로 지속 조절, 원인 평가.',
+summary:'교정 Ca ≥14 mg/dL 또는 증상 동반 (의식 저하, AKI, 부정맥). 수액 (+ calcitonin — 원내 재고 있을 때만)으로 빠르게, bisphosphonate/denosumab으로 지속 조절, 원인 평가.',
 sec:[
 {t:'crit',title:'중증도',items:['교정 Ca = 총 Ca + 0.8 × (4.0 − albumin) — 가능하면 이온화 Ca로 확인'],
  extra:`<div class="sevg"><div class="sev s1"><b>경도</b>&lt;12 mg/dL — 대개 무증상, 외래 평가</div><div class="sev s2"><b>중등도</b>12–14 mg/dL — 증상·급상승 시 입원 치료</div><div class="sev s3"><b>중증 / 위기</b>≥14 mg/dL 또는 의식 저하·AKI·부정맥</div></div>`},
-{t:'steps',title:'치료 순서',items:['<b>원인별 분기 먼저</b>: 아래 치료 근거는 주로 악성 고칼슘혈증 (ES 2023) — PTH 의존성 (부갑상선 위기)·비타민 D 매개·약제성은 원인 치료가 우선이며 항흡수제 필요 여부를 따로 판단','유발 약제 중단: thiazide, lithium, 칼슘·비타민 D 보충제, calcitriol','<b>수액</b>: NS 1–2 L 1–2시간 (탈수 시; 고령·심부전·CKD는 250–500 mL씩 재평가) → 200–300 mL/h, 소변량 100–150 mL/h 유지','<b>Calcitonin (원내 재고 있을 때만)</b> 4 units/kg SC (또는 IM) q12h — 4–6시간 내 효과, 48–72시간 이내 단기 보조 (tachyphylaxis). 국내 살카토닌 주사제는 허가 품목이 있으나 공급이 불안정 — <b>없으면 기다리지 말고 생략</b>, 수액 + 항흡수제를 즉시 투여','<b>Zoledronic acid 4 mg IV</b> (15분 이상) — 효과 2–4일, 최대 4–7일 (골전이용 CrCl 감량표 적용 안 함; 신기능 저하는 개별화, Cr &gt;4.5 mg/dL은 denosumab 고려 / 대안 pamidronate 60–90 mg)','<b>Denosumab 120 mg SC</b> — ES 2023은 IV bisphosphonate보다 조건부 선호 (신부전·bisphosphonate 불응 시 특히); 중증이면 calcitonin (재고 있을 때) + antiresorptive 병용 초기 치료','비타민 D 매개 (림프종, 육아종): prednisolone 40–60 mg/일','교정 Ca &gt;18 mg/dL, 신경학적 증상, 핍뇨성 신부전: 저칼슘 투석액 혈액투석 — <b>calcitonin을 쓸 수 없는 상황에서 의식 저하·부정맥이 있으면 항흡수제 효과 발현(2–4일) 전 가교로 조기 검토</b> (신장내과 협진)']},
+{t:'steps',title:'치료 순서',items:['<b>원인별 분기 먼저</b>: 아래 치료 근거는 주로 악성 고칼슘혈증 (ES 2023) — PTH 의존성 (부갑상선 위기)·비타민 D 매개·약제성은 원인 치료가 우선이며 항흡수제 필요 여부를 따로 판단','유발 약제 중단: thiazide, lithium, 칼슘·비타민 D 보충제, calcitriol','<b>수액</b>: NS 1–2 L 1–2시간 (탈수 시; 고령·심부전·CKD는 250–500 mL씩 재평가) → 200–300 mL/h, 소변량 100–150 mL/h 유지','<b>Calcitonin (원내 재고 있을 때만)</b> 4 units/kg SC (또는 IM) q12h — 4–6시간 내 효과, 48–72시간 이내 단기 보조 (tachyphylaxis). 국내 살카토닌 주사제는 허가 품목이 있으나 공급이 불안정 — <b>없으면 기다리지 말고 생략</b>, 수액 + 항흡수제를 즉시 투여','<b>Zoledronic acid 4 mg IV</b> (15분 이상) — 효과 2–4일, 최대 4–7일 (골전이용 CrCl 감량표 적용 안 함; 신기능은 Cr 단독이 아니라 CrCl·AKI 여부로 평가 — CrCl &lt;30·진행 중 AKI·Cr &gt;4.5 mg/dL은 denosumab 우선 / 대안 pamidronate 60–90 mg)','<b>Denosumab 120 mg SC</b> (120 mg 제제 = 엑스지바 프리필드시린지 (국내 허가) 또는 바이오시밀러 (덴브레이스 등) — 국내 악성 고칼슘혈증은 허가 외, 원내 처방·급여 확인; 프롤리아 60 mg은 추적 섹션 참고사항) — ES 2023은 IV bisphosphonate보다 조건부 선호 (신부전·bisphosphonate 불응 시 특히); 중증이면 calcitonin (원내 재고 있을 때만) + antiresorptive 병용 초기 치료','비타민 D 매개 (림프종, 육아종): prednisolone 40–60 mg/일','교정 Ca &gt;18 mg/dL, 신경학적 증상, 핍뇨성 신부전: 저칼슘 투석액 혈액투석 — <b>calcitonin을 쓸 수 없는 상황에서 의식 저하·부정맥이 있으면 항흡수제 효과 발현(2–4일) 전 가교로 조기 검토</b> (신장내과 협진)']},
 {t:'order',title:'처방 Order set',text:`[Hypercalcemic crisis]  체중 ___ kg, 교정 Ca ___
 1. 중단: thiazide, lithium, Ca/Vit D 보충제, calcitriol
 2. 수액 (의사가 하나 선택)
@@ -1768,20 +1801,21 @@ sec:[
    □ 고령·심부전·진행성 CKD/투석: 0.9% NaCl 250–500 mL IV over 30–60 min 후 재평가
    → ___ mL/h (200–300)
    (소변량 100–150 mL/h 목표; 체액 과부하 시 의사 지시로 furosemide ___ mg IV, 1–2분에 걸쳐)
-3. (원내 재고 있을 때만) Calcitonin ___ units SC q12h × 4회 (4 units/kg로 계산; 증량은 의사 지시)
+3. Calcitonin (원내 재고 있을 때만) ___ units SC q12h × 4회 (4 units/kg로 계산; 증량은 의사 지시)
    * 재고 없으면 이 항목 삭제 — 항흡수제 투여를 지연하지 않음
 4–5. 항흡수제: 아래 중 하나만 선택 (동시 처방 금지)
    □ Zoledronic acid 4 mg + NS 100 mL IV over ≥15 min × 1 (15분보다 빠르게 주입 금지 — 신독성)
-     (악성 고칼슘혈증 용량 4 mg — 골전이용 CrCl별 감량표 적용하지 않음; 혈청 Cr >4.5 mg/dL이면 denosumab 선택)
+     (악성 고칼슘혈증 용량 4 mg — 골전이용 CrCl별 감량표 적용하지 않음; CrCl <30·진행 중 AKI·혈청 Cr >4.5 mg/dL이면 denosumab 선택)
    □ Denosumab 120 mg SC × 1 — CrCl <30, bisphosphonate 금기 (저칼슘혈증 주의, Ca·비타민 D 확인)
+     * 120 mg 제제: 엑스지바 프리필드시린지 (국내 허가) 또는 바이오시밀러 (덴브레이스 등) — 국내 악성 고칼슘혈증 허가 외, 원내 처방·급여 확인
    * Bisphosphonate 불응·재발 시 denosumab 추가는 별도 의사 판단 (7일 이후 재평가)
 6. (1,25(OH)2D 상승) Prednisolone 40 mg PO 1일 1회
 7. Ca·Alb (또는 iCa), Na/K, Cr q6–12h / P, Mg 1일 1회
 8. I/O q4h, 체중 1일 1회
 9. Notify: 의식 악화, 소변량 <0.5 mL/kg/h, QT 단축·부정맥`},
 {t:'labs',title:'원인 감별 검사',groups:[['1차',['intact PTH','PTHrP','25(OH)D','1,25(OH)2D','P','Mg','ALP','Cr']],['악성·기타',['SPEP/UPEP·free light chain','TSH','ACE','골스캔/PET','vitamin A']],['약제 확인',['thiazide','lithium','calcitriol·비타민 D 과량','칼슘제']]]},
-{t:'fu',title:'추적',items:['Zoledronic acid 재투여는 최소 7일 이후','Denosumab 반복 (bisphosphonate 불응 악성 고칼슘혈증, Xgeva 허가 용법): 120 mg q4주 + 첫 달 8·15일 추가 — 투여 기간 중 Ca 주 1–2회, 비타민 D 결핍 교정','치료 후 저칼슘혈증 (특히 denosumab, 비타민 D 결핍 동반) 모니터링','PTH 의존성 (원발성 부갑상선기능항진증 위기): 안정화 후 조기 부갑상선절제술, 수술 전 cinacalcet','악성 고칼슘혈증: 원인 종양 치료 + 재발 시 반복 bisphosphonate/denosumab']},
-{t:'warn',title:'주의 (Pitfalls)',items:['체액 보충 전 loop 이뇨제 → 탈수 악화, Ca 상승','Calcitonin 단독은 효과 일시적 (48시간 이후 tachyphylaxis)','Calcitonin 수급을 기다리느라 zoledronic acid·denosumab 투여를 늦추지 않음 (국내 공급 불안정)','Bisphosphonate 신독성 — 정주 시간·용량 준수','심부전·신부전 환자 수액 과부하']}
+{t:'fu',title:'추적',items:['Zoledronic acid 재투여는 최소 7일 이후','<b>Denosumab 반복</b> (bisphosphonate 불응 악성 고칼슘혈증, 미국 FDA Xgeva 허가 용법): 120 mg을 <b>Day 1, 8, 15, 29 → 이후 4주마다</b> (4주 간격 투여에 첫 달 8·15일 추가) — 투여 기간 중 Ca 주 1–2회, 비타민 D 결핍 교정','<b>국내 허가 범위</b>: 엑스지바 국내 효능은 골전이·다발골수종의 골격계 증상 예방, 골거대세포종 — <b>악성 고칼슘혈증은 허가 외</b> (원내 처방·급여 확인). 골전이·골수종 환자면 4주 간격 투여 자체는 허가 범위, 8·15일 추가 투여가 허가 외','<b>종료 시점</b>: 정해진 기한 없음 (FDA 허가·ES 2023 모두 명시 안 함) — 원인 종양 미조절로 고칼슘혈증 지속·재발 시 유지 (골전이 있으면 골격계 증상 예방 투여로 이행), 종양 조절로 Ca 안정 + 골전이 없으면 중단 검토 (장기 사용 후 중단 시 반동성 골흡수 — 비스포스포네이트 전환 고려). 투여 중 저칼슘혈증 감시, MRONJ 대비 치과 평가','<b>참고 — 프롤리아 60 mg (처방 Order set에 포함하지 않음)</b>: 엑스지바 프리필드시린지·바이오시밀러 확보 불가 + 비스포스포네이트 불응·금기 + 투석 불가·지연이 모두 해당할 때 담당의 판단으로 사용. 용량·투여 간격이 다른 별개 제품이며 악성 고칼슘혈증 효과 근거는 증례 수준 (주로 CKD·투석 환자의 저용량 사용), 허가 외. 저칼슘혈증 감시','치료 후 저칼슘혈증 (특히 denosumab, 비타민 D 결핍 동반) 모니터링','PTH 의존성 (원발성 부갑상선기능항진증 위기): 안정화 후 조기 부갑상선절제술, 수술 전 cinacalcet','악성 고칼슘혈증: 원인 종양 치료 + 재발 시 반복 bisphosphonate/denosumab']},
+{t:'warn',title:'주의 (Pitfalls)',items:['체액 보충 전 loop 이뇨제 → 탈수 악화, Ca 상승','Calcitonin (원내 재고 있을 때만) 단독은 효과 일시적 (48시간 이후 tachyphylaxis)','Calcitonin 수급을 기다리느라 zoledronic acid·denosumab 투여를 늦추지 않음 (국내 공급 불안정)','Bisphosphonate 신독성 — 정주 시간·용량 준수','심부전·신부전 환자 수액 과부하']}
 ],ref:'El-Hajj Fuleihan G et al. Treatment of hypercalcemia of malignancy in adults: Endocrine Society guideline. JCEM 2023;108:507'},
 
 /* 8 Acute hypocalcemia */
@@ -1789,12 +1823,13 @@ sec:[
 summary:'테타니·후두경련·경련·QT 연장 또는 교정 Ca <7.5 mg/dL. Calcium gluconate 정주, Mg 교정, 원인에 따라 calcitriol.',
 sec:[
 {t:'crit',title:'정의 및 증상',items:['교정 Ca &lt;7.5 mg/dL 또는 이온화 Ca &lt;0.8 mmol/L, 또는 증상 동반 (중환자·CKD·산염기 이상에서는 이온화 Ca 우선)','증상: 손발·입 주위 저림, 근육 경련, 수족 경련 (Trousseau·Chvostek), 후두경련, 기관지경련, 경련발작, QT 연장, 심부전','원인: 갑상선·부갑상선 수술 후, hungry bone, 저마그네슘혈증, 비타민 D 결핍, 신부전, 급성 췌장염, 횡문근융해·종양용해 (고인산혈증), 약제 (denosumab, zoledronic acid, foscarnet, cinacalcet), 대량 수혈 (구연산)']},
-{t:'steps',title:'치료',items:['ECG 모니터링, 이온화 Ca·Mg·P·Cr 확인','<b>Bolus</b>: 10% calcium gluconate 1–2 g (10–20 mL)을 D5W 50–100 mL에 희석하여 10–20분 정주 — 증상 지속 시 반복','<b>지속 정주</b>: elemental Ca 0.5–1.5 mg/kg/h (calcium gluconate 11 g/1 L ≈ 1 mg/mL)','<b>Mg 교정</b>: Mg &lt;1.6 mg/dL이면 Magnesium sulfate 2 g IV 10–20분 후 필요 시 반복 (신기능 고려)','<b>경구 병행</b>: elemental Ca 1–3 g/일 분할 + calcitriol 0.25–0.5 mcg bid (PTH 결핍·CKD)','비타민 D 결핍: cholecalciferol 보충 (calcitriol과 별개)']},
+{t:'steps',title:'치료',items:['ECG 모니터링, 이온화 Ca·Mg·P·Cr 확인','<b>Bolus</b>: 10% calcium gluconate 1–2 g (10–20 mL)을 D5W 50–100 mL에 희석하여 10–20분 정주 — 증상 지속 시 반복','<b>지속 정주</b>: elemental Ca 0.5–1.5 mg/kg/h (calcium gluconate 11 g/1 L ≈ 1 mg/mL)','<b>Mg 교정</b>: Mg &lt;1.6 mg/dL이면 Magnesium sulfate 2 g IV 10–20분 후 필요 시 반복 (신기능 고려)','<b>경구 병행</b>: elemental Ca 1–3 g/일 분할 + calcitriol 0.25–0.5 mcg bid (PTH 결핍·CKD)','비타민 D 결핍: <span class="bwinfo" onclick="tglInfo(\'cholinfo\',this)" title="클릭하면 이유 표시">cholecalciferol 보충 <span class="bwi">?</span></span> (calcitriol과 별개)<div class="bwhelp" id="cholinfo" hidden><b>calcitriol을 쓰더라도 cholecalciferol (비타민 D3)을 따로 보충하는 이유</b><ul><li><b>저장고 보충</b>: calcitriol (1,25(OH)2D)은 활성형으로 장 칼슘 흡수를 빠르게 올리지만 25(OH)D를 채우지 못함 — 비타민 D 결핍 자체는 그대로 남음</li><li><b>결핍의 결과 교정</b>: 25(OH)D 결핍은 골연화증·이차성 부갑상선기능항진증을 유발 — hungry bone 회복과 골 무기질화에 기질 (25(OH)D) 보충이 필요</li><li><b>안정적·지속적 효과</b>: calcitriol은 반감기가 짧아 (5–8시간) 중단·금식 시 Ca가 빠르게 떨어짐 — 25(OH)D는 저장형이라 서서히 오래 작용하여 완충 역할</li><li><b>신장 외 조직</b>: 여러 조직은 25(OH)D를 국소에서 활성화하여 사용 — 혈중 25(OH)D가 있어야 함</li><li><b>부갑상선기능저하증</b>: 활성형 비타민 D 사용 중에도 25(OH)D를 검사실 정상 범위 내로 유지 권고 (2nd International Workshop 2022)</li><li><b>항흡수제 전</b>: denosumab·zoledronic acid 투여 전 결핍 교정 → 투여 후 저칼슘혈증 위험 감소</li></ul><b>국내 대표 제제 (원내 처방집 확인)</b><ul><li><b>경구 단일제</b>: 칼시오, 애드민포르테정, 디맥정7000IU (주 1회), 디3 베이스 경구드롭스/솔류션 등</li><li><b>칼슘 복합제</b>: 칼테오, 디카맥스, 카비드츄, 애드칼-큐</li><li><b>근육주사</b>: 플러스 본, 비오엔주 (20만 IU), 메리트디주 (10만 IU)</li></ul><div class="bwnote">예: 1,000–4,000 IU/일 (또는 주 1회 고용량), 목표 25(OH)D ≥20–30 ng/mL. 고용량 근육주사는 흡수·효과 발현이 느려 급성 저칼슘혈증 교정에는 도움이 되지 않음 (급성기는 calcium gluconate·calcitriol). calcitriol과 고용량 병용 시 고칼슘혈증·고칼슘뇨증 가능 — Ca·요 Ca 추적.</div></div>']},
 {t:'order',title:'처방 Order set',text:`[Acute hypocalcemia]  체중 ___ kg
 1. ECG monitoring
 2. 10% Calcium gluconate 20 mL (2 g) + D5W 100 mL IV over 15 min (주입 펌프; 직접 IV push 금지)
 3. 10% Calcium gluconate 110 mL (11 g) + D5W 890 mL (≈1 mg/mL elemental Ca)
    IV ___ mL/h  (0.5–1.5 mg/kg/h; 체중 60 kg → 30–90 mL/h)
+   * 진행성 CKD·투석: 초기 bolus는 시행하되 지속 정주는 개별화 — 체액 과부하·혈청 P·중심정맥 가능 여부·투석액 Ca 조절 여부 고려 (농축 혼합액, 신장내과 협의)
 4. Magnesium sulfate 2 g + NS 100 mL IV over 20 min (Mg <1.6 mg/dL)
 5. Calcium carbonate 1,250 mg (elemental 500 mg) PO tid (식후)
 6. Calcitriol ___ mcg PO bid (0.25–0.5 mcg, 의사 지정) (부갑상선기능저하·CKD)
@@ -1806,7 +1841,8 @@ sec:[
  ['대사성 산증 동반','산증 교정 (중탄산염) 전에 칼슘 먼저 — 알칼리화가 이온화 Ca를 더 낮춤'],
  ['Digoxin 복용','칼슘 정주 천천히 (부정맥)'],
  ['Hungry bone syndrome','elemental Ca 수 g/일 + calcitriol, 수주간 필요할 수 있음'],
- ['Denosumab 후 (CKD 4–5기)','저칼슘혈증 수주 지속 — 칼슘·calcitriol, 주 1–2회 Ca 추적']]},
+ ['Denosumab 후 (CKD 4–5기)','저칼슘혈증 수주 지속 — 칼슘·calcitriol, 주 1–2회 Ca 추적 (투석 환자는 투석액 Ca·P 함께 조정)'],
+ ['진행성 CKD·투석','초기 bolus는 동일, 지속 정주 (1 L 혼합액)는 체액 과부하·고인산혈증 위험 — 농축 혼합·중심정맥·투석액 Ca 조절 등 신장내과와 개별화']]},
 {t:'ok',title:'목표 및 전환',items:['증상 소실, Ca 정상 하한 (8.0–8.5 mg/dL) 유지','경구 치료 효과 나타나면 정주 칼슘 점진 감량·중단','과교정 (Ca 정상 상한 이상)은 고칼슘뇨증·신결석 위험']},
 {t:'warn',title:'주의 (Pitfalls)',items:['Calcium chloride는 말초 정맥 조직괴사 위험 — 중심정맥 권장','Mg 결핍 미교정 시 Ca 교정 불응','Calcitriol 반감기 짧음 — 장기 금식 시 정주로 대체 필요']}
 ],ref:'Khan AA et al. Second International Workshop on Hypoparathyroidism. JBMR 2022; Cooper MS, Gittoes NJ. BMJ 2008;336:1298'},
@@ -1839,8 +1875,8 @@ sec:[
  ['일반','≤10 mmol/L (이후 24시간마다 ≤8)','첫 24시간 4–6 mmol/L 상승이면 충분'],
  ['삼투성 탈수초 고위험 (Na ≤105, 알코올 중독, 영양결핍, 저칼륨혈증, 간질환)','≤8 mmol/L','저칼륨 동시 교정 시 Na도 상승'],
  ['급성 (<48시간, 마라톤·엑스터시·수술 후)','더 빠른 교정 허용','뇌부종 위험이 더 큼']]},
-{t:'ok',title:'원인별 후속 치료',items:['저용적: NS 투여 (교정되면 ADH 소실 → 수분 이뇨 주의)','SIADH: 수분 제한 → urea / 염분 + loop 이뇨제 / tolvaptan (회신 문안 "SIADH 치료" 참조)','부신기능저하: hydrocortisone (투여 후 급속 교정 주의)','갑상선기능저하: levothyroxine','과다 수분 섭취·저용질: 수분 제한, 용질 섭취 증가']},
-{t:'warn',title:'주의 (Pitfalls)',items:['과교정은 원인 교정 (저용적 수액, cortisol 보충, 약제 중단, desmopressin 중단) 직후 흔함','SIADH에 NS → Na 오히려 저하 가능','삼투성 탈수초 증후군은 2–6일 후 발현 (구음장애, 연하곤란, 사지마비)','저삼투성 확인 전 배제: 고삼투성 저Na (고혈당·mannitol — 교정 Na 사용) 와 가성 저Na (고중성지방·고단백 — 직접 ISE로 재측정)는 서로 다른 개념']}
+{t:'ok',title:'원인별 후속 치료',items:['저용적: NS 투여 (교정되면 ADH 소실 → 수분 이뇨 주의)','SIADH: 수분 제한 → urea / (제한적) 염분 + loop 이뇨제 / tolvaptan (삼스카) (회신 문안 "SIADH 치료" 참조)','부신기능저하: hydrocortisone (투여 후 급속 교정 주의)','갑상선기능저하: levothyroxine','과다 수분 섭취·저용질: 수분 제한, 용질 섭취 증가']},
+{t:'warn',title:'주의 (Pitfalls)',items:['과교정은 원인 교정 (저용적 수액, cortisol 보충, 약제 중단, desmopressin 중단) 직후 흔함','<span class="bwinfo" onclick="tglInfo(\'nsinfo\',this)" title="클릭하면 이유 표시">SIADH에 NS → Na 오히려 저하 가능 <span class="bwi">?</span></span><div class="bwhelp" id="nsinfo" hidden><b>왜 SIADH에서 생리식염수가 Na를 더 낮출 수 있나 — 탈염 (desalination) 현상</b><ul><li><b>NS의 삼투압</b>: 0.9% NaCl = Na 154 + Cl 154 → 약 308 mOsm/kg. 등장성이지만 &quot;Na를 올리는 수액&quot;이 아님</li><li><b>SIADH 신장의 특성</b>: ADH 때문에 소변 삼투압이 높게 <b>고정</b>되어 있음 (흔히 400–600 mOsm/kg 이상). 체액량은 정상이라 들어온 Na는 그대로 소변으로 배설 (요 Na &gt;30)</li><li><b>결과</b>: NS로 들어온 용질 (308 mOsm)은 고농도 소변에 담겨 <b>적은 물</b>과 함께 나가고, 나머지 물은 몸에 남음 → 사실상 자유수를 준 효과</li><li><b>판단 기준은 요 삼투압이 아니라 요 전해질 (Na + K)</b>: 요 삼투압에는 urea 등 혈청 Na 농도에 직접 기여하지 않는 용질이 포함됨 → 같은 요 삼투압 500이라도 요 Na+K가 180이면 전해질 자유수 배설 음성 (Na 저하 쪽), 60이면 양성. 전해질 자유수 청소율 = 소변량 × (1 − (요 Na + 요 K) ÷ 혈청 Na)</li><li><b>계산 예</b>: NS 1 L (Na 154 mmol) 투여, 요 Na+K 308 mmol/L → 이 Na를 배설하는 데 소변 0.5 L만 필요 → <b>자유수 약 0.5 L 저류</b>. 체수분 30 L, Na 125이면 Na 약 2 mmol/L 추가 저하</li><li><b>요약</b>: 농축뇨와 높은 요 전해질 농도 (대략 요 Na+K &gt; 수액 Na+K)가 지속되면 NS 투여 후에도 Na가 떨어질 수 있음 — <b>요 삼투압만으로 NS 투여 후 Na 변화를 확정할 수 없음</b> (소변량·섭취량에 따라서도 달라짐)</li><li><b>3% NaCl은 다름</b>: Na 513 mmol/L로 대부분의 SIADH 요 Na+K보다 높아 Na를 올림 — 그래서 증상 있는 SIADH는 NS가 아니라 3% NaCl</li><li><b>저용적성과의 대비</b>: 저용적 저나트륨혈증은 NS로 혈량이 회복되면 ADH 분비가 꺼져 Na가 오름 (오히려 수분 이뇨로 과교정 주의). 감별이 애매할 때 NS 소량 시험 투여 후 Na가 떨어지면 SIADH 시사</li></ul><div class="bwnote">요 삼투압과 함께 요 Na·K를 반드시 확인. 근거: Steele A et al. Ann Intern Med 1997;126:20 (postoperative desalination); Spasovski G et al. Eur J Endocrinol 2014</div></div>','<span class="bwinfo" onclick="tglInfo(\'odsinfo\',this)" title="클릭하면 자세한 내용 표시">삼투성 탈수초 증후군은 2–6일 후 발현 (구음장애, 연하곤란, 사지마비) <span class="bwi">?</span></span><div class="bwhelp" id="odsinfo" hidden><b>삼투성 탈수초 증후군 (ODS; 교뇌 중심·교뇌 외 수초용해)</b><ul><li><b>기전</b>: 만성 (&gt;48시간) 저나트륨혈증에서 뇌세포는 유기 삼투질을 내보내 부종에 적응함 → 급속 교정 시 삼투질 재축적이 따라가지 못해 세포 탈수·혈뇌장벽 손상 → 희소돌기아교세포 손상과 탈수초 (교뇌 중심부, 기저핵·시상 등 교뇌 외 부위)</li><li><b>2상성 경과</b>: 교정 직후 의식·증상이 일시 호전 → <b>2–6일 후</b> 새로운 신경학적 악화</li><li><b>증상</b>: 구음장애, 연하곤란, 가성구마비, 경직성 사지마비, 감금 증후군 (locked-in), 의식 저하, 행동 변화, 운동장애 (파킨슨증·근긴장이상), 경련</li></ul><b>진단</b><ul><li>임상 경과 (만성 저Na + 교정 속도 초과 또는 고위험군 + 2–6일 후 악화)가 핵심</li><li><b>뇌 MRI</b>: DWI가 가장 먼저 변화 (발현 초기), 이후 T2/FLAIR 교뇌 중심부 대칭성 고신호 (삼지창·박쥐날개 모양), 교뇌 외 병변 동반 가능</li><li>초기 MRI가 정상일 수 있음 → 임상적으로 의심되면 <b>1–2주 후 재촬영</b>; CT는 민감도 낮음</li><li>감별: 기저동맥 폐색·뇌간 경색, Wernicke 뇌병증, 저산소 뇌손상, 중추신경계 감염, 대사성 뇌병증</li></ul><b>처치</b><ul><li><b>특이 치료 없음 — 예방이 핵심</b>: 교정 한도 (첫 24시간 ≤10, 고위험군 ≤8 mmol/L) 준수, 수분 이뇨 감시, 필요 시 desmopressin으로 교정 속도 통제</li><li><b>한도 초과 교정을 발견하면 (증상 전·초기)</b>: D5W + desmopressin으로 Na를 한도 이내로 <b>재저하 (relowering)</b> — 동물·증례 근거이나 권고됨, 증상 발현 직후에도 시도 고려</li><li><b>지지 요법</b>: 기도 보호 (연하곤란·흡인), 연하 평가 후 경관영양, 정맥혈전 예방, 욕창·구축 예방, 조기 재활</li><li>Thiamine 보충 (알코올·영양결핍), 저칼륨혈증·저인산혈증 교정</li><li>스테로이드·IVIG·혈장교환은 증례 수준 — 일상적 권고 없음</li><li><b>예후</b>: 과거 생각보다 좋아 상당수가 수주–수개월 재활로 부분~완전 회복 — 초기 중증도만으로 치료 제한 결정하지 않음</li></ul><div class="bwnote">근거: Spasovski G et al. Eur J Endocrinol 2014; Verbalis JG et al. Am J Med 2013; Sterns RH. NEJM 2015;372:55</div></div>','저삼투성 확인 전 배제: 고삼투성 저Na (고혈당·mannitol — 교정 Na 사용) 와 가성 저Na (고중성지방·고단백 — 직접 ISE로 재측정)는 서로 다른 개념']}
 ],ref:'Spasovski G et al. Eur J Endocrinol 2014;170:G1; Verbalis JG et al. Am J Med 2013;126:S1'},
 
 /* 10 Hypernatremia / DI */
@@ -1854,7 +1890,7 @@ sec:[
  <label>목표 교정 (mmol/L/24h)<input type="number" id="f_t" value="10" oninput="calcFW()"></label>
  <div class="out" id="f_out"></div></div>`},
 {t:'crit',title:'원인 분류',items:['<b>수분 섭취 부족</b>: 고령·의식 저하·갈증 장애 (가장 흔함)','<b>신외 수분 손실</b>: 발열, 설사, 화상 — 요 삼투압 &gt;600','<b>신장 손실</b>: 삼투성 이뇨 (고혈당, mannitol, 고단백 경관영양, 요소), loop 이뇨제','<b>요붕증</b>: 다뇨 (&gt;3 L/일) + 요 삼투압 &lt;300 — 중추성 (뇌하수체 수술·외상·종양), 신성 (lithium, 고칼슘혈증, 저칼륨혈증)','<b>Na 과부하</b>: 고장성 수액, NaHCO3 (드묾)']},
-{t:'steps',title:'치료',items:['쇼크·저혈량이면 먼저 NS로 순환 회복','자유수 보충: 경구/경관 물 또는 D5W (고혈당 시 0.45% NaCl), 수분 결손 + 지속 손실 (불감 손실 약 30–40 mL/h + 소변) 합산','<b>교정 속도</b>: 만성·불명 → 24시간 ≤10 mmol/L / 급성 (&lt;48시간, 예: 수술 후 요붕증) → 1 mmol/L/h까지 가능, Na 145 목표','<b>중추성 요붕증</b>: desmopressin 1–2 mcg IV (또는 SC) (또는 경구 0.1 mg, 설하 60–120 mcg), 다뇨 재발 시 재투여','Desmopressin 투여 후 요 삼투압 &gt;50% 상승 → 중추성, 변화 없음 → 신성']},
+{t:'steps',title:'치료',items:['<b>자유수 보충이 우선</b> — 단, 쇼크·저혈량이면 먼저 NS로 순환 회복 후 <b>(체액 상태별)</b><table class="tbl" style="margin-top:6px"><thead><tr><th>체액 상태</th><th>수액·처치</th></tr></thead><tbody><tr><td>쇼크·혈역학 불안정</td><td>혈청 Na 수치와 관계없이 NS 또는 균형 정질액으로 순환혈액량 먼저 회복 → 이후 자유수 결손 교정 (Na 146–153이면 NS 154가 더 높을 수 있고, 지속 수분 손실에도 영향 — Na 추적)</td></tr><tr><td>저혈량 (안정)</td><td>0.45% NaCl로 용적 + 자유수 동시 보충 → 순환 회복 후 D5W 또는 물로 전환</td></tr><tr><td>정상혈량 (수분 섭취 부족, 요붕증)</td><td>자유수 (경구·L-tube 물 또는 D5W), 요붕증이면 desmopressin 병행</td></tr><tr><td>고혈량 (Na 과부하 — 고장성 식염수, NaHCO3 등)</td><td>자유수 + loop 이뇨제로 Na 배설, 신부전이면 투석 고려 (자유수 단독은 체액 과부하)</td></tr></tbody></table><div class="snote">어느 경우든 만성·발생 시점 불명이면 24시간 Na 하강 ≤10 mmol/L</div>','자유수 보충: 경구/경관 물 또는 D5W (고혈당만으로 0.45% NaCl로 바꾸지 않음 — 인슐린 조정하며 D5W, 필요 시 0.45% 고려; DKA/HHS는 해당 프로토콜), 수분 결손 + 지속 손실 (불감 손실 약 30–40 mL/h + 소변) 합산','<b>교정 속도</b>: 만성·불명 → 24시간 ≤10 mmol/L / 급성 (&lt;48시간, 예: 수술 후 요붕증) → 1 mmol/L/h까지 가능, Na 145 목표','<b>중추성 요붕증</b>: desmopressin 1–2 mcg IV (또는 SC) (또는 경구 0.1 mg, 설하 60–120 mcg), 다뇨 재발 시 재투여','Desmopressin 투여 후 요 삼투압 &gt;50% 상승 → 중추성, 변화 없음 → 신성 (완전형의 전형적 반응 — 부분형·일차성 다음증은 반응이 겹쳐 추가 검사 필요)']},
 {t:'order',title:'처방 Order set',text:`[Hypernatremia]  체중 ___ kg, Na ___
 1. D5W ___ mL/h IV  (= 수분 결손 ÷ 교정시간 + 지속 손실)
    * 경구/L-tube 가능 시 물 ___ mL q4h로 대체 가능
@@ -1874,11 +1910,12 @@ summary:'ECG 변화 → calcium으로 심근 보호. K ≥6.5 또는 ECG 변화 
 sec:[
 {t:'crit',title:'중증도 (UKKA 2023)',items:['가성 고칼륨혈증 배제: 용혈, 혈소판·백혈구 현저 증가, 주먹 쥐기 — ECG 변화 있으면 치료 먼저'],
  extra:`<div class="sevg"><div class="sev s1"><b>경도</b>5.5–5.9 mmol/L</div><div class="sev s2"><b>중등도</b>6.0–6.4 mmol/L</div><div class="sev s3"><b>중증</b>≥6.5 mmol/L 또는 ECG 변화 (뾰족 T, PR 연장, P 소실, QRS 확장, 서맥)</div></div>`},
-{t:'steps',title:'치료 단계',items:['<b>심근 보호</b> (ECG 변화 시): 10% calcium gluconate 30 mL IV 10분 — 5–10분 후 ECG 변화 지속 시 반복 / K ≥6.5이나 ECG 정상이면 calcium 없이 연속 심전도 감시 + 아래 이동·제거 치료','<b>세포내 이동</b>: regular insulin 10 units + glucose 25 g IV 15분 / 투여 전 혈당 &lt;126 mg/dL이면 D10W 50 mL/h 5시간 / 혈당: 투여 전, 투여 후 15·30·60·90·120·180·240·300·360분 (UKKA 2023)','보조: salbutamol 10–20 mg nebulizer (단독 사용 금지), 대사성 산증 시 NaHCO3','<b>제거</b>: sodium zirconium cyclosilicate 10 g tid (≤72h) / patiromer 8.4 g 1일 1회 / calcium polystyrene sulfonate는 급성기 일상 사용 권고 안 함 (UKKA 2023; 효과 느려 응급 치료 대체 불가)','체액 과다 시 loop 이뇨제, 불응·핍뇨성 AKI·말기신부전 → 응급 투석','원인 약제 중단 및 원인 평가 — RAAS 억제제는 급성기 일시 중단, 회복 후 결합제 병용으로 재개 시도']},
+{t:'steps',title:'치료 단계',items:['<b>심근 보호</b> (ECG 변화 시): 10% calcium gluconate 30 mL IV 10분 — 5–10분 후 ECG 변화 지속 시 반복 / <b>심정지·심정지 임박</b>: 10% calcium chloride 10 mL IV 우선 고려 / K ≥6.5이나 ECG 정상이면 calcium 없이 연속 심전도 감시 + 아래 이동·제거 치료','<b>세포내 이동</b>: regular insulin 10 units + glucose 25 g IV 15분 / 투여 전 혈당 &lt;126 mg/dL이면 D10W 50 mL/h 5시간 / 혈당: 투여 전, 투여 후 15·30·60·90·120·180·240·300·360분 (UKKA 2023)','보조: salbutamol 10–20 mg nebulizer (단독 사용 금지), 대사성 산증 시 NaHCO3','<b>제거</b>: sodium zirconium cyclosilicate 10 g tid (≤72h) / patiromer 8.4 g 1일 1회 / calcium polystyrene sulfonate는 급성기 일상 사용 권고 안 함 (UKKA 2023; 효과 느려 응급 치료 대체 불가)','체액 과다 시 loop 이뇨제, 불응·핍뇨성 AKI·말기신부전 → 응급 투석','원인 약제 중단 및 원인 평가 — RAAS 억제제는 급성기 일시 중단, 회복 후 결합제 병용으로 재개 시도']},
 {t:'order',title:'처방 Order set',text:`[Hyperkalemia — K ≥6.5 or ECG change]
 1. ECG monitoring, 12-lead ECG
 2. (ECG 변화 시) 10% Calcium gluconate 30 mL (3 g) IV over 10 min (ECG 변화 지속 시 의사 확인 후 반복)
    * ECG 정상이면 생략, 연속 ECG monitoring 유지
+   * 심정지·심정지 임박: 10% Calcium chloride 10 mL IV (가능하면 중심정맥·큰 정맥)
 3. Regular insulin 10 units + D50W 50 mL (glucose 25 g) 혼합하여 IV over 15 min (주입 펌프 200 mL/h)
    * 투여 전 BST <126 mg/dL → D10W 50 mL/h × 5 hr
 4. BST: 투여 전, 투여 후 15·30·60·90·120·180·240·300·360분 (최소 6시간 — UKKA 2023)
@@ -1894,7 +1931,8 @@ sec:[
  ['Insulin + glucose','15–30분','4–6시간','세포내 이동'],
  ['Salbutamol','30분','2–4시간','세포내 이동'],
  ['SZC','1시간','지속 투여 시','장관 제거'],
- ['Patiromer / CPS','4–7시간 / 수시간','지속 투여 시','장관 제거'],
+ ['Patiromer','4–7시간','지속 투여 시','장관 제거'],
+ ['<span style="color:var(--muted)">(비응급 참고) CPS</span>','수시간 이상','지속 투여 시','장관 제거 — 급성기 일상 사용 권고 안 함'],
  ['혈액투석','즉시','투석 중','제거 (반동 상승 주의)']]},
 {t:'fu',title:'원인 평가 및 추적',items:['신기능 (AKI vs CKD), 혈당 조절 (인슐린 결핍), 조직 파괴 (횡문근융해, 종양용해, 용혈)','약제: RAAS 억제제, MRA, NSAID, TMP-SMX, heparin, calcineurin 억제제, β차단제, digoxin 중독','부신기능저하 (저나트륨 동반 시 cortisol), 저레닌성 저알도스테론증 (당뇨병 + CKD)','만성 관리: 회신 문안 "만성 고칼륨혈증" 참조 — RAAS 억제제는 결합제로 유지 시도']},
 {t:'warn',title:'주의 (Pitfalls)',items:['Calcium은 K를 낮추지 않음 — 이동·제거 치료 반드시 병행','Insulin 투여 후 저혈당 (CKD·투석·저체중·투여 전 혈당 낮은 경우 고위험)','이동 치료 효과 소실 후 K 반동 상승 — 4–6시간 후 재측정 필수','Digoxin 중독에 의한 고칼륨혈증: digoxin 항체 우선']}
@@ -2035,8 +2073,8 @@ function calcBW(){let s=0,done=0;for(let i=1;i<=7;i++){const v=_v('bw'+i);if(isF
   const t=s>=45?['갑상선 폭풍 강력 시사','#c53030']:s>=25?['임박한 폭풍 (impending storm)','#b7791f']:['폭풍 가능성 낮음','#2f855a'];
   o.innerHTML=`BWPS 합계 <b>${s}</b>점 — <span style="color:${t[1]};font-weight:700">${t[0]}</span> <span style="color:var(--muted)">(≥45 강력 시사 · 25–44 임박 · &lt;25 가능성 낮음)</span>`+(s>=45
    ?`<br><b>≥45점 + 전신 대사부전 동반 → 아래 초기 bundle 전체 적극 치료</b> (ATA 2016; JTA TS1/TS2도 동일). 진단은 점수가 아니라 임상적으로 — 점수는 보조`
-   :s>=25?`<br><b style="color:#b7791f">25–44점: 적극적 치료 여부는 임상 판단 (ATA 2016)</b> — BWPS는 특이도가 낮아 빈맥·AF·유발요인만으로도 이 구간에 들어감<br>· 장기 부전 없음 → methimazole + β차단제 (심기능 확인 후) + 유발요인 치료, 병동/HDU에서 활력징후·의식·체온 밀접 감시<br>· hydrocortisone·요오드는 선택적 추가 (40점대·악화 추세·부신기능저하 의심·신속 조절 필요 시)<br>· 발열 ≥38.5℃, 섬망·의식 저하, 심부전·쇼크, 황달 등 장기 부전 징후가 나타나면 즉시 전체 bundle로 확대`
-   :'')}
+   :s>=25?`<br><b style="color:#b7791f">25–44점: 적극적 치료 여부는 임상 판단 (ATA 2016)</b> — BWPS는 특이도가 낮아 빈맥·AF·유발요인만으로도 이 구간에 들어감<br>· 장기 부전 없음 → methimazole + β차단제 (심기능 확인 후) + 유발요인 치료, 병동/HDU에서 활력징후·의식·체온 밀접 감시<br>· hydrocortisone·요오드는 선택적 추가 (40점대·악화 추세·부신기능저하 의심·신속 조절 필요 시)<br>· 발열 ≥38.5℃, 섬망·의식 저하, 심부전·쇼크, 황달 등 장기 부전 징후가 나타나면 즉시 전체 bundle로 확대<br>· <b>점수가 낮더라도 (&lt;45, 심지어 &lt;25) 갑상선 폭풍이 임상적으로 강하게 의심되거나 장기 기능이 급격히 악화되면 점수와 무관하게 전체 응급치료 시작</b><br>· 항갑상선제는 호르몬 합성 증가 (Graves병, 독성 결절)에 의한 갑상선중독증에 적용 — 파괴성 갑상선염에는 효과 없음`
+   :`<br><span style="color:var(--muted)">점수가 낮아도 임상적으로 갑상선 폭풍이 강하게 의심되거나 장기 기능이 급격히 악화되면 점수와 무관하게 응급치료 시작</span>`)}
 function calcPNa(){const na=_v('p_na'),w=_v('p_wt'),f=_v('p_f'),o=document.getElementById('p_out');if(!o)return;
   {const m=vchk([[na,90,160,'Na'],[w,20,250,'체중']]);if(m){o.innerHTML=m;return}}
   const tbw=w*f,d=x=>(x-na)/(tbw+1);
@@ -2046,6 +2084,7 @@ function calcFW(){const na=_v('f_na'),w=_v('f_wt'),f=_v('f_f'),t=_v('f_t'),o=doc
   {const m=vchk([[na,146,200,'Na (고나트륨)'],[w,20,250,'체중'],[t,1,10,'목표 교정 (만성·발생 시점 불명 ≤10)']]);if(m){o.innerHTML=m;return}}
   const tbw=w*f,def=tbw*(na/140-1)*1000,drop=(0-na)/(tbw+1);const L=tbw*t/(na-t);
   o.innerHTML=`자유수 결손 (free water deficit) <b>${(def/1000).toFixed(1)} L</b> · D5W 1 L당 Na <b>${drop.toFixed(1)} mmol/L</b><br>24시간 ${t} mmol/L 하강에 필요한 D5W ≈ <b>${L.toFixed(1)} L/24h (${Math.round(L*1000/24)} mL/h)</b> + 지속 손실 (불감 30–40 mL/h + 소변)`}
+function tglInfo(id,el){const d=document.getElementById(id);if(!d)return;d.hidden=!d.hidden;if(el)el.classList.toggle('on',!d.hidden)}
 function toggleJTA(){const d=document.getElementById('jtainfo');if(!d)return;d.hidden=!d.hidden;document.querySelectorAll('.psh .bwinfo').forEach(e=>e.classList.toggle('on',!d.hidden));if(!d.hidden)d.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function initProtoCalcs(){calcDKA();calcHHS();calcBW();calcPNa();calcFW()}
 
@@ -2083,7 +2122,7 @@ const ABBR_RAW=[
 ['CSW','뇌염분소실 (cerebral salt wasting)'],['SAH','지주막하출혈'],['TBI','외상성 뇌손상'],['PAS','뇌하수체 졸중 점수 (Pituitary Apoplexy Score)'],
 // 갑상선
 ['TSH','갑상선자극호르몬'],['fT4','유리 T4'],['T4','thyroxine'],['T3','triiodothyronine'],['TRAb','TSH 수용체 항체'],['PTU','propylthiouracil'],
-['SSKI','포화 요오드화칼륨 용액 (saturated solution of potassium iodide) — 1 mL ≈ KI 1 g, 1방울 (0.05 mL) ≈ KI 50 mg (요오드 약 38 mg); 갑상선 폭풍·수술 전 처치에 사용하며 항갑상선제 투여 1시간 이후 투여'],['BWPS','Burch–Wartofsky 점수 (갑상선 폭풍)'],['TPP','갑상선중독성 주기성마비'],['JTA','일본갑상선학회 (Japan Thyroid Association) — 갑상선 폭풍 진단기준 TS1 (확진)·TS2 (의심) 제시'],['TS1','JTA 갑상선 폭풍 확진 등급 (갑상선중독증 + CNS 증상 + 다른 1개, 또는 CNS 외 3개)'],['TS2','JTA 갑상선 폭풍 의심 등급 (갑상선중독증 + CNS 외 2개, 또는 fT3·fT4 미확인 상태에서 TS1 충족)'],['ICI','면역관문억제제'],['irAE','면역관련 이상반응'],
+['SSKI','포화 요오드화칼륨 용액 (saturated solution of potassium iodide) — 1 mL ≈ KI 1 g, 1방울 (0.05 mL) ≈ KI 50 mg (요오드 약 38 mg); 갑상선 폭풍·수술 전 처치에 사용하며 항갑상선제 투여 1시간 이후 투여'],['BWPS','Burch–Wartofsky 점수 (갑상선 폭풍)'],['TPP','갑상선중독성 주기성마비'],['JTA','일본갑상선학회 (Japan Thyroid Association) — 갑상선 폭풍 진단기준 TS1 (확진)·TS2 (의심) 제시'],['TS1','JTA 갑상선 폭풍 확진 등급 (갑상선중독증 + CNS 증상 + 다른 1개, 또는 CNS 외 3개)'],['TS2','JTA 갑상선 폭풍 의심 등급 (갑상선중독증 + CNS 외 2개, 또는 fT3·fT4 미확인 상태에서 TS1 충족)'],['tolvaptan','톨밥탄 (상품명 삼스카정) — 선택적 바소프레신 V2 수용체 길항제 (vaptan). 국내: 고·정상혈량성 저나트륨혈증 (Na <125 또는 증상+수분제한 불응), 입원 중 개시, 최대 30일, 15 mg → 최대 60 mg 1일 1회. 회신 문안 「SIADH 치료」 참조','[Tt]olvaptan'],['삼스카','tolvaptan (톨밥탄) 상품명 — 삼스카정 15·30 mg (한국오츠카). 저나트륨혈증: 입원 중 개시, 최대 30일 / ADPKD: 위해관리프로그램 등록 의사만 처방. 회신 문안 「SIADH 치료」 참조','삼스카(?:정)?'],['vaptan','바소프레신 수용체 길항제 계열 (tolvaptan 등) — 수분 이뇨 (aquaresis)로 Na 상승','[Vv]aptans?'],['ICI','면역관문억제제'],['irAE','면역관련 이상반응'],
 ['K-TIRADS','한국 갑상선 초음파 판독체계'],
 // 칼슘·골
 ['PTH','부갑상선호르몬'],['PTHrP','부갑상선호르몬 관련 펩티드'],['PHPT','원발성 부갑상선기능항진증'],['FHH','가족성 저칼슘뇨성 고칼슘혈증'],
