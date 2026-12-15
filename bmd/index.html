@@ -68,6 +68,9 @@ header .glN{font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:99px;
 .glIt{padding:8px 12px;border-bottom:1px solid var(--ln)}.glIt b{color:var(--ac)}
 .glA{display:inline-block;margin-left:6px;font-size:.74rem;color:var(--mu)}
 .glBox mark{background:#FFE58A;color:#16212B;border-radius:2px}
+button.tref{font:inherit;color:var(--ac);background:transparent;border:0;border-bottom:1.5px dotted currentColor;padding:0 1px;margin:0;cursor:pointer;font-weight:700;line-height:inherit}
+button.tref:hover{color:var(--wn);background:var(--wnb)}button.tref:focus-visible{outline:2px solid var(--wn)}
+#tblBody td.ctr{text-align:center}#tblBody .y{color:var(--ok);font-weight:800}#tblBody th{white-space:nowrap}
 dialog.help table{border-collapse:collapse;margin:8px 0;font-size:.88rem}dialog.help th,dialog.help td{border:1px solid var(--ln);padding:5px 9px;text-align:left}dialog.help th{background:var(--acs)}
 dialog.help .made{margin-top:18px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.86rem}
 header .seg.mode input:checked+span{background:#fff;color:#1F5E7E}
@@ -208,6 +211,7 @@ details.rfl b{font-size:.82rem;color:var(--ac)}
       </select>
     </div>
     <p class="hint dt">취약골절: 서 있는 높이 이하에서 넘어지는 정도의 약한 충격으로 생긴 골절. 판정 기준은 <b>취약골절 ⓘ</b>를 눌러 확인하십시오.</p>
+    <label class="chk dt" style="margin-top:6px"><input type="checkbox" id="ckdAdv"><span>만성콩팥병 G3b–5(D) (eGFR &lt; 45 또는 투석)</span></label>
     <div id="rfBox" class="hide dt" style="margin-top:10px">
       <div class="lab" style="margin-bottom:4px">주요 위험인자 (Z점수 판정군)</div>
       <label class="chk"><input type="checkbox" id="rfGC"><span>글루코코티코이드 치료</span></label>
@@ -392,6 +396,10 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
     <p style="margin:0">fraxplus.org에서 요추 T점수를 함께 입력하면 보정된 확률이 계산됩니다.</p>
     <p class="hint" style="margin-top:12px">출처: 대한골대사학회 골다공증 진료지침 2026 제6장 · Leslie WD et al. Osteoporos Int 2011;22:839–47 · Leslie WD et al. J Clin Densitom 2011;14:286–93</p>
   </div>
+</dialog>
+<dialog class="help" id="tblDlg" aria-labelledby="tblTtl">
+  <div class="hd"><h2 id="tblTtl">표</h2><button type="button" class="x" id="tblX" aria-label="닫기">✕</button></div>
+  <div class="bd" id="tblBody"></div>
 </dialog>
 <dialog class="help" id="helpDlg" aria-labelledby="helpTtl">
   <div class="hd"><h2 id="helpTtl">사용법</h2><button type="button" class="x" id="helpX" aria-label="닫기">✕</button></div>
@@ -626,6 +634,7 @@ function scaleHTML(v, m){
 let autoSet = new Set();   // 자동으로 "차이로 제외"를 채운 요추
 function render(commit = true){   // commit=false: 입력 도중 (값 확정 전)
   const simple = document.body.classList.contains('simple');   // 간단 모드(검진용): 골밀도 수치만으로 분류 — 취약골절·주요 위험인자 미반영
+  const ckd = !simple && $('ckdAdv').checked;
   const sex = radio('sex'), age = num('age'), meno = radio('meno'), fx = simple ? 'none' : $('fx').value, thr = radio('thr');
   $('menoRow').classList.toggle('hide', sex!=='F'); $('menoHint').classList.toggle('hide', sex!=='F');
   $('menoRow').classList.toggle('est', !menoTouched); $('menoRow').classList.toggle('need', sex==='F' && !menoTouched && age!=null && age>=45 && age<=55); $('menoHint').classList.toggle('ok', menoTouched);
@@ -714,7 +723,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
     $('verdict').style.cssText=''; $('verdict').innerHTML = `<div class="k">판정 보류</div><div class="empty">${msg.join('<br>')}</div>`;
     $('siteBox').innerHTML='<div class="empty">—</div>'; $('notes').innerHTML=''; $('ins').innerHTML='';
     showWarn([...(hold.length ? hold.map(t=>['b',t]) : []), ...warns]);
-    $('emr').textContent = hold.length ? '판정 보류 — 위 항목을 확인하십시오.' : '—'; $('cpBtn').disabled = true; return;
+    $('emr').textContent = hold.length ? '판정 보류 — 위 항목을 확인하십시오.' : '—'; $('cpBtn').disabled = true; linkTables(document.body); return;
   }
   $('cpBtn').disabled = false;
 
@@ -770,6 +779,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
       ? '<b>폐경 전 여성</b>: 표의 약제 대부분은 폐경 후 여성·남성 골다공증으로 허가되어 있어 급여 적용이 어렵습니다. 원인 질환 교정(성선저하증이면 여성호르몬 보충 우선)이 치료의 출발점입니다(진료지침 2026 제23장).'
       : '<b>50세 미만 남성</b>: 남성 허가 약제(표의 "남성" ●)는 사용할 수 있으나, 지침상 약물치료는 Z ≤ −2.0 + 골다공증골절일 때 고려하며 이차 원인 교정이 우선입니다(진료지침 2026 제22장).')
       : '';
+    if (ckd) $('rxNote').innerHTML += (m==='z'?'<br>':'') + '<b>CKD G3b–5(D)</b>: CKD-MBD 교정과 골교체 평가 후 개별 결정. 비스포스포네이트는 eGFR 30 수준 이하에서 저교체 골질환 악화 위험, 데노수맙은 eGFR과 무관하나 심한 저칼슘혈증 주의(칼시트리올·칼슘 병용, 혈관석회화 고려), 테리파라타이드는 고칼슘·고요산혈증 빈도 증가, 로모소주맙은 CKD에서 근거 부족(진료지침 2026 제26장).';
   }
 
   // 부위표
@@ -839,6 +849,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   if (sp && sp.keep.length) warns.push(['w',`${sp.keep.join('·')}: 인접 요추와 차이가 기준을 넘지만 판독자 확인으로 포함했습니다.`]);
   if (!low) warns.unshift(['b',`${G.who}은 ${m==='t'?'T':'Z'}점수로 판정합니다 — ${m==='t'?'T':'Z'}점수를 입력하십시오.`]);
   $('cpBtn').disabled = !low;
+  if (ckd) warns.push([cat==='op'||cat==='sev'||cat==='pen'||cat==='zlow'?'b':'w',`만성콩팥병 G3b–5(D): <b>골다공증보다 CKD-MBD 관리를 우선</b>합니다(진료지침 2026 표 26-3). DXA는 골다공증과 CKD-MBD 골질환을 구분하지 못합니다 — Ca·P·ALP·PTH·25(OH)D·tCO₂ 교정, 골표지자(BALP·P1NP·TRAP5b; PTH는 골표지자 아님)로 골교체 평가 후 약물치료를 개별 결정하십시오.${fx!=='none'?' 취약골절도 CKD-MBD 골질환에 의한 것일 수 있습니다.':''}`]);
   showWarn(warns);
   // EMR
   const L = [];
@@ -851,10 +862,12 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const zRefer = m==='z' && cat==='zlow' && !G.ped ? '연령 기대치 이하 — 이차골다공증 감별 대상(대한골대사학회 진료지침 2026 표 7-1), 내분비내과 진료 권유' : null;
   if (zRefer) L.push(zRefer);
   if (altTxt) L.push(`※ 폐경 여부 미확인 — ${altTxt}`);
+  if (ckd) L.push('만성콩팥병 G3b–5(D): CKD-MBD 관리 우선, 골교체 평가 후 약물치료 개별 결정 (진료지침 2026 표 26-3)');
   L.push('(대한골대사학회 골다공증 진료지침 2026)');
   $('emr').textContent = document.body.classList.contains('simple')
     ? ((lowLine || `판정 불가 — ${m==='t'?'T':'Z'}점수 입력 필요`) + (zRefer ? `\n${zRefer}` : '') + (altTxt ? `\n※ 폐경 여부 미확인 — ${altTxt}` : ''))
     : L.join('\n');
+  linkTables(document.body);
 }
 
 // 간단/상세 모드
@@ -1201,6 +1214,7 @@ const GLOSS = [
  ['요추-대퇴 T점수 불일치','offset, discordance, Leslie','요추 T가 대퇴골경부보다 1.0 이상 낮으면 FRAX 주요골절 확률을 상향 보정: 차이를 반올림한 값 1마다 × 1.1 (Leslie 2011) 또는 FRAXplus 사용.'],
  ['TBS','소주골점수, trabecular bone score','요추 DXA 영상으로 골미세구조를 평가하는 지표. ≥ 1.310 정상, 1.230–1.310 부분 저하, ≤ 1.230 저하. FRAXplus에서 FRAX 보정 인자로 쓰이며 2형당뇨병에서 특히 유용(진료지침 2026 제6장). 골밀도검사 수가에 포함되어 별도 청구 불가(고시 제2020-269호).'],
  ['ISCD','International Society for Clinical Densitometry, 국제임상골밀도학회','골밀도 측정·판독 기준(Official Positions)을 정하는 학회. 2023년 개정판이 최신.'],
+ ['CKD-MBD','만성콩팥병-무기질골질환, 만성콩팥병, CKD, 신성 골이영양증','무기질 이상·골질환·혈관석회화를 포함한 전신질환. CKD G3b–5(D)에서는 골다공증보다 CKD-MBD 관리를 우선하며(표 26-3), DXA로는 골다공증과 구분할 수 없어 골표지자로 골교체를 평가(진료지침 2026 제26장). 상세 모드에서 체크.'],
  ['IOF','International Osteoporosis Foundation, 국제골다공증재단','사춘기 지연이 없는 20세 이상 성인에서 T점수 < −2.5 기준 적용을 제안. 국내 진료지침 2026은 이를 소개만 하고, 진단은 ISCD 기준(Z점수)을 따름(제5장·제23장).'],
  ['급여기준 일반원칙','고시 제2026-42호, 보험','허가사항 범위 내에서 중심골 DXA T ≤ −2.5, QCT ≤ 80 mg/cm³, 또는 골다공증성 골절 확인 시 골다공증 치료제 급여. 추적에서 −2.5 < T ≤ −2.0이면 1년씩 최대 2년 추가.'],
  ['허가사항','효능·효과, label','약제별로 허가된 적응증. 급여는 허가사항 범위 내가 전제이므로, 폐경 전 여성은 대부분 약제가 허가 범위 밖.'],
@@ -1224,12 +1238,55 @@ const glShow = () => {
   const hl = t => { t = escH(t); if (!q) return t; const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'); return t.replace(re, m=>`<mark>${m}</mark>`); };
   $('glBox').innerHTML = `<div class="glHd">${q?`"${escH($('glQ').value.trim())}" 검색 결과 ${hit.length}개`:`전체 용어 ${GLOSS.length}개`}</div>` +
     (hit.length ? hit.map(([t,a,d]) => `<div class="glIt"><b>${hl(t)}</b><span class="glA">${hl(a)}</span><div>${hl(d)}</div></div>`).join('') : '<div class="glIt">일치하는 용어가 없습니다.</div>');
-  $('glBox').hidden = false;
+  $('glBox').hidden = false; linkTables($('glBox'));
 };
 $('glQ').addEventListener('input', glShow);
 $('glQ').addEventListener('focus', glShow);
 $('glQ').addEventListener('keydown', e => { if (e.key==='Escape') { $('glBox').hidden = true; $('glQ').blur(); } });
 document.addEventListener('click', e => { if (!e.target.closest('.gl')) $('glBox').hidden = true; });
+// ===== 진료지침 표 보기: 본문의 "표 X-Y"를 누르면 표가 열림 =====
+const D='<span class="y">●</span>';
+const TABLES = {
+ '2-1': ['표 2-1. 이차골다공증의 원인', '제2장, 21쪽', `<table><tr><th>내분비대사질환</th><td>당뇨병(1형, 2형), 쿠싱증후군, 성선저하증, 갑상선기능항진증, 부갑상선항진증, 고프로락틴혈증, 말단비대증, 성장호르몬결핍증, 저인산효소증, 포르피린증, 임신</td></tr>
+  <tr><th>영양, 위장관질환</th><td>알코올 중독, 신경성식욕부진증, 칼슘 결핍, 비타민D 결핍, 흡수장애증후군(염증성 장질환, 위절제술 또는 우회술 포함), 만성 간질환, 완전정맥영양</td></tr>
+  <tr><th>약물</th><td>글루코코티코이드, 성선자극호르몬분비호르몬, 메드록시프로게스테론 아세테이트, 방향화효소억제제, 갑상선호르몬 과다, 항경련제, 항암제, 면역억제제, 싸이아졸리딘다이온, 헤파린, 리튬, 양성자펌프억제제, SSRI, 항바이러스제(테노포비어DF)</td></tr>
+  <tr><th>결합조직질환</th><td>류마티스관절염, 전신홍반루푸스, 골형성부전증, 호모시스틴뇨증, 엘러스-단로스 증후군</td></tr>
+  <tr><th>기타</th><td>신기능저하/만성콩팥병, 신세뇨관산증, 고칼슘뇨증, 다발골수종, 전이암, 용혈빈혈, 지중해빈혈, 강직척추염, 만성폐쇄폐질환, 후천성면역결핍증, 장기이식, 부동화, 파킨슨병, 뇌성마비, 전신비만세포증, 고셔병</td></tr></table>`],
+ '7-1': ['표 7-1. 이차골다공증 감별이 필요한 경우', '제7장, 47쪽', `<table><tr><td>골다공증으로 처음 진단 받은 경우</td></tr><tr><td>폐경전 여성, 50세 미만 남성에서 기대치 이하 골밀도(Z점수 ≤ −2.0) 혹은 골절이 발생한 경우</td></tr><tr><td>임상적으로 혹은 검사 소견상 이차골다공증이 의심되는 경우</td></tr><tr><td>연령에 비해 골소실이 빠른 경우</td></tr><tr><td>치료실패인 경우</td></tr></table>`],
+ '7-2': ['표 7-2. 이차골다공증 감별을 위한 기본 검사', '제7장, 48쪽', `<table><tr><th>검사항목</th><th>감별질환</th></tr>
+  <tr><td>일반혈액검사</td><td>빈혈, 백혈병</td></tr><tr><td>간기능검사/신기능검사</td><td>간기능부전/신기능부전</td></tr><tr><td>알칼리성인산염분해효소</td><td>파제트병, 골연화증</td></tr><tr><td>총 단백질, 알부민</td><td>다발골수종(빈혈, 알부민/글로블린 비율 역전)</td></tr><tr><td>칼슘, 인</td><td>부갑상선항진증, 부갑상선저하증, 골연화증</td></tr><tr><td>갑상선기능검사(TSH, 유리 T4)</td><td>갑상선기능항진증</td></tr><tr><td>24시간 소변 칼슘, 나트륨, 크레아티닌</td><td>고칼슘뇨증</td></tr><tr><td>부갑상선호르몬(PTH)</td><td>부갑상선항진증, 부갑상선저하증</td></tr><tr><td>25(OH)D농도</td><td>비타민D 결핍증, 골연화증</td></tr><tr><td>총 테스토스테론, 성선자극호르몬</td><td>남성 성선저하증</td></tr></table>`],
+ '7-3': ['표 7-3. 이차골다공증 감별을 위한 추가 검사', '제7장, 49쪽', `<table><tr><th>검사항목</th><th>감별질환</th></tr>
+  <tr><td>혈청 및 소변 단백전기영동검사 혹은 유리 카파/람다 경쇄(free kappa and lambda light chains) 전기영동검사</td><td>다발골수종</td></tr>
+  <tr><td>24시간 소변 유리 코티솔 또는 야간 덱사메타손(1 mg) 억제검사</td><td>쿠싱증후군</td></tr>
+  <tr><td>골생검</td><td>만성콩팥병-무기질골질환, 골연화증, 비만세포증이 의심되나 모호한 검사 결과<br>정상 혹은 높은 골밀도임에도 불구하고 저충격 골절이 있는 경우<br>비타민D-저항성 골연화증</td></tr></table>`],
+ '14-1': ['표 14-1. 비스포스포네이트의 제형과 적응증', '제14장, 94쪽', (() => { const r = (a,b,c,d,e,f,g,h) => `<tr>${a?`<td rowspan="${a[1]}"><b>${a[0]}</b></td>`:''}<td>${b}</td>${[c,d,e,f,g].map(x=>`<td class="ctr">${x?D:''}</td>`).join('')}<td>${h||''}</td></tr>`;
+   return `<table><tr><th rowspan="2">제제</th><th rowspan="2">용량/용법</th><th colspan="2">폐경후골다공증</th><th colspan="2">GIOP</th><th rowspan="2">남성<br>골다공증</th><th rowspan="2">비고</th></tr><tr><th>예방</th><th>치료</th><th>예방</th><th>치료</th></tr>`+
+   r(['알렌드로네이트',6],'5 mg/일',1,1,0,1,1)+r(0,'10 mg/일',0,1,0,1,1)+r(0,'70 mg/주',0,1,0,0,1,'액제 가능')+r(0,'5 mg + 칼시트리올 0.5 µg/일',0,1,0,1,1,'장용정 가능')+r(0,'70 mg + 콜레칼시페롤 2,800 IU/주',0,1,0,0,1)+r(0,'70 mg + 콜레칼시페롤 5,600 IU/주',0,1,0,0,1)+
+   r(['리세드로네이트',6],'5 mg/일',1,1,1,1,0)+r(0,'35 mg/주',1,1,0,0,1,'장용정 가능')+r(0,'75 mg씩 연속 2일/월',1,1,0,0,0)+r(0,'150 mg/월',1,1,0,0,0)+r(0,'35 mg + 콜레칼시페롤 5,600 IU/주',1,1,0,0,1)+r(0,'150 mg + 콜레칼시페롤 30,000 IU/월',1,1,0,0,0)+
+   r(['이반드로네이트',3],'150 mg/월',0,1,0,0,0)+r(0,'150 mg + 콜레칼시페롤 24,000 IU/월',0,1,0,0,0)+r(0,'3 mg/3개월',0,1,0,0,0,'15~30초간 정맥주사')+
+   r(['파미드로네이트',1],'30 mg/3개월',0,1,0,0,0,'정맥주사')+r(['졸레드로네이트',1],'5 mg/년',1,1,1,1,1,'15분 이상 정맥주사')+'</table><p class="hint">GIOP: 글루코코티코이드 유발 골다공증</p>'; })()],
+ '22-1': ['표 22-1. 국내에서 남성에 사용 가능한 골다공증 치료제', '제22장, 150쪽', `<table><tr><th>성분</th><th>비고</th></tr><tr><td>알렌드로네이트</td><td>모든 제형 가능</td></tr><tr><td>리세드로네이트</td><td>35 mg/주<br>35 mg/주 + 콜레칼시페롤 5,600 IU/주<br>EC 장용정은 안됨</td></tr><tr><td>졸레드로네이트</td><td>5 mg/년</td></tr><tr><td>데노수맙</td><td>60 mg/6개월</td></tr><tr><td>테리파라타이드</td><td>1일 1회 피하주사제형(20 µg/일)만 가능</td></tr><tr><td>로모소주맙</td><td>남성 골다공증 치료 적응증은 있으나 현재 건강보험 급여 적용 대상은 아님</td></tr></table>`],
+ '26-3': ['표 26-3. CKD-MBD의 관리', '제26장, 172쪽', `<table><tr><th>CKD 병기</th><th>Ca, P, ALP, PTH</th><th>관리 기준</th></tr><tr><td>CKD1, 2, 3a</td><td>정상</td><td>골다공증에 준해 관리</td></tr><tr><td>CKD3b, 4, 5</td><td>비정상</td><td>CKD-MBD 우선 관리</td></tr></table><p class="hint">CKD 병기(eGFR, mL/min/1.73 m²): G3a 45–59, G3b 30–44, G4 15–29, G5 &lt; 15 (표 26-1)</p>`],
+ '26-6': ['표 26-6. CKD-MBD에서 골표지자', '제26장, 174쪽', `<table><tr><th>Bone turnover</th><th>BALP (µg/L)</th><th>Intact P1NP (µg/L)</th><th>TRACP5b (U/L)*</th></tr><tr><td>Low</td><td>&lt; 20</td><td>&lt; 50</td><td>&lt; 4.0</td></tr><tr><td>High</td><td>&gt; 35</td><td>&gt; 120</td><td>&gt; 5.0</td></tr></table><p class="hint">* IDS iSYS assay 기준. PTH는 골표지자가 아니므로 골치료 평가로 사용할 수 없다.</p>`],
+ '26-7': ['표 26-7. CKD-MBD 검사 지표의 관리 목표', '제26장, 175쪽', `<table><tr><td>칼슘, 인, ALP</td><td>정상 범위</td></tr><tr><td>BALP</td><td>20~35 µg/L</td></tr><tr><td>25(OH)D</td><td>30~50 ng/mL</td></tr><tr><td>PTH</td><td>투석 전: 65~100 pg/mL, 투석 시: 100~300 pg/mL<br>(혹은 정상범위의 2~9배)</td></tr><tr><td>tCO₂</td><td>22 mEq/L 이상</td></tr></table>`],
+};
+const TREF_RE = /표 (\d+-\d+(?:·(?:표 )?\d+-\d+)*)/g;
+function linkTables(root){
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    !n.nodeValue.includes('표 ') || n.parentElement.closest('pre,script,style,button,textarea,select,option,.tref,#tblDlg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach(n => {
+    const t = n.nodeValue; if (!TREF_RE.test(t)) return; TREF_RE.lastIndex = 0;
+    const html = escH(t).replace(TREF_RE, m => m.replace(/\d+-\d+/g, k => TABLES[k] ? `<button type="button" class="tref" data-t="${k}" title="${TABLES[k][0]} 보기">${k}</button>` : k));
+    const sp = document.createElement('span'); sp.innerHTML = html; n.replaceWith(...sp.childNodes);
+  });
+}
+document.addEventListener('click', e => { const b = e.target.closest('.tref'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const [ti, src, body] = TABLES[b.dataset.t]; $('tblTtl').textContent = ti; $('tblBody').innerHTML = body + `<p class="hint" style="margin-top:10px">출처: 대한골대사학회 골다공증 진료지침 2026, ${src}</p>`;
+  $('tblDlg').showModal(); }, true);
+$('tblX').addEventListener('click', () => $('tblDlg').close());
+$('tblDlg').addEventListener('click', e => { if (e.target === $('tblDlg')) $('tblDlg').close(); });
+
 $('fxX').addEventListener('click', () => $('fxDlg').close());
 $('fxDlg').addEventListener('click', e => { if (e.target === $('fxDlg')) $('fxDlg').close(); });
 $('drop').addEventListener('click', () => $('fileIn').click());
