@@ -265,6 +265,8 @@ html[data-theme=dark] a{color:#8cc0f5}
   .order pre{background:#fff;color:#000;border:1px solid #999}
 }
 .disc details.ver{margin-bottom:10px}.disc details.ver>summary{cursor:pointer;font-weight:700;color:var(--muted);width:max-content}.disc details.ver>summary:hover{color:var(--ink)}.disc .verb{margin-top:6px}
+.bwinfo{cursor:pointer;color:var(--pri);text-decoration:underline dotted;text-underline-offset:3px}.bwinfo.on{text-decoration:underline}.bwi{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--pri);color:#fff;font-size:.65rem;font-weight:800;text-decoration:none;vertical-align:1px}
+.bwhelp{margin-top:10px;padding:9px 14px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:10px;font-size:.85rem}.bwhelp ul{margin:4px 0 6px;padding-left:20px}.bwhelp li{padding:1px 0}.bwnote{font-size:.78rem;color:var(--muted)}
 .hbtn.np{background:#fff3cd;color:#7a4b00;border-color:#e0b04a;font-weight:700}
 html[data-theme=dark] .hbtn.np{background:#3a2e10;color:#f6d77a;border-color:#8a6d1e}
 </style>
@@ -302,7 +304,7 @@ html[data-theme=dark] .hbtn.np{background:#3a2e10;color:#f6d77a;border-color:#8a
   </div>
   <div id="main"></div>
   <div class="disc">
-    <details class="ver"><summary>버전 정보</summary><div class="verb"><b>버전</b> 2026-12-14 — β-hydroxybutyrate (ketone body) 표기, 약어집에 ketone body 추가 (β-OHB와 동일하지 않음 명시), DKA 주의에 요케톤 검사 한계 추가<br>2026-12-01e — DKA 칼륨·중탄산염, HHS 해소 기준, Hartmann 계산 및 저장 경고 보완<br>2026-12-01d — 설정 저장 실패 시 입력 되돌림·반복 경고 수정, 중탄산염 KCl 조건 명시<br>2026-12-01c — 추가 검증: 저장 실패·격리·입력 범위·ASRA·전해질 안전성 보완<br>2026-12-01b — 3차 안전성 수정: BWPS 7항목 모두 입력 시에만 판정, 복제는 원본 템플릿만·이전 버전 문안 격리, HHS 인슐린 분기 기준(β-OHB &lt;3.0·pH ≥7.3·HCO3 ≥18) 및 계산기 K·pH·β-OHB 입력, 신부전·투석 KCl·수액 개별화, 분만 중 제1형 인슐린 유지, TPP·갈색세포종 처방 분리, ASRA 2025 저/고용량·재개 시점, 인슐린 기저 50% 우선 배분, 저Na 150 mL 계산 보정, 새 환자 초기화 범위 확대, JSON app·ver·중복 ID 검증<br>
+    <details class="ver"><summary>버전 정보</summary><div class="verb"><b>버전</b> 2026-12-14 — β-hydroxybutyrate (ketone body) 표기, 약어집에 ketone body 추가 (β-OHB와 동일하지 않음 명시), DKA 주의에 요케톤 검사 한계 추가, BWPS 유발요인 목록·25–44점 치료 강도 주석, JTA TS1/TS2 진단기준 설명 추가<br>2026-12-01e — DKA 칼륨·중탄산염, HHS 해소 기준, Hartmann 계산 및 저장 경고 보완<br>2026-12-01d — 설정 저장 실패 시 입력 되돌림·반복 경고 수정, 중탄산염 KCl 조건 명시<br>2026-12-01c — 추가 검증: 저장 실패·격리·입력 범위·ASRA·전해질 안전성 보완<br>2026-12-01b — 3차 안전성 수정: BWPS 7항목 모두 입력 시에만 판정, 복제는 원본 템플릿만·이전 버전 문안 격리, HHS 인슐린 분기 기준(β-OHB &lt;3.0·pH ≥7.3·HCO3 ≥18) 및 계산기 K·pH·β-OHB 입력, 신부전·투석 KCl·수액 개별화, 분만 중 제1형 인슐린 유지, TPP·갈색세포종 처방 분리, ASRA 2025 저/고용량·재개 시점, 인슐린 기저 50% 우선 배분, 저Na 150 mL 계산 보정, 새 환자 초기화 범위 확대, JSON app·ver·중복 ID 검증<br>
     <b>2차</b> 2026-12-01 — HHS 인슐린 계산(0.05/0.1 units/kg/h 구분)·HHS Order set 추가, 환자별 회신 임시 작업화(자동 저장 폐지)·'새 환자' 버튼, 고칼슘혈증 항흡수제 단일 선택, 고칼륨혈증 혈당 측정 시점(UKKA 2023), DKA 인슐린 유지 예외·수액 감량 조건, 계산기 기본값 제거·인슐린 반올림, 미입력 칸 복사 경고, JSON 가져오기 검증, ASRA 2025<br>
     <b>이전 검토</b> 2026-11-30 — 의학적 안전성 검토 반영 (칼슘 계산기, DKA/HHS, 고칼슘혈증, 고칼륨혈증, 갑상선 폭풍, 점액수종, 요붕증, PCI 후 수술, DOAC 신경축 마취, 혈당 목표)</div></details><b>주요 근거 문헌</b><br>
     ADA Standards of Care 2026 (Sec 6, 7, 9, 15, 16), ADA 2024 Hyperglycemic Crises consensus, JBDS-IP DKA/HHS guidelines, SfE/AAGBI 2020 perioperative glucocorticoid guideline, ESE/ES 2024 glucocorticoid-induced adrenal insufficiency guideline, Endocrine Society PAI 2016·PPGL 2014·hypoglycemia 2009·pituitary incidentaloma 2011·hypopituitarism 2016·hypercalcemia of malignancy 2023 guidelines, ESE 2023 adrenal incidentaloma guideline, ATA 2014 hypothyroidism·2016 hyperthyroidism guidelines, JTA/JES 2016 thyroid storm guideline, AAOMS 2022 MRONJ position paper, 5th International Workshop on PHPT 2022, 2nd International Workshop on Hypoparathyroidism 2022, European hyponatraemia guideline 2014, UKKA 2023 hyperkalaemia guideline, UK pituitary apoplexy guideline 2011, ESC 2022 non-cardiac surgery guideline, 2024 AHA/ACC perioperative guideline, EHRA 2021 NOAC guide, ASRA 2025 (5th ed.) regional anesthesia in patients receiving antithrombotic therapy, KDIGO 2022/2024, ES/ESE 2025 pregnancy guideline, ASCO irAE guideline.
@@ -1686,9 +1688,9 @@ sec:[
  <label>심박수<select id="bw4" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">&lt;90</option><option value="5">90–109</option><option value="10">110–119</option><option value="15">120–129</option><option value="20">130–139</option><option value="25">≥140</option></select></label>
  <label>심부전<select id="bw5" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">없음</option><option value="5">경도 (말초부종)</option><option value="10">중등도 (양측 기저부 수포음)</option><option value="15">중증 (폐부종)</option></select></label>
  <label>심방세동<select id="bw6" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">없음</option><option value="10">있음</option></select></label>
- <label>유발요인<select id="bw7" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">없음</option><option value="10">있음</option></select></label>
-</div><div class="calc"><div class="out" id="bw_out"></div></div>`},
-{t:'steps',title:'치료 (초기 bundle 동시 진행 — 요오드만 1시간 지연)',items:['<b>항갑상선제</b>: PTU 500–1,000 mg 부하 → 250 mg q4h (T4→T3 전환 억제) 또는 methimazole 20 mg q4–6h (60–80 mg/일)','<b>Hydrocortisone</b> 300 mg IV 부하 (NS 100 mL 희석, 30분에 걸쳐) → 100 mg IV q8h (각 3–5분에 걸쳐) — 항갑상선제와 함께 초기 투여, 요오드 이후로 미루지 않음','<b>β차단제</b> — 투여 전 심기능·혈역학 평가 (심초음파, BNP, 혈압): 심기능 정상·안정 시 propranolol 60–80 mg PO q4h / 심부전 동반 빈맥에는 propranolol 비권장 (JTA/JES 2016) → β1 선택적 단시간 작용제 (landiolol 또는 esmolol) 저용량 (esmolol 25–50 mcg/kg/min)부터 신중 적정 또는 β차단 보류 / <b>심인성 쇼크에서는 β차단 금지</b>','<b>요오드</b> (항갑상선제 투여 최소 1시간 후): SSKI 5방울 (250 mg) q6h 또는 Lugol 용액 8–10방울 q6–8h','<b>대증</b>: acetaminophen + 냉각 (aspirin 금지 — 갑상선호르몬 유리 증가), 수액, 산소, 영양 (thiamine)','<b>유발요인</b>: 감염 (배양·항생제), 수술, 요오드 조영제, 아미오다론, 분만, DKA, 항갑상선제 임의 중단']},
+ <label><span class="bwinfo" onclick="event.preventDefault();var d=document.getElementById('bw7info');d.hidden=!d.hidden;this.classList.toggle('on',!d.hidden)" title="클릭하면 유발요인 목록 표시">유발요인 <span class="bwi">?</span></span><select id="bw7" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">없음</option><option value="10">있음</option></select></label>
+</div><div class="bwhelp" id="bw7info" hidden><b>유발요인 (precipitating event) — 있으면 10점</b><ul><li>감염 (가장 흔함)</li><li>항갑상선제 임의 중단·복용 불량</li><li>수술 (갑상선·비갑상선 수술), 외상, 갑상선 과도한 촉진</li><li>요오드 부하: 요오드 조영제, 아미오다론</li><li>방사성요오드 치료 (치료 후 수일–2주)</li><li>분만·임신 관련 (전자간증, 포상기태 등 hCG 과다)</li><li>DKA·HHS, 저혈당</li><li>급성 심근경색, 폐색전증, 뇌졸중, 심한 정서적 스트레스</li><li>갑상선호르몬 과량 복용</li></ul><div class="bwnote">유발요인이 확인되지 않아도 갑상선 폭풍은 배제되지 않음 — 이 항목은 원인 탐색 목록으로도 활용. 근거: Burch &amp; Wartofsky 1993; JTA/JES 2016</div></div><div class="calc"><div class="out" id="bw_out"></div></div>`},
+{t:'steps',title:'적극적 치료 — BWPS ≥45 (또는 <span class="bwinfo" onclick="toggleJTA()" title="클릭하면 JTA 진단기준 표시">JTA TS1/TS2 <span class="bwi">?</span></span>) + 전신 대사부전 동반 시 (초기 bundle 동시 진행, 요오드만 1시간 지연)',pre:`<div class="bwhelp" id="jtainfo" hidden style="margin:0 0 12px"><b>JTA (일본갑상선학회) 갑상선 폭풍 진단기준</b> — TS1 = 확진, TS2 = 의심<br><b>필수 조건</b>: 갑상선중독증 (fT3 또는 fT4 상승)<br><b>증상 5개 항목</b><ol style="margin:4px 0 6px;padding-left:22px"><li><b>중추신경계</b>: 불안·초조, 섬망, 정신이상, 기면, 혼수 (JCS ≥1 또는 GCS ≤14)</li><li><b>발열</b> ≥38℃</li><li><b>빈맥</b> ≥130회/분 (심방세동이면 심박수 ≥130)</li><li><b>울혈성 심부전</b>: 폐부종, 폐야 절반 이상의 수포음, 심인성 쇼크, NYHA IV 또는 Killip ≥III</li><li><b>위장관·간</b>: 오심, 구토, 설사, 또는 총빌리루빈 ≥3.0 mg/dL</li></ol><div class="tw"><table class="tbl"><thead><tr><th>등급</th><th>조합</th></tr></thead><tbody><tr><td><b>TS1</b> (확진)</td><td>① 갑상선중독증 + 중추신경계 증상 + (발열·빈맥·심부전·위장관/간 중 ≥1)<br>② 갑상선중독증 + 발열·빈맥·심부전·위장관/간 중 ≥3</td></tr><tr><td><b>TS2</b> (의심)</td><td>① 갑상선중독증 + 발열·빈맥·심부전·위장관/간 중 2개<br>② TS1 조건을 충족하나 fT3·fT4 결과를 아직 얻지 못한 경우 (갑상선중독증 병력·안구돌출·갑상선종 등으로 의심)</td></tr></tbody></table></div><div class="bwnote" style="margin-top:6px">증상이 다른 질환으로 명백히 설명되면 해당 항목에서 제외 (예: 폐렴 발열, 뇌혈관질환 의식장애, 급성 심근경색 심부전, 바이러스 간염) — 단 그 질환이 폭풍의 유발요인일 수 있어 구분이 어려우면 폭풍 증상으로 간주. BWPS와 달리 점수가 아니라 장기 증상 조합으로 판정하며, 중추신경계 증상의 비중이 큼.<br>근거: Akamizu T et al. Thyroid 2012;22:661; Satoh T et al. JTA/JES guidelines. Endocr J 2016;63:1025</div></div>`,items:['<b>항갑상선제</b>: PTU 500–1,000 mg 부하 → 250 mg q4h (T4→T3 전환 억제) 또는 methimazole 20 mg q4–6h (60–80 mg/일)','<b>Hydrocortisone</b> 300 mg IV 부하 (NS 100 mL 희석, 30분에 걸쳐) → 100 mg IV q8h (각 3–5분에 걸쳐) — 항갑상선제와 함께 초기 투여, 요오드 이후로 미루지 않음','<b>β차단제</b> — 투여 전 심기능·혈역학 평가 (심초음파, BNP, 혈압): 심기능 정상·안정 시 propranolol 60–80 mg PO q4h / 심부전 동반 빈맥에는 propranolol 비권장 (JTA/JES 2016) → β1 선택적 단시간 작용제 (landiolol 또는 esmolol) 저용량 (esmolol 25–50 mcg/kg/min)부터 신중 적정 또는 β차단 보류 / <b>심인성 쇼크에서는 β차단 금지</b>','<b>요오드</b> (항갑상선제 투여 최소 1시간 후): SSKI 5방울 (250 mg) q6h 또는 Lugol 용액 8–10방울 q6–8h','<b>대증</b>: acetaminophen + 냉각 (aspirin 금지 — 갑상선호르몬 유리 증가), 수액, 산소, 영양 (thiamine)','<b>유발요인</b>: 감염 (배양·항생제), 수술, 요오드 조영제, 아미오다론, 분만, DKA, 항갑상선제 임의 중단'],extra:`<div class="snote"><b>적용 대상</b>: BWPS ≥45점 (또는 JTA TS1/TS2) + 전신 대사부전 동반 — 적극적 치료 (ATA 2016). <b>BWPS 25–44점</b>은 임상 판단: 장기 부전이 없으면 methimazole + β차단제 + 유발요인 치료부터 시작하고, hydrocortisone·요오드는 선택적으로 추가, 악화 시 전체 bundle로 확대.</div>`},
 {t:'order',title:'처방 Order set',text:`[Thyroid storm]  체중 ___ kg
 1. ICU admission, ECG monitoring, V/S q1h, BWPS q12h
    심초음파·BNP — β차단제 선택 전 심기능 평가
@@ -2027,7 +2029,10 @@ function calcBW(){let s=0,done=0;for(let i=1;i<=7;i++){const v=_v('bw'+i);if(isF
   const o=document.getElementById('bw_out');if(!o)return;
   if(done<7){o.innerHTML=`<span style="color:var(--muted)">판정 보류 — <b>${done}/7</b> 항목 입력 (7개 항목을 모두 선택해야 점수와 해석이 표시됩니다; 해당 없으면 '정상/없음'을 직접 선택)</span>`;return}
   const t=s>=45?['갑상선 폭풍 강력 시사','#c53030']:s>=25?['임박한 폭풍 (impending storm)','#b7791f']:['폭풍 가능성 낮음','#2f855a'];
-  o.innerHTML=`BWPS 합계 <b>${s}</b>점 — <span style="color:${t[1]};font-weight:700">${t[0]}</span> <span style="color:var(--muted)">(≥45 강력 시사 · 25–44 임박 · &lt;25 가능성 낮음)</span>`}
+  o.innerHTML=`BWPS 합계 <b>${s}</b>점 — <span style="color:${t[1]};font-weight:700">${t[0]}</span> <span style="color:var(--muted)">(≥45 강력 시사 · 25–44 임박 · &lt;25 가능성 낮음)</span>`+(s>=45
+   ?`<br><b>≥45점 + 전신 대사부전 동반 → 아래 초기 bundle 전체 적극 치료</b> (ATA 2016; JTA TS1/TS2도 동일). 진단은 점수가 아니라 임상적으로 — 점수는 보조`
+   :s>=25?`<br><b style="color:#b7791f">25–44점: 적극적 치료 여부는 임상 판단 (ATA 2016)</b> — BWPS는 특이도가 낮아 빈맥·AF·유발요인만으로도 이 구간에 들어감<br>· 장기 부전 없음 → methimazole + β차단제 (심기능 확인 후) + 유발요인 치료, 병동/HDU에서 활력징후·의식·체온 밀접 감시<br>· hydrocortisone·요오드는 선택적 추가 (40점대·악화 추세·부신기능저하 의심·신속 조절 필요 시)<br>· 발열 ≥38.5℃, 섬망·의식 저하, 심부전·쇼크, 황달 등 장기 부전 징후가 나타나면 즉시 전체 bundle로 확대`
+   :'')}
 function calcPNa(){const na=_v('p_na'),w=_v('p_wt'),f=_v('p_f'),o=document.getElementById('p_out');if(!o)return;
   {const m=vchk([[na,90,160,'Na'],[w,20,250,'체중']]);if(m){o.innerHTML=m;return}}
   const tbw=w*f,d=x=>(x-na)/(tbw+1);
@@ -2037,6 +2042,7 @@ function calcFW(){const na=_v('f_na'),w=_v('f_wt'),f=_v('f_f'),t=_v('f_t'),o=doc
   {const m=vchk([[na,146,200,'Na (고나트륨)'],[w,20,250,'체중'],[t,1,10,'목표 교정 (만성·발생 시점 불명 ≤10)']]);if(m){o.innerHTML=m;return}}
   const tbw=w*f,def=tbw*(na/140-1)*1000,drop=(0-na)/(tbw+1);const L=tbw*t/(na-t);
   o.innerHTML=`자유수 결손 (free water deficit) <b>${(def/1000).toFixed(1)} L</b> · D5W 1 L당 Na <b>${drop.toFixed(1)} mmol/L</b><br>24시간 ${t} mmol/L 하강에 필요한 D5W ≈ <b>${L.toFixed(1)} L/24h (${Math.round(L*1000/24)} mL/h)</b> + 지속 손실 (불감 30–40 mL/h + 소변)`}
+function toggleJTA(){const d=document.getElementById('jtainfo');if(!d)return;d.hidden=!d.hidden;document.querySelectorAll('.psh .bwinfo').forEach(e=>e.classList.toggle('on',!d.hidden));if(!d.hidden)d.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function initProtoCalcs(){calcDKA();calcHHS();calcBW();calcPNa();calcFW()}
 
 /* ============================== ABBREVIATIONS ============================== */
@@ -2073,7 +2079,7 @@ const ABBR_RAW=[
 ['CSW','뇌염분소실 (cerebral salt wasting)'],['SAH','지주막하출혈'],['TBI','외상성 뇌손상'],['PAS','뇌하수체 졸중 점수 (Pituitary Apoplexy Score)'],
 // 갑상선
 ['TSH','갑상선자극호르몬'],['fT4','유리 T4'],['T4','thyroxine'],['T3','triiodothyronine'],['TRAb','TSH 수용체 항체'],['PTU','propylthiouracil'],
-['SSKI','포화 요오드화칼륨 용액 (saturated solution of potassium iodide) — 1 mL ≈ KI 1 g, 1방울 (0.05 mL) ≈ KI 50 mg (요오드 약 38 mg); 갑상선 폭풍·수술 전 처치에 사용하며 항갑상선제 투여 1시간 이후 투여'],['BWPS','Burch–Wartofsky 점수 (갑상선 폭풍)'],['TPP','갑상선중독성 주기성마비'],['ICI','면역관문억제제'],['irAE','면역관련 이상반응'],
+['SSKI','포화 요오드화칼륨 용액 (saturated solution of potassium iodide) — 1 mL ≈ KI 1 g, 1방울 (0.05 mL) ≈ KI 50 mg (요오드 약 38 mg); 갑상선 폭풍·수술 전 처치에 사용하며 항갑상선제 투여 1시간 이후 투여'],['BWPS','Burch–Wartofsky 점수 (갑상선 폭풍)'],['TPP','갑상선중독성 주기성마비'],['JTA','일본갑상선학회 (Japan Thyroid Association) — 갑상선 폭풍 진단기준 TS1 (확진)·TS2 (의심) 제시'],['TS1','JTA 갑상선 폭풍 확진 등급 (갑상선중독증 + CNS 증상 + 다른 1개, 또는 CNS 외 3개)'],['TS2','JTA 갑상선 폭풍 의심 등급 (갑상선중독증 + CNS 외 2개, 또는 fT3·fT4 미확인 상태에서 TS1 충족)'],['ICI','면역관문억제제'],['irAE','면역관련 이상반응'],
 ['K-TIRADS','한국 갑상선 초음파 판독체계'],
 // 칼슘·골
 ['PTH','부갑상선호르몬'],['PTHrP','부갑상선호르몬 관련 펩티드'],['PHPT','원발성 부갑상선기능항진증'],['FHH','가족성 저칼슘뇨성 고칼슘혈증'],
@@ -2202,7 +2208,7 @@ function renderProto(){
 }
 function protoHTML(p){
   const secs=p.sec;
-  const jump=secs.map((s,i)=>`<a href="#${p.id}_${i}" style="--sc:${STY[s.t][1]}">${s.title}</a>`).join('');
+  const jump=secs.map((s,i)=>`<a href="#${p.id}_${i}" style="--sc:${STY[s.t][1]}">${stripTags(s.title).replace(/\s*\?\s*/g,' ').replace(/\s+/g,' ').replace(/\s+\)/g,')').trim()}</a>`).join('');
   return `<div class="phead" style="--c:${p.color}"><div class="pab big">${p.ab}</div><div><div class="ptags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><h2>${p.name}</h2><p>${p.summary}</p></div>
    <div class="pact">${p.sec.filter(x=>x.t==='order').map((x,k,a)=>`<button onclick="copyProtoOrders('${p.id}',${k})">${a.length>1?'처방 복사: '+(x.short||('#'+(k+1))):'처방 복사'}</button>`).join('')}<button onclick="window.print()">인쇄</button></div></div>
    <div class="jump">${jump}</div>
@@ -2220,7 +2226,7 @@ function secHTML(s,i,pid){
     case 'abbr':b=s.html;break;
     default:b=s.items&&s.items.length?`<ul class="bl">${s.items.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
   }
-  return `<div class="psec t-${s.t}" id="${pid}_${i}" style="--sc:${col}"><div class="psh"><span class="psl">${lab}</span><h3>${s.title}</h3></div><div class="psb">${b}${s.extra||''}</div></div>`;
+  return `<div class="psec t-${s.t}" id="${pid}_${i}" style="--sc:${col}"><div class="psh"><span class="psl">${lab}</span><h3>${s.title}</h3></div><div class="psb">${s.pre||''}${b}${s.extra||''}</div></div>`;
 }
 function copyOrderBox(btn){const t=btn.nextElementSibling.textContent;if(blankCheck(t))copyText('※ 일반 참고용 Order set — 환자별 용량·속도·선택 항목(□)을 담당의가 확정한 뒤 사용\n\n'+t)}
 function copyProtoOrders(id,k){const p=PROTOS.find(x=>x.id===id);const os=p.sec.filter(s=>s.t==='order');const t=(os[k||0]||{}).text||'';   // 처방이 여러 개면 각각 따로 (배타적 분기 동시 복사 방지)
