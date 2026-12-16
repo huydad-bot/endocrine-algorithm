@@ -58,6 +58,11 @@ nav .inner{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;gap:6px;
 .btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
 .btn.pri:hover{background:#163f69}
 .btn.sm{padding:3px 9px;font-size:.78rem}
+.calcwrap{margin:8px 0}
+.calcbar{display:flex;justify-content:flex-end;margin:0 0 2px}
+.calcbar .rc{color:var(--muted)}
+.calcwrap>.calc:first-of-type{margin-top:2px}
+.qref>.calcwrap{margin-left:16px;margin-right:16px}
 .btn.danger{color:var(--danger);border-color:#f3cfcf}
 .btn.danger:hover{background:#fff5f5}
 .settings{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;display:none;box-shadow:var(--sh)}
@@ -308,7 +313,7 @@ html[data-theme=dark] .hbtn.np{background:#3a2e10;color:#f6d77a;border-color:#8a
   </div>
   <div id="main"></div>
   <div class="disc">
-    <details class="ver"><summary>버전 정보</summary><div class="verb"><b>버전</b> 2026-12-15d — 표 가독성: 짧은 숫자·단위 칸 줄바꿈 방지 (넓은 화면), 한글 단어 중간 줄바꿈 방지, 골다공증 치과 요약표 MRONJ 열 한 줄 표시<br>2026-12-15c — 3% NaCl 150 mL 투여 시간 (20분) 표기 통일, 시간 없는 bolus 표기 보완, 고령·심부전·CKD 수액은 분 단위 주입 대신 시간당 속도 (250–500 mL/h, 30–60분마다 재평가)로 지침에 맞춰 통일<br>2026-12-15b — 2차 외부 검토 반영: TPP·일반 저칼륨혈증 Order set (말초/중심 KCl 농도 분리, 신기능 제한, 총량 합산, 재측정 후 반복), TPP propranolol 금기, MgSO4 무뇨·투석 개별 처방·증상 기준 속도, 마그밀 성분 (수산화마그네슘) 수정·경구 Mg 시작 용량, 중증 저칼슘혈증 calcium 즉시, TPP 총량·중단 기준·급성기 경구 KCl 구분, methimazole 적용 조건, 칼륨 결합제 발현 시간 구분, 투석 환자 K ≥6.5 응급투석 병행, DKA K ≥3.5 통일, 뇌하수체 수술 전 cortisol 3/15 기준, denosumab Ca 추적·비타민 D 조건, DOAC 재투여 더 긴 기준, tolvaptan 간질환 표현·다음 투여 결정, glucagon 반응검사 해석, K-TIRADS 3 >2 cm, Mg-levothyroxine 4시간, MgSO4 heptahydrate 환산<br>2026-12-15 — β-hydroxybutyrate (주요 ketone body) 표기, 저칼슘혈증 calcitriol 설명·국내 제제·비교표 추가, tolvaptan (삼스카) 상세 설명, glucagon 상세 설명·국내 제제, ADPKD 약어, 정주 KCl 혼합·주입 방법, TPP KCl 소량 투여 이유·대처, propranolol 근거 설명, TPP 퇴원 시 항목, Mg 결핍과 K 교정 불응 기전·MgSO4 IV 투여법·경구 vs IV 선택, patiromer·SZC 상세, 국내 칼륨 결합제 (CPS 제품 포함) 정리, 고칼륨혈증 calcium 작용 기전, digoxin 중독 Fab 설명 추가, TPP 프로토콜명 표기, 외부 검토 반영: 갑상선 폭풍 β차단제 상태별 표·BWPS 저점수 임상 판단, 점액수종 혼수 T3 선택 처방·IV 전환 개별화·근거 수준·3% NaCl 증상 기준·재가온 속도 삭제, denosumab Day 1·8·15·29, 프롤리아 참고사항 이동, zoledronic acid CrCl·AKI 평가, tolvaptan 조기 과교정 대응, 저혈당 치료 우선, SIADH 탈염 설명 (요 Na+K), NaCl+furosemide 제한적, 고나트륨혈증 NS·고혈당 수액, 부분형 요붕증, DKA JBDS 중증 지표, 2021 K-TIRADS, 고칼륨혈증 calcium chloride·CPS 구분, CKD 칼슘 정주 개별화, 25(OH)D 정상 범위<br>2026-12-14 — β-hydroxybutyrate (주요 ketone body) 표기, 약어집에 ketone body 추가 (β-OHB와 동일하지 않음 명시), DKA 주의에 요케톤 검사 한계 추가, BWPS 유발요인 목록·25–44점 치료 강도 주석, JTA TS1/TS2 진단기준 설명 추가, 점액수종 혼수 국내용 (L-tube levothyroxine + liothyronine, IV 긴급도입) 처방으로 개정, 고칼슘혈증 calcitonin 국내 공급 불안정 반영 (재고 있을 때만, 없으면 생략), denosumab 120 mg 반복 용법·국내 허가 외·종료 시점 명시, 엑스지바 프리필드시린지 표기·프롤리아 예외 상황 명시, 저칼슘혈증 cholecalciferol 보충 이유·국내 대표 제제 설명 추가, SIADH tolvaptan 국내 허가 조건·입원 개시·30일·금기 추가, tolvaptan·삼스카·vaptan 약어집·검색 등록, SIADH NS 투여 시 Na 저하 기전, 삼투성 탈수초 증후군 진단·처치 설명 추가, 고나트륨혈증 치료 순서 문구 (자유수 보충 우선)·체액 상태별 수액 선택 추가<br>2026-12-01e — DKA 칼륨·중탄산염, HHS 해소 기준, Hartmann 계산 및 저장 경고 보완<br>2026-12-01d — 설정 저장 실패 시 입력 되돌림·반복 경고 수정, 중탄산염 KCl 조건 명시<br>2026-12-01c — 추가 검증: 저장 실패·격리·입력 범위·ASRA·전해질 안전성 보완<br>2026-12-01b — 3차 안전성 수정: BWPS 7항목 모두 입력 시에만 판정, 복제는 원본 템플릿만·이전 버전 문안 격리, HHS 인슐린 분기 기준(β-OHB &lt;3.0·pH ≥7.3·HCO3 ≥18) 및 계산기 K·pH·β-OHB 입력, 신부전·투석 KCl·수액 개별화, 분만 중 제1형 인슐린 유지, TPP·갈색세포종 처방 분리, ASRA 2025 저/고용량·재개 시점, 인슐린 기저 50% 우선 배분, 저Na 150 mL 계산 보정, 새 환자 초기화 범위 확대, JSON app·ver·중복 ID 검증<br>
+    <details class="ver"><summary>버전 정보</summary><div class="verb"><b>버전</b> 2026-12-16b — 계산기별 '새로 입력' 버튼 추가 (해당 계산기 입력값만 초기화 — 회신 문안·다른 계산기는 유지), 자유수 결손 계산기 초기 안내 문구 수정. 계산식 재검증 (anion gap, 총·유효 삼투압, 교정 Na Katz/Hillier, 인슐린 용량, Adrogué–Madias 1 L·150 mL, 자유수 결손·필요 D5W량, 교정 칼슘, BWPS 합계) — 모두 이상 없음<br>2026-12-16 — DKA 처방에 KCl 혼합·주입 방법 설명 추가 (혈청 K별 농도, 수액 속도 × 농도로 결정되는 주입 속도, 초기 소생 수액에는 미혼합, 말초/중심 한도, 인슐린을 수액·KCl과 한 bag에 혼합 금지 — Y자 동시 주입 가능, 프리믹스·총 칼륨 합산 등 실무 체크)<br>2026-12-15d — 표 가독성: 짧은 숫자·단위 칸 줄바꿈 방지 (넓은 화면), 한글 단어 중간 줄바꿈 방지, 골다공증 치과 요약표 MRONJ 열 한 줄 표시<br>2026-12-15c — 3% NaCl 150 mL 투여 시간 (20분) 표기 통일, 시간 없는 bolus 표기 보완, 고령·심부전·CKD 수액은 분 단위 주입 대신 시간당 속도 (250–500 mL/h, 30–60분마다 재평가)로 지침에 맞춰 통일<br>2026-12-15b — 2차 외부 검토 반영: TPP·일반 저칼륨혈증 Order set (말초/중심 KCl 농도 분리, 신기능 제한, 총량 합산, 재측정 후 반복), TPP propranolol 금기, MgSO4 무뇨·투석 개별 처방·증상 기준 속도, 마그밀 성분 (수산화마그네슘) 수정·경구 Mg 시작 용량, 중증 저칼슘혈증 calcium 즉시, TPP 총량·중단 기준·급성기 경구 KCl 구분, methimazole 적용 조건, 칼륨 결합제 발현 시간 구분, 투석 환자 K ≥6.5 응급투석 병행, DKA K ≥3.5 통일, 뇌하수체 수술 전 cortisol 3/15 기준, denosumab Ca 추적·비타민 D 조건, DOAC 재투여 더 긴 기준, tolvaptan 간질환 표현·다음 투여 결정, glucagon 반응검사 해석, K-TIRADS 3 >2 cm, Mg-levothyroxine 4시간, MgSO4 heptahydrate 환산<br>2026-12-15 — β-hydroxybutyrate (주요 ketone body) 표기, 저칼슘혈증 calcitriol 설명·국내 제제·비교표 추가, tolvaptan (삼스카) 상세 설명, glucagon 상세 설명·국내 제제, ADPKD 약어, 정주 KCl 혼합·주입 방법, TPP KCl 소량 투여 이유·대처, propranolol 근거 설명, TPP 퇴원 시 항목, Mg 결핍과 K 교정 불응 기전·MgSO4 IV 투여법·경구 vs IV 선택, patiromer·SZC 상세, 국내 칼륨 결합제 (CPS 제품 포함) 정리, 고칼륨혈증 calcium 작용 기전, digoxin 중독 Fab 설명 추가, TPP 프로토콜명 표기, 외부 검토 반영: 갑상선 폭풍 β차단제 상태별 표·BWPS 저점수 임상 판단, 점액수종 혼수 T3 선택 처방·IV 전환 개별화·근거 수준·3% NaCl 증상 기준·재가온 속도 삭제, denosumab Day 1·8·15·29, 프롤리아 참고사항 이동, zoledronic acid CrCl·AKI 평가, tolvaptan 조기 과교정 대응, 저혈당 치료 우선, SIADH 탈염 설명 (요 Na+K), NaCl+furosemide 제한적, 고나트륨혈증 NS·고혈당 수액, 부분형 요붕증, DKA JBDS 중증 지표, 2021 K-TIRADS, 고칼륨혈증 calcium chloride·CPS 구분, CKD 칼슘 정주 개별화, 25(OH)D 정상 범위<br>2026-12-14 — β-hydroxybutyrate (주요 ketone body) 표기, 약어집에 ketone body 추가 (β-OHB와 동일하지 않음 명시), DKA 주의에 요케톤 검사 한계 추가, BWPS 유발요인 목록·25–44점 치료 강도 주석, JTA TS1/TS2 진단기준 설명 추가, 점액수종 혼수 국내용 (L-tube levothyroxine + liothyronine, IV 긴급도입) 처방으로 개정, 고칼슘혈증 calcitonin 국내 공급 불안정 반영 (재고 있을 때만, 없으면 생략), denosumab 120 mg 반복 용법·국내 허가 외·종료 시점 명시, 엑스지바 프리필드시린지 표기·프롤리아 예외 상황 명시, 저칼슘혈증 cholecalciferol 보충 이유·국내 대표 제제 설명 추가, SIADH tolvaptan 국내 허가 조건·입원 개시·30일·금기 추가, tolvaptan·삼스카·vaptan 약어집·검색 등록, SIADH NS 투여 시 Na 저하 기전, 삼투성 탈수초 증후군 진단·처치 설명 추가, 고나트륨혈증 치료 순서 문구 (자유수 보충 우선)·체액 상태별 수액 선택 추가<br>2026-12-01e — DKA 칼륨·중탄산염, HHS 해소 기준, Hartmann 계산 및 저장 경고 보완<br>2026-12-01d — 설정 저장 실패 시 입력 되돌림·반복 경고 수정, 중탄산염 KCl 조건 명시<br>2026-12-01c — 추가 검증: 저장 실패·격리·입력 범위·ASRA·전해질 안전성 보완<br>2026-12-01b — 3차 안전성 수정: BWPS 7항목 모두 입력 시에만 판정, 복제는 원본 템플릿만·이전 버전 문안 격리, HHS 인슐린 분기 기준(β-OHB &lt;3.0·pH ≥7.3·HCO3 ≥18) 및 계산기 K·pH·β-OHB 입력, 신부전·투석 KCl·수액 개별화, 분만 중 제1형 인슐린 유지, TPP·갈색세포종 처방 분리, ASRA 2025 저/고용량·재개 시점, 인슐린 기저 50% 우선 배분, 저Na 150 mL 계산 보정, 새 환자 초기화 범위 확대, JSON app·ver·중복 ID 검증<br>
     <b>2차</b> 2026-12-01 — HHS 인슐린 계산(0.05/0.1 units/kg/h 구분)·HHS Order set 추가, 환자별 회신 임시 작업화(자동 저장 폐지)·'새 환자' 버튼, 고칼슘혈증 항흡수제 단일 선택, 고칼륨혈증 혈당 측정 시점(UKKA 2023), DKA 인슐린 유지 예외·수액 감량 조건, 계산기 기본값 제거·인슐린 반올림, 미입력 칸 복사 경고, JSON 가져오기 검증, ASRA 2025<br>
     <b>이전 검토</b> 2026-11-30 — 의학적 안전성 검토 반영 (칼슘 계산기, DKA/HHS, 고칼슘혈증, 고칼륨혈증, 갑상선 폭풍, 점액수종, 요붕증, PCI 후 수술, DOAC 신경축 마취, 혈당 목표)</div></details><b>주요 근거 문헌</b><br>
     ADA Standards of Care 2026 (Sec 6, 7, 9, 15, 16), ADA 2024 Hyperglycemic Crises consensus, JBDS-IP DKA/HHS guidelines, SfE/AAGBI 2020 perioperative glucocorticoid guideline, ESE/ES 2024 glucocorticoid-induced adrenal insufficiency guideline, Endocrine Society PAI 2016·PPGL 2014·hypoglycemia 2009·pituitary incidentaloma 2011·hypopituitarism 2016·hypercalcemia of malignancy 2023 guidelines, ESE 2023 adrenal incidentaloma guideline, ATA 2014 hypothyroidism·2016 hyperthyroidism guidelines, JTA/JES 2016 thyroid storm guideline, AAOMS 2022 MRONJ position paper, 5th International Workshop on PHPT 2022, 2nd International Workshop on Hypoparathyroidism 2022, European hyponatraemia guideline 2014, UKKA 2023 hyperkalaemia guideline, UK pituitary apoplexy guideline 2011, ESC 2022 non-cardiac surgery guideline, 2024 AHA/ACC perioperative guideline, EHRA 2021 NOAC guide, ASRA 2025 (5th ed.) regional anesthesia in patients receiving antithrombotic therapy, KDIGO 2022/2024, ES/ESE 2025 pregnancy guideline, ASCO irAE guideline.
@@ -347,6 +352,7 @@ const CATS=[
 
 const QREF={
 dm:`<h3>빠른 계산 — 입원 중 인슐린 시작 용량</h3>
+<div class="calcwrap"><div class="calcbar"><button class="btn sm rc" type="button" onclick="resetCalc(this)" title="이 계산기의 입력값만 지웁니다">⟲ 새로 입력</button></div>
 <div class="calc">
  <label>체중(kg)<input type="number" id="wt" value="" placeholder="예: 60" oninput="calcIns()"></label>
  <label>TDD 계수<select id="fac" onchange="calcIns()">
@@ -359,6 +365,7 @@ dm:`<h3>빠른 계산 — 입원 중 인슐린 시작 용량</h3>
 <div class="calc">
  <label>아침 prednisolone(mg)<input type="number" id="pd" value="" placeholder="예: 30" oninput="calcIns()"></label>
  <div class="out" id="npOut"></div>
+</div>
 </div>
 <div style="font-size:.8rem;color:var(--muted)">스테로이드 NPH: 0.1 units/kg per 10 mg prednisolone (최대 0.4 units/kg, prednisolone ≥40 mg). 기존 인슐린 사용자는 기존 용량에 추가. 환산: prednisolone 5 mg = methylprednisolone 4 mg = dexamethasone 0.75 mg = hydrocortisone 20 mg.</div>`,
 ad:`<h3>부신기능저하증 — 수술·급성질환 시 hydrocortisone 용량</h3>
@@ -378,11 +385,13 @@ op:`<h3>골다공증 약제별 침습적 치과 시술(발치·임플란트) 요
 <tr><td>Teriparatide / abaloparatide</td><td>거의 없음</td><td>중단 불필요</td></tr>
 <tr><td>Raloxifene·bazedoxifene, HRT</td><td>없음</td><td>중단 불필요 (VTE 위험 시 수술 전 중단 고려)</td></tr></table>`,
 ca:`<h3>빠른 계산 — 교정 칼슘 / Ca gluconate</h3>
+<div class="calcwrap"><div class="calcbar"><button class="btn sm rc" type="button" onclick="resetCalc(this)" title="이 계산기의 입력값만 지웁니다">⟲ 새로 입력</button></div>
 <div class="calc">
  <label>총 Ca (mg/dL)<input type="number" step="0.1" id="tca" value="" placeholder="예: 7.0" oninput="calcCa()"></label>
  <label>Albumin (g/dL)<input type="number" step="0.1" id="alb" value="" placeholder="예: 3.0" oninput="calcCa()"></label>
  <label>체중(kg)<input type="number" id="cwt" value="" placeholder="예: 60" oninput="calcCa()"></label>
  <div class="out" id="caOut"></div>
+</div>
 </div>
 <div style="font-size:.8rem;color:var(--muted)">10% calcium gluconate 10 mL(1 g) = elemental Ca 93 mg. 정주용 혼합 예: calcium gluconate 11 g (110 mL) + D5W(또는 NS) 890 mL → 약 1 mg/mL elemental Ca. 중탄산염·인산염과 동일 라인 혼합 금지.</div>`,
 ap:`<h3>시술 전 중단 기간 요약</h3>
@@ -405,12 +414,14 @@ pit:`<h3>뇌하수체 수술 후 체크포인트</h3>
 <tr><td>말단비대증</td><td>POD 1 GH &lt;1 ng/mL → 관해 예측, IGF-1은 12주 후</td></tr>
 <tr><td>전체 재평가</td><td>수술 6–12주 후 뇌하수체 기능 전반, MRI 3개월</td></tr></table>`,
 el:`<h3>빠른 계산 — 저나트륨혈증 수액 1 L 투여 시 예상 Na 변화 (Adrogué–Madias)</h3>
+<div class="calcwrap"><div class="calcbar"><button class="btn sm rc" type="button" onclick="resetCalc(this)" title="이 계산기의 입력값만 지웁니다">⟲ 새로 입력</button></div>
 <div class="calc">
  <label>혈청 Na<input type="number" id="sna" value="" placeholder="예: 118" oninput="calcNa()"></label>
  <label>체중(kg)<input type="number" id="nwt" value="" placeholder="예: 60" oninput="calcNa()"></label>
  <label>대상<select id="tbwf" onchange="calcNa()">
   <option value="0.6">젊은 남성 (0.6)</option><option value="0.5" selected>젊은 여성·고령 남성 (0.5)</option><option value="0.45">고령 여성 (0.45)</option></select></label>
  <div class="out" id="naOut"></div>
+</div>
 </div>
 <div style="font-size:.8rem;color:var(--muted)">Hartmann은 Na 130, K 4 mmol/L 제형 가정 (원내 제제 조성 확인). 공식은 소변 배설을 고려하지 않으므로 실제 교정 속도는 더 빠를 수 있음 (특히 저용적 교정·약제 중단·코티솔 보충 후 수분 이뇨). 교정 한도: 첫 24시간 ≤10 mmol/L, 이후 24시간마다 ≤8 mmol/L (삼투성 탈수초 고위험군은 ≤8 mmol/L/24h).</div>`,
 th:``,custom:``
@@ -1566,7 +1577,7 @@ ref:'Funder JW et al. Endocrine Society PA guideline. JCEM 2016;101:1889; KES 20
 
 
 /* ============================== EMERGENCY PROTOCOLS ============================== */
-const CALC_DKA=`<div class="calc">
+const CALC_DKA=`<div class="calcwrap"><div class="calcbar"><button class="btn sm rc" type="button" onclick="resetCalc(this)" title="이 계산기의 입력값만 지웁니다">⟲ 새로 입력</button></div><div class="calc">
  <label>Na<input type="number" id="k_na" value="" placeholder="예: 132" oninput="calcDKA()"></label>
  <label>Cl<input type="number" id="k_cl" value="" placeholder="예: 96" oninput="calcDKA()"></label>
  <label>HCO3<input type="number" id="k_hc" value="" placeholder="예: 10" oninput="calcDKA()"></label>
@@ -1576,7 +1587,7 @@ const CALC_DKA=`<div class="calc">
  <label>K (선택)<input type="number" step="0.1" id="k_k" value="" placeholder="예: 4.5" oninput="calcDKA()"></label>
  <label>pH (선택)<input type="number" step="0.01" id="k_ph" value="" placeholder="예: 7.15" oninput="calcDKA()"></label>
  <label>β-OHB (선택)<input type="number" step="0.1" id="k_bohb" value="" placeholder="예: 5.0" oninput="calcDKA()"></label>
- <div class="out" id="k_out"></div></div>`;
+ <div class="out" id="k_out"></div></div></div>`;
 
 const PROTOS=[
 /* 1 DKA */
@@ -1588,7 +1599,7 @@ sec:[
 {t:'calc',title:'Anion gap · 삼투압 · 교정 Na 계산',html:CALC_DKA},
 {t:'steps',title:'초기 60분',items:['ABC, 정맥로 2개 확보, 심전도 모니터, 체중 측정','즉시 혈당·VBG·전해질·β-OHB 채혈 (결과 기다리지 않고 수액 시작)','<b>수액</b>: balanced crystalloid (또는 NS) 500–1,000 mL/h 첫 2–4시간 (심·신기능 저하 없는 경우; 고령·심부전·CKD는 소량씩 재평가)','<b>K 확인 후 인슐린 결정</b>: K &lt;3.5이면 인슐린 보류, KCl 10 mEq/h로 먼저 보충 (K ≥3.5 되면 인슐린 시작)','<b>인슐린</b>: regular insulin 0.1 units/kg/h 지속 정주 (bolus 없이) — 정맥로 확보 지연 시 0.1 units/kg IV 또는 IM bolus 가능','유발요인 탐색: 감염, 인슐린 누락, 급성 심근경색·뇌졸중, 췌장염, 약제 (SGLT2i, 스테로이드, 항정신병약, 면역관문억제제), 신규 발병 제1형']},
 {t:'labs',title:'검사',groups:[['즉시',['혈당','VBG/ABGA','Na·K·Cl·HCO3','BUN·Cr','β-OHB','혈청 삼투압','CBC','ECG','요검사']],['원인·합병증',['lipase','CK','Ca·P·Mg','troponin','혈액·소변 배양','CXR','HbA1c','소변 hCG (가임기)']],['신규 진단 시',['C-peptide','GAD·IA-2·ZnT8 항체']]]},
-{t:'order',title:'초기 처방 Order set',text:`[DKA initial order]  체중 ___ kg
+{t:'order',title:'초기 처방 Order set',pre:`<div style="margin:0 0 10px"><span class="bwinfo" onclick="tglInfo('kclmix',this)" title="클릭하면 KCl 혼합·주입 방법 표시">KCl 혼합·주입 방법 · 인슐린과 같이 섞어도 되는가? <span class="bwi">?</span></span></div><div class="bwhelp" id="kclmix" hidden style="margin:0 0 12px"><b>DKA에서 KCl은 따로 주입하지 않고 수액 bag에 혼합</b><ul><li>저칼륨혈증 단독 치료와 달리, DKA에서는 <b>유지 수액 bag에 KCl을 섞어</b> 수액과 같은 속도로 들어가게 함 — 별도 칼륨 라인·펌프를 쓰지 않음 (예외: K &lt;3.5로 인슐린을 보류하고 칼륨을 먼저 빠르게 올려야 할 때)</li><li><b>인슐린은 반드시 별도 시린지 펌프</b> — NS·KCl과 한 bag에 섞지 않음</li></ul><b>1. 농도 — 혈청 K로 결정</b><div class="tw" style="margin:6px 0 8px"><table class="tbl"><thead><tr><th>혈청 K (mEq/L)</th><th>ADA 2024 (본 프로토콜)</th><th>JBDS 2023</th></tr></thead><tbody><tr><td>&gt;5.0–5.5</td><td>보충 없이 q2h 재측정</td><td>추가하지 않음</td></tr><tr><td>3.5–5.0 (5.5)</td><td>수액 1 L당 20–30 mEq</td><td>1 L당 40 mmol</td></tr><tr><td>&lt;3.5</td><td>인슐린 보류, KCl 먼저 (10 mEq/h)</td><td>상급의 검토 — 추가 보충</td></tr></tbody></table></div><div class="bwnote" style="margin:0 0 8px">목표 K 4–5 mEq/L. 본 프로토콜은 ADA의 20–30 mEq/L을 채택 (JBDS보다 보수적). 핍뇨·무뇨·AKI·진행성 CKD·투석에서는 일률 혼합 금지 — 소변이 나오지 않는 신부전 환자는 칼륨 보충이 필요하지 않을 수 있음.</div><b>2. 주입 속도는 따로 정하지 않고 &quot;수액 속도 × 농도&quot;로 결정됨</b><ul><li>1 L (KCl 20 mEq)를 2시간에 → <b>10 mEq/h</b> (영국 일부 기관도 1 L NS + KCl 20 mmol을 2시간에 투여)</li><li>1 L (KCl 40 mEq)를 2시간에 → 20 mEq/h</li><li>1 L (KCl 20–30 mEq)를 <b>1시간에</b> → 20–30 mEq/h — <b>말초 한도 초과</b></li><li>→ 따라서 <b>초기 소생 수액 (1,000 mL/h) bag에는 KCl을 넣지 않고</b>, 속도를 250–500 mL/h로 낮춘 두 번째 bag부터 혼합하는 것이 안전</li></ul><b>3. 경로별 한도 (기관별 차이)</b><ul><li><b>말초정맥</b>: 농도 ≤40 mEq/L, 속도 ≤10 mEq/h (본 프로토콜) — 일부 기관은 말초 ≤20 mEq/h 허용, 더 엄격한 기관은 ≤30 mEq/1,000 mL</li><li><b>중심정맥 + 연속 심전도 감시</b>: 농도 &gt;40 mEq/L, 속도 ≤20 mEq/h</li><li>말초 정주 시 통증·정맥염이 흔함 — 굵은 정맥, 충분한 희석, 주입 부위 확인</li></ul><b>4. NS + insulin + KCl을 한 bag에 섞으면 안 되는 이유</b><ul><li><b>용량이 서로 묶임</b>: 혈당 저하로 수액을 D5W로 바꾸거나 속도를 줄이면 인슐린 용량까지 같이 변함 — DKA는 산증 해소까지 인슐린을 고정 속도로 유지해야 함</li><li><b>인슐린 흡착</b>: 백·수액줄 플라스틱에 흡착되어 큰 부피 희석 시 실제 투여량을 알 수 없음 → 100 units/100 mL (1 unit/mL) 시린지로 만들고 라인을 먼저 적셔 (prime) 사용</li><li><b>개별 중단 불가</b>: K &gt;5.5가 되면 KCl만 빼야 하는데 한 bag이면 인슐린까지 멈추게 됨</li><li><b>실제 방법</b>: 수액 (+KCl)과 인슐린 시린지를 각각 주입 — 정맥로가 하나뿐이면 <b>Y자 연결로 동시 주입</b> (두 약은 Y-site 호환)</li></ul><b>5. 실무 체크</b><ul><li>원내 <b>KCl 프리믹스 백</b> (0.9% NaCl + KCl 20 또는 40 mEq/L) 보유 여부 확인 — 병동 혼합 오류 감소</li><li>혼합 시 <b>bag을 뒤집어 충분히 섞음</b> (KCl이 아래 고이면 국소 고농도 주입 위험)</li><li>NaHCO3·인산칼륨 등 <b>다른 경로의 칼륨을 합산</b>하여 총량 결정</li><li>K가 정상 범위를 벗어나면 <b>매시간 측정</b>, 1시간 뒤에도 비정상이면 상급의 자문</li></ul><div class="bwnote">근거: ADA Standards of Care 2024 (hyperglycemic crises consensus report, Diabetes Care 2024); JBDS-IP Management of DKA in Adults 2023; 각 기관 정맥 칼륨 투여 지침. 말초·중심 한도와 프리믹스 보유는 <b>원내 지침·약제부</b>로 확인.</div></div>`,text:`[DKA initial order]  체중 ___ kg
 1. NPO (의식 명료 시 소량 물 허용), I/O check, V/S q1h, 신경학적 평가 q2h
 2. 수액 (의사가 하나 선택)
    □ 심·신기능 저하 없음: 0.9% NaCl (또는 balanced crystalloid) 1,000 mL IV over 1 hr
@@ -1600,6 +1611,10 @@ sec:[
    - K <3.5   : 인슐린 보류, KCl IV (말초 ≤10 mEq/h, 중심정맥 ≤20 mEq/h), K ≥3.5 되면 인슐린 시작
    - 3.5 ≤ K <5.0: 수액 1 L당 KCl 20–30 mEq 혼합, 목표 K 4–5
    - K ≥5.0   : 보충 없이 q2h 재측정
+   * 혼합 방법: KCl은 유지 수액 bag에 혼합 (별도 칼륨 라인 불필요), bag을 뒤집어 충분히 섞음
+     — 초기 소생 수액(1,000 mL/h)에는 넣지 않고 250–500 mL/h로 감속한 bag부터 혼합
+     — 말초 농도 ≤40 mEq/L·속도 ≤10 mEq/h 준수 (초과 필요 시 중심정맥 + 연속 심전도)
+   * 인슐린은 반드시 별도 시린지 펌프 — 수액·KCl과 한 bag에 혼합 금지 (Y자 동시 주입은 가능)
    * 핍뇨·무뇨·AKI·진행성 CKD·투석: 일률적 KCl 혼합 금지 — K 추이·소변량·신기능 보고 의사가 개별 지정 (KCl ___ mEq)
 4. Regular insulin 100 units + NS 100 mL (1 unit/mL) IV ___ mL/h, 시린지 펌프  (= 0.1 units/kg/h)
 5. BST q1h, Electrolyte·VBG·β-OHB q2–4h, P/Mg q6–12h
@@ -1719,7 +1734,7 @@ sec:[
 {id:'storm',ab:'TS',name:'갑상선 폭풍',color:'#e53e3e',tags:['ICU','다제 병용'],
 summary:'갑상선중독증 + 다장기 기능장애. 항갑상선제·스테로이드·β차단 (심기능 평가 후 선택)·유발요인 치료를 초기에 동시에 시작하고, 요오드만 항갑상선제 투여 1시간 이후 추가한다.',
 sec:[
-{t:'calc',title:'Burch–Wartofsky 점수 (BWPS)',html:`<div class="bw">
+{t:'calc',title:'Burch–Wartofsky 점수 (BWPS)',html:`<div class="calcwrap"><div class="calcbar"><button class="btn sm rc" type="button" onclick="resetCalc(this)" title="이 계산기의 입력값만 지웁니다">⟲ 새로 입력</button></div><div class="bw">
  <label>체온<select id="bw1" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">&lt;37.2℃</option><option value="5">37.2–37.7</option><option value="10">37.8–38.2</option><option value="15">38.3–38.8</option><option value="20">38.9–39.4</option><option value="25">39.5–39.9</option><option value="30">≥40.0</option></select></label>
  <label>중추신경계<select id="bw2" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">정상</option><option value="10">경도 (초조)</option><option value="20">중등도 (섬망, 정신병, 기면)</option><option value="30">중증 (경련, 혼수)</option></select></label>
  <label>위장관·간<select id="bw3" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">정상</option><option value="10">설사, 오심·구토, 복통</option><option value="20">설명되지 않는 황달</option></select></label>
@@ -1727,7 +1742,7 @@ sec:[
  <label>심부전<select id="bw5" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">없음</option><option value="5">경도 (말초부종)</option><option value="10">중등도 (양측 기저부 수포음)</option><option value="15">중증 (폐부종)</option></select></label>
  <label>심방세동<select id="bw6" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">없음</option><option value="10">있음</option></select></label>
  <label><span class="bwinfo" onclick="event.preventDefault();var d=document.getElementById('bw7info');d.hidden=!d.hidden;this.classList.toggle('on',!d.hidden)" title="클릭하면 유발요인 목록 표시">유발요인 <span class="bwi">?</span></span><select id="bw7" onchange="calcBW()"><option value="" selected>— 선택 —</option><option value="0">없음</option><option value="10">있음</option></select></label>
-</div><div class="bwhelp" id="bw7info" hidden><b>유발요인 (precipitating event) — 있으면 10점</b><ul><li>감염 (가장 흔함)</li><li>항갑상선제 임의 중단·복용 불량</li><li>수술 (갑상선·비갑상선 수술), 외상, 갑상선 과도한 촉진</li><li>요오드 부하: 요오드 조영제, 아미오다론</li><li>방사성요오드 치료 (치료 후 수일–2주)</li><li>분만·임신 관련 (전자간증, 포상기태 등 hCG 과다)</li><li>DKA·HHS, 저혈당</li><li>급성 심근경색, 폐색전증, 뇌졸중, 심한 정서적 스트레스</li><li>갑상선호르몬 과량 복용</li></ul><div class="bwnote">유발요인이 확인되지 않아도 갑상선 폭풍은 배제되지 않음 — 이 항목은 원인 탐색 목록으로도 활용. 근거: Burch &amp; Wartofsky 1993; JTA/JES 2016</div></div><div class="calc"><div class="out" id="bw_out"></div></div>`},
+</div><div class="bwhelp" id="bw7info" hidden><b>유발요인 (precipitating event) — 있으면 10점</b><ul><li>감염 (가장 흔함)</li><li>항갑상선제 임의 중단·복용 불량</li><li>수술 (갑상선·비갑상선 수술), 외상, 갑상선 과도한 촉진</li><li>요오드 부하: 요오드 조영제, 아미오다론</li><li>방사성요오드 치료 (치료 후 수일–2주)</li><li>분만·임신 관련 (전자간증, 포상기태 등 hCG 과다)</li><li>DKA·HHS, 저혈당</li><li>급성 심근경색, 폐색전증, 뇌졸중, 심한 정서적 스트레스</li><li>갑상선호르몬 과량 복용</li></ul><div class="bwnote">유발요인이 확인되지 않아도 갑상선 폭풍은 배제되지 않음 — 이 항목은 원인 탐색 목록으로도 활용. 근거: Burch &amp; Wartofsky 1993; JTA/JES 2016</div></div><div class="calc"><div class="out" id="bw_out"></div></div></div>`},
 {t:'steps',title:'적극적 치료 — BWPS ≥45 (또는 <span class="bwinfo" onclick="toggleJTA()" title="클릭하면 JTA 진단기준 표시">JTA TS1/TS2 <span class="bwi">?</span></span>) + 전신 대사부전 동반 시 (초기 bundle 동시 진행, 요오드만 1시간 지연)',pre:`<div class="bwhelp" id="jtainfo" hidden style="margin:0 0 12px"><b>JTA (일본갑상선학회) 갑상선 폭풍 진단기준</b> — TS1 = 확진, TS2 = 의심<br><b>필수 조건</b>: 갑상선중독증 (fT3 또는 fT4 상승)<br><b>증상 5개 항목</b><ol style="margin:4px 0 6px;padding-left:22px"><li><b>중추신경계</b>: 불안·초조, 섬망, 정신이상, 기면, 혼수 (JCS ≥1 또는 GCS ≤14)</li><li><b>발열</b> ≥38℃</li><li><b>빈맥</b> ≥130회/분 (심방세동이면 심박수 ≥130)</li><li><b>울혈성 심부전</b>: 폐부종, 폐야 절반 이상의 수포음, 심인성 쇼크, NYHA IV 또는 Killip ≥III</li><li><b>위장관·간</b>: 오심, 구토, 설사, 또는 총빌리루빈 ≥3.0 mg/dL</li></ol><div class="tw"><table class="tbl"><thead><tr><th>등급</th><th>조합</th></tr></thead><tbody><tr><td><b>TS1</b> (확진)</td><td>① 갑상선중독증 + 중추신경계 증상 + (발열·빈맥·심부전·위장관/간 중 ≥1)<br>② 갑상선중독증 + 발열·빈맥·심부전·위장관/간 중 ≥3</td></tr><tr><td><b>TS2</b> (의심)</td><td>① 갑상선중독증 + 발열·빈맥·심부전·위장관/간 중 2개<br>② TS1 조건을 충족하나 fT3·fT4 결과를 아직 얻지 못한 경우 (갑상선중독증 병력·안구돌출·갑상선종 등으로 의심)</td></tr></tbody></table></div><div class="bwnote" style="margin-top:6px">증상이 다른 질환으로 명백히 설명되면 해당 항목에서 제외 (예: 폐렴 발열, 뇌혈관질환 의식장애, 급성 심근경색 심부전, 바이러스 간염) — 단 그 질환이 폭풍의 유발요인일 수 있어 구분이 어려우면 폭풍 증상으로 간주. BWPS와 달리 점수가 아니라 장기 증상 조합으로 판정하며, 중추신경계 증상의 비중이 큼.<br>근거: Akamizu T et al. Thyroid 2012;22:661; Satoh T et al. JTA/JES guidelines. Endocr J 2016;63:1025</div></div>`,items:['<b>항갑상선제</b>: PTU 500–1,000 mg 부하 → 250 mg q4h (T4→T3 전환 억제) 또는 methimazole 20 mg q4–6h (60–80 mg/일)','<b>Hydrocortisone</b> 300 mg IV 부하 (NS 100 mL 희석, 30분에 걸쳐) → 100 mg IV q8h (각 3–5분에 걸쳐) — 항갑상선제와 함께 초기 투여, 요오드 이후로 미루지 않음','<b>β차단제</b> — 투여 전 심기능·혈역학 평가 (심초음파, BNP, 혈압): 심기능 정상·안정 시 propranolol 60–80 mg PO q4h / 심부전 동반 빈맥에는 propranolol 비권장 (JTA/JES 2016)<table class="tbl" style="margin-top:6px"><thead><tr><th>환자 상태</th><th>β차단제</th></tr></thead><tbody><tr><td>심기능 정상, 혈역학 안정</td><td>Propranolol</td></tr><tr><td>고박출성 심부전, 혈압 안정</td><td>Esmolol (또는 landiolol) 저용량부터 신중히 고려</td></tr><tr><td>좌심실 수축기능 저하, 혈압 유지</td><td>심초음파·혈역학 평가 후 저용량 esmolol 개별 고려 (빈맥이 심박출량 보상기전일 수 있음)</td></tr><tr><td>저박출성 심부전, <b>저혈압</b>, 저관류</td><td><b>β차단제 보류</b></td></tr><tr><td>심인성 쇼크</td><td><b>β차단제 투여 금지</b>, 순환보조 우선</td></tr></tbody></table>','<b>요오드</b> (항갑상선제 투여 최소 1시간 후): SSKI 5방울 (250 mg) q6h 또는 Lugol 용액 8–10방울 q6–8h','<b>대증</b>: acetaminophen + 냉각 (aspirin 금지 — 갑상선호르몬 유리 증가), 수액, 산소, 영양 (thiamine)','<b>유발요인</b>: 감염 (배양·항생제), 수술, 요오드 조영제, 아미오다론, 분만, DKA, 항갑상선제 임의 중단'],extra:`<div class="snote"><b>적용 대상</b>: BWPS ≥45점 (또는 JTA TS1/TS2) + 전신 대사부전 동반 — 적극적 치료 (ATA 2016). <b>BWPS 25–44점</b>은 임상 판단: 장기 부전이 없으면 methimazole + β차단제 + 유발요인 치료부터 시작하고, hydrocortisone·요오드는 선택적으로 추가, 악화 시 전체 bundle로 확대.</div>`},
 {t:'order',title:'처방 Order set',text:`[Thyroid storm]  체중 ___ kg
 1. ICU admission, ECG monitoring, V/S q1h, BWPS q12h
@@ -1860,11 +1875,11 @@ sec:[
 {id:'na_lo',ab:'Na↓',name:'중증 저나트륨혈증',color:'#3182ce',tags:['응급','교정 속도 관리'],
 summary:'증상이 심하면 3% NaCl 150 mL를 20분에 걸쳐 투여하여 5 mmol/L 올리고, 이후 24시간 ≤10 (고위험 ≤8) mmol/L 이내로 교정. 과교정 시 재저하.',
 sec:[
-{t:'calc',title:'Na 변화 예측 (Adrogué–Madias)',html:`<div class="calc">
+{t:'calc',title:'Na 변화 예측 (Adrogué–Madias)',html:`<div class="calcwrap"><div class="calcbar"><button class="btn sm rc" type="button" onclick="resetCalc(this)" title="이 계산기의 입력값만 지웁니다">⟲ 새로 입력</button></div><div class="calc">
  <label>혈청 Na<input type="number" id="p_na" value="" placeholder="예: 115" oninput="calcPNa()"></label>
  <label>체중 (kg)<input type="number" id="p_wt" value="" placeholder="예: 55" oninput="calcPNa()"></label>
  <label>대상<select id="p_f" onchange="calcPNa()"><option value="0.6">젊은 남성 (0.6)</option><option value="0.5" selected>젊은 여성·고령 남성 (0.5)</option><option value="0.45">고령 여성 (0.45)</option></select></label>
- <div class="out" id="p_out"></div></div>`},
+ <div class="out" id="p_out"></div></div></div>`},
 {t:'crit',title:'증상 중증도',items:[],
  extra:`<div class="sevg"><div class="sev s1"><b>경도</b>무증상·경미 (집중력 저하, 보행 불안정)</div><div class="sev s2"><b>중등도</b>오심 (구토 없음), 혼돈, 두통</div><div class="sev s3"><b>중증</b>구토, 경련, 의식 저하 (GCS ≤8), 심폐 정지, 호흡곤란</div></div>`},
 {t:'steps',title:'중증 증상 시 즉시 치료',items:['<b>3% NaCl 150 mL IV 20분</b> → 20분 후 Na 재측정','Na 5 mmol/L 상승 또는 증상 호전될 때까지 2–3회 반복','목표 도달 후 3% 중단, NS 소량으로 정맥로 유지, 원인 평가 시작','중등도 증상: 3% NaCl 150 mL를 20분에 걸쳐 1회 후 재평가','첫 24시간 상승폭 ≤10 mmol/L (첫 5 mmol/L 상승 후에는 Na 130까지 서두르지 않음)']},
@@ -1892,12 +1907,12 @@ sec:[
 {id:'na_hi',ab:'Na↑',name:'고나트륨혈증 · 중추성 요붕증',color:'#2b6cb0',tags:['병동/ICU','수분 결손 계산'],
 summary:'Na >145 mmol/L. 체액 상태 평가 후 자유수 결손 (free water deficit)을 계산하여 보충, 만성은 24시간 ≤10 mmol/L 이내로 낮춘다. 다뇨 + 저삼투 소변이면 요붕증 평가.',
 sec:[
-{t:'calc',title:'자유수 결손 (free water deficit) 계산',html:`<div class="calc">
+{t:'calc',title:'자유수 결손 (free water deficit) 계산',html:`<div class="calcwrap"><div class="calcbar"><button class="btn sm rc" type="button" onclick="resetCalc(this)" title="이 계산기의 입력값만 지웁니다">⟲ 새로 입력</button></div><div class="calc">
  <label>혈청 Na<input type="number" id="f_na" value="" placeholder="예: 158" oninput="calcFW()"></label>
  <label>체중 (kg)<input type="number" id="f_wt" value="" placeholder="예: 60" oninput="calcFW()"></label>
  <label>대상<select id="f_f" onchange="calcFW()"><option value="0.6">젊은 남성 (0.6)</option><option value="0.5" selected>젊은 여성·고령 남성 (0.5)</option><option value="0.45">고령 여성 (0.45)</option></select></label>
  <label>목표 교정 (mmol/L/24h)<input type="number" id="f_t" value="10" oninput="calcFW()"></label>
- <div class="out" id="f_out"></div></div>`},
+ <div class="out" id="f_out"></div></div></div>`},
 {t:'crit',title:'원인 분류',items:['<b>수분 섭취 부족</b>: 고령·의식 저하·갈증 장애 (가장 흔함)','<b>신외 수분 손실</b>: 발열, 설사, 화상 — 요 삼투압 &gt;600','<b>신장 손실</b>: 삼투성 이뇨 (고혈당, mannitol, 고단백 경관영양, 요소), loop 이뇨제','<b>요붕증</b>: 다뇨 (&gt;3 L/일) + 요 삼투압 &lt;300 — 중추성 (뇌하수체 수술·외상·종양), 신성 (lithium, 고칼슘혈증, 저칼륨혈증)','<b>Na 과부하</b>: 고장성 수액, NaHCO3 (드묾)']},
 {t:'steps',title:'치료',items:['<b>자유수 보충이 우선</b> — 단, 쇼크·저혈량이면 먼저 NS로 순환 회복 후 <b>(체액 상태별)</b><table class="tbl" style="margin-top:6px"><thead><tr><th>체액 상태</th><th>수액·처치</th></tr></thead><tbody><tr><td>쇼크·혈역학 불안정</td><td>혈청 Na 수치와 관계없이 NS 또는 균형 정질액으로 순환혈액량 먼저 회복 → 이후 자유수 결손 교정 (Na 146–153이면 NS 154가 더 높을 수 있고, 지속 수분 손실에도 영향 — Na 추적)</td></tr><tr><td>저혈량 (안정)</td><td>0.45% NaCl로 용적 + 자유수 동시 보충 → 순환 회복 후 D5W 또는 물로 전환</td></tr><tr><td>정상혈량 (수분 섭취 부족, 요붕증)</td><td>자유수 (경구·L-tube 물 또는 D5W), 요붕증이면 desmopressin 병행</td></tr><tr><td>고혈량 (Na 과부하 — 고장성 식염수, NaHCO3 등)</td><td>자유수 + loop 이뇨제로 Na 배설, 신부전이면 투석 고려 (자유수 단독은 체액 과부하)</td></tr></tbody></table><div class="snote">어느 경우든 만성·발생 시점 불명이면 24시간 Na 하강 ≤10 mmol/L</div>','자유수 보충: 경구/경관 물 또는 D5W (고혈당만으로 0.45% NaCl로 바꾸지 않음 — 인슐린 조정하며 D5W, 필요 시 0.45% 고려; DKA/HHS는 해당 프로토콜), 수분 결손 + 지속 손실 (불감 손실 약 30–40 mL/h + 소변) 합산','<b>교정 속도</b>: 만성·불명 → 24시간 ≤10 mmol/L / 급성 (&lt;48시간, 예: 수술 후 요붕증) → 1 mmol/L/h까지 가능, Na 145 목표','<b>중추성 요붕증</b>: desmopressin 1–2 mcg IV (또는 SC) (또는 경구 0.1 mg, 설하 60–120 mcg), 다뇨 재발 시 재투여','Desmopressin 투여 후 요 삼투압 &gt;50% 상승 → 중추성, 변화 없음 → 신성 (완전형의 전형적 반응 — 부분형·일차성 다음증은 반응이 겹쳐 추가 검사 필요)']},
 {t:'order',title:'처방 Order set',text:`[Hypernatremia]  체중 ___ kg, Na ___
@@ -2103,6 +2118,7 @@ function calcPNa(){const na=_v('p_na'),w=_v('p_wt'),f=_v('p_f'),o=document.getEl
   const d150=(513-na)*0.15/(tbw+0.15);
   o.innerHTML=`TBW ${tbw.toFixed(1)} L · 3% NaCl 150 mL (20분) 1회 ≈ <b>+${d150.toFixed(1)} mmol/L</b> · 1 L당: 3% <b>${d(513).toFixed(1)}</b> / NS ${d(154).toFixed(1)} / D5W ${d(0).toFixed(1)}<br>24시간 상한 Na <b>${na+10}</b> (고위험 ${na+8}) mmol/L · 과교정 시 D5W 10 mL/kg = <b>${Math.round(w*10)} mL</b> 1시간 + desmopressin 2 mcg IV (q6–8h), Na 1–2시간 후 재측정<br><span style="color:var(--muted)">공식은 소변 배설을 반영하지 않음 — 실제 상승은 더 클 수 있어 반드시 실측 Na로 조정</span>`}
 function calcFW(){const na=_v('f_na'),w=_v('f_wt'),f=_v('f_f'),t=_v('f_t'),o=document.getElementById('f_out');if(!o)return;
+  if(!isFinite(na)&&!isFinite(w)){o.innerHTML='<span style="color:var(--muted)">값을 입력하면 계산됩니다 (회색 글씨는 예시이며 환자 값이 아닙니다).</span>';return}   // 목표 교정 기본값(10)만 있을 때는 경고 대신 안내
   {const m=vchk([[na,146,200,'Na (고나트륨)'],[w,20,250,'체중'],[t,1,10,'목표 교정 (만성·발생 시점 불명 ≤10)']]);if(m){o.innerHTML=m;return}}
   const tbw=w*f,def=tbw*(na/140-1)*1000,drop=(0-na)/(tbw+1);const L=tbw*t/(na-t);
   o.innerHTML=`자유수 결손 (free water deficit) <b>${(def/1000).toFixed(1)} L</b> · D5W 1 L당 Na <b>${drop.toFixed(1)} mmol/L</b><br>24시간 ${t} mmol/L 하강에 필요한 D5W ≈ <b>${L.toFixed(1)} L/24h (${Math.round(L*1000/24)} mL/h)</b> + 지속 손실 (불감 30–40 mL/h + 소변)`}
@@ -2439,6 +2455,15 @@ let calcVals={};
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('.calc,.bw')&&e.target.id)calcVals[e.target.id]=e.target.value},true);
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.calc,.bw')&&e.target.id)calcVals[e.target.id]=e.target.value},true);
 function restoreCalc(){Object.keys(calcVals).forEach(id=>{const el=document.getElementById(id);if(el)el.value=calcVals[id]})}
+/* 계산기 단위 초기화 — 해당 계산기 입력값만 지움 (다른 계산기·회신 문안은 유지) */
+function resetCalc(btn){
+  const w=btn.closest('.calcwrap');if(!w)return;
+  w.querySelectorAll('input').forEach(e=>{e.value=e.getAttribute('value')||'';if(e.id)delete calcVals[e.id]});
+  w.querySelectorAll('select').forEach(e=>{const d=e.querySelector('option[selected]');e.value=d?d.value:(e.options[0]?e.options[0].value:'');if(e.id)delete calcVals[e.id]});
+  [calcIns,calcCa,calcNa,calcDKA,calcHHS,calcBW,calcPNa,calcFW].forEach(f=>{try{f()}catch(err){}});
+  const first=w.querySelector('input,select');if(first)first.focus();
+  toast('이 계산기의 입력값을 지웠습니다');
+}
 function newPatient(){
   if(!confirm('새 환자 작업을 시작합니다.\n작성 중인 회신 문안, 계산기 입력값, 검색어가 모두 지워집니다.\n※ 클립보드에는 직전 환자 내용이 남아 있을 수 있으니 붙여넣기 전 확인하십시오.'))return;
   drafts={};calcVals={};
