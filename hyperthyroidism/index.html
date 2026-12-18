@@ -1555,5 +1555,97 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 showChart('dx');
 
 </script>
+
+<!-- ===== 교차 보기: 순서도 ↔ 문서형 ===== -->
+<style>
+.xrefb{display:inline-flex;align-items:center;gap:.35em;border-radius:8px;padding:.35rem .7rem;font:inherit;font-size:.85rem;line-height:1.25;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.14);transition:.15s}
+.xrefb:hover{background:rgba(255,255,255,.26)}
+.xrefb.plain{border-color:var(--border,var(--line,#d6dde6));color:var(--ink,#1f2937);background:var(--surface,var(--card,#fff))}
+.xrefb.plain:hover{filter:brightness(.96)}
+.xrefw{margin:.6rem 0 0;display:flex;justify-content:center}
+.xreff{position:fixed;top:10px;right:12px;z-index:9999}
+.xrefp{display:inline-flex;align-items:center;gap:.3em;margin:.35rem 0 0;padding:.22rem .6rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.78rem;line-height:1.3;text-decoration:none;color:inherit;opacity:.9;white-space:nowrap}
+.xrefp:hover{opacity:1;background:rgba(127,127,127,.12)}
+.d-head .xrefp{margin:.4rem 0 0}
+.xrefs{margin-left:.5em;padding:.1rem .45rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.68em;font-weight:400;line-height:1.4;text-decoration:none;color:inherit;opacity:.65;white-space:nowrap;vertical-align:middle}
+.xrefs:hover{opacity:1;background:rgba(127,127,127,.12)}
+.xrefhit{animation:xrefhit 2.2s ease-out}
+@keyframes xrefhit{0%,55%{background:rgba(255,214,0,.28)}100%{background:transparent}}
+@media print{.xrefb,.xrefw,.xreff,.xrefp,.xrefs{display:none!important}}
+</style>
+
+<script>
+(function(){
+var SELF="algo", OSLUG="hyperthyroidism", ROOT=false, MAP={"중증도평가와진찰": 0, "생화학적평가": 1, "현성갑상선중독증": 2, "무증상갑상선기능항진증": 3, "TSH가억제되지않은고티록신혈증": 4, "임상적으로전형적인GD": 5, "베타차단제": 6, "정상갑상선고티록신혈증과측정간섭": 7, "원인감별검사": 8, "TSH선종과갑상선호르몬저항": 9, "RAIU정상상승": 10, "RAIU거의없음": 11, "갑상선스캔과도플러": 12, "GD치료법선택": 13, "RAI치료": 14, "ATD치료": 15, "갑상선절제술": 16, "RAI준비": 17, "MMI치료기간": 18, "수술준비": 19, "RAI투여": 20, "ATD후재발지속": 21, "술식과외과의": 22, "RAI후추적": 23, "일차치료로서요오드": 24, "수술후관리": 25, "RAI후지속항진증": 26, "GD의갑상선결절": 27, "정상기능전긴급수술": 28, "MMI선택": 29, "시작전기저검사": 30, "초기MMI용량": 31, "부작용교육": 32, "ATD치료중추적": 33, "무과립구증": 34, "간독성": 35, "알레르기반응": 36, "치료기간과TRAb": 37, "TRAb음성": 38, "TRAb지속상승": 39, "중단후재발": 40, "중단후추적": 41, "장기MMI": 42, "요오드화칼륨": 43, "TMNGTA치료법선택": 44, "TMNGTA의RAI": 45, "TMNGTA의수술": 46, "장기MMI와절제치료": 47, "RAI전결절평가": 51, "에탄올고주파절제": 53, "RAI후추적과재치료": 56, "수술후지속재발": 57, "갑상선폭풍진단": 58, "적극적치료대상": 59, "임상판단구간": 60, "다면적치료": 61, "ATD": 62, "베타차단제와요오드": 63, "코르티코스테로이드": 64, "지지치료": 65, "갑상선폭풍예방": 66, "TSH<0.1mU/L": 68, "TSH0.10.4mU/L": 69, "TSH<0.1고령위험인자": 70, "TSH0.10.4고령위험인자": 71, "TSH<0.165세미만무증상": 72, "TSH0.10.465세미만무증상": 73, "SH치료방법": 74, "치료목표": 75, "소아GD의치료원칙": 76, "소아MMI": 77, "소아RAI": 78, "소아갑상선절제술": 79, "소아MMI용량": 80, "RAI나이기준과암위험": 81, "소아수술준비": 82, "소아의PTU": 83, "RAI전처치": 84, "추적과부작용관리": 86, "RAI투여와추적": 87, "소아의베타차단제": 88, "임신중진단": 90, "임신성갑상선기능항진증": 91, "임신중GD": 92, "임신중자율결절": 93, "임신계획": 94, "1삼분기ATD": 95, "임신중TRAb": 96, "MMI로조절중임신희망": 97, "23삼분기ATD": 98, "임신중갑상선절제술": 99, "조기임신확인과중단판단": 100, "ATD용량목표": 101, "산후갑상선염과수유": 102, "GO예방": 103, "활동성중증도평가": 104, "명백한GO없음": 105, "경도활동성GO": 106, "경도GO+악화위험인자": 107, "중등도중증시력위협GO": 108, "비활동성GO": 109, "RAI와글루코코르티코이드": 110, "GO위험인자": 111, "아미오다론복용자의갑상선감시": 112, "AIT진단": 113, "AIT아형판단": 114, "1형AIT요오드유발": 115, "2형AIT파괴성": 116, "병합치료와용량": 117, "불응AIT의갑상선절제술": 118, "아급성갑상선염": 119, "무통성갑상선염": 120, "급성촉진갑상선염": 121, "요오드유발갑상선기능항진증": 122, "약물관련갑상선중독증": 123, "TSH분비뇌하수체선종": 124, "난소갑상선종과융모막암": 125, "인위적중독증과기능성전이": 126, "권고등급과도구설명": 127, "Table117": 129, "서론방법": 130};
+var DIR={algo:'endocrine-algorithm',doc:'endocrine'};
+var OTHER=SELF==='algo'?'doc':'algo';
+function norm(t){t=String(t).replace(/<[^>]+>/g,'').replace(/\u2084/g,'4').replace(/\u2083/g,'3').replace(/\u2082/g,'2');
+  return t.replace(/[\s\u00b7()\uFF08\uFF09\-\u2013\u2014]/g,'').trim();}
+function base(){
+  var p=location.pathname.replace(/\/index\.html?$/i,''), mark='/'+DIR[SELF]+'/', i=p.indexOf(mark);
+  var root=(i>=0)? p.slice(0,i)+'/'+DIR[OTHER]+'/' : 'https://huydad-bot.github.io/'+DIR[OTHER]+'/';
+  return ROOT? root : root+OSLUG+'/';
+}
+/* ---- 1. 제목 옆 전체 이동 버튼 ---- */
+var LBL={algo:'\u21C4 \uC21C\uC11C\uB3C4\uB85C \uBCF4\uAE30',doc:'\u21C4 \uBB38\uC11C\uD615\uC73C\uB85C \uBCF4\uAE30'};
+var a=document.createElement('a');
+a.className='xrefb'; a.href=base(); a.rel='noopener'; a.textContent=LBL[OTHER]; a.setAttribute('data-xref',OTHER);
+(function(){
+  var bar=document.querySelector('.bar');
+  if(bar){a.classList.add('plain');var hm=bar.querySelector('.home');
+    if(hm&&hm.nextSibling)bar.insertBefore(a,hm.nextSibling);else bar.appendChild(a);return;}
+  function wrap(h,pl){if(pl)a.classList.add('plain');var w=document.createElement('div');w.className='xrefw';w.appendChild(a);h.appendChild(w);}
+  var t=document.querySelector('.top-inner'); if(t){wrap(t,false);return;}
+  var h=document.querySelector('header');     if(h){wrap(h,true);return;}
+  var p=document.querySelector('.top');       if(p){wrap(p,true);return;}
+  a.classList.add('plain');var f=document.createElement('div');f.className='xreff';f.appendChild(a);document.body.appendChild(f);
+})();
+if(ROOT||!MAP) return;
+
+if(SELF==='algo'){
+  /* ---- 2. 패널(서랍)에 "문서형에서 이 부분 보기" ---- */
+  var dT=document.getElementById('dTitle'), dH=dT&&dT.parentElement;
+  if(dT&&dH){
+    var lk=document.createElement('a');
+    lk.className='xrefp'; lk.rel='noopener'; lk.setAttribute('data-xrefp','1');
+    lk.textContent='\u21C4 \uBB38\uC11C\uD615\uC5D0\uC11C \uC774 \uBD80\uBD84 \uBCF4\uAE30';
+    dH.appendChild(lk);
+    var sync=function(){var i=MAP[norm(dT.textContent)];
+      if(i==null){lk.style.display='none';return;}
+      lk.style.display=''; lk.href=base()+'#s'+i;};
+    new MutationObserver(sync).observe(dT,{childList:true,characterData:true,subtree:true});
+    sync();
+  }
+  /* ---- 3. #p=키 로 들어오면 해당 패널 열기 ---- */
+  var goP=function(){var m=/[#&]p=([^&]+)/.exec(location.hash); if(!m)return;
+    var k=decodeURIComponent(m[1]);
+    try{ if(typeof open==='function') open(k); }catch(e){}};
+  setTimeout(goP,60); window.addEventListener('hashchange',goP);
+}else{
+  /* ---- 2. 각 절 제목에 "순서도에서 보기" ---- */
+  function deco(){
+    var secs=document.querySelectorAll('section.sec[id^="s"]'); if(!secs.length) return false;
+    secs.forEach(function(sec){
+      if(sec.querySelector('.xrefs')) return;
+      var i=sec.id.slice(1), key=MAP[i]; if(!key) return;
+      var h2=sec.querySelector('h2'); if(!h2) return;
+      var x=document.createElement('a');
+      x.className='xrefs'; x.rel='noopener'; x.href=base()+'#p='+encodeURIComponent(key);
+      x.textContent='\u21C4 \uC21C\uC11C\uB3C4'; x.title='\uC21C\uC11C\uB3C4\uC5D0\uC11C \uC774 \uD328\uB110 \uC5F4\uAE30';
+      h2.appendChild(x);
+    });
+    return true;
+  }
+  if(!deco()){var n=0,iv=setInterval(function(){if(deco()||++n>40)clearInterval(iv)},120);}
+  /* ---- 3. #s번호 로 들어오면 해당 절로 ---- */
+  var goS=function(){var h=location.hash; if(!/^#s\d+$/.test(h))return;
+    var el=document.getElementById(h.slice(1)); if(!el)return;
+    el.scrollIntoView({block:'start'});
+    el.classList.remove('xrefhit'); void el.offsetWidth; el.classList.add('xrefhit');};
+  setTimeout(goS,120); window.addEventListener('hashchange',goS);
+}
+})();
+</script>
+<!-- ===== /교차 보기 ===== -->
 </body>
 </html>

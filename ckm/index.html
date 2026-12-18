@@ -1132,5 +1132,97 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 showChart('stg');
 
 </script>
+
+<!-- ===== 교차 보기: 순서도 ↔ 문서형 ===== -->
+<style>
+.xrefb{display:inline-flex;align-items:center;gap:.35em;border-radius:8px;padding:.35rem .7rem;font:inherit;font-size:.85rem;line-height:1.25;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.14);transition:.15s}
+.xrefb:hover{background:rgba(255,255,255,.26)}
+.xrefb.plain{border-color:var(--border,var(--line,#d6dde6));color:var(--ink,#1f2937);background:var(--surface,var(--card,#fff))}
+.xrefb.plain:hover{filter:brightness(.96)}
+.xrefw{margin:.6rem 0 0;display:flex;justify-content:center}
+.xreff{position:fixed;top:10px;right:12px;z-index:9999}
+.xrefp{display:inline-flex;align-items:center;gap:.3em;margin:.35rem 0 0;padding:.22rem .6rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.78rem;line-height:1.3;text-decoration:none;color:inherit;opacity:.9;white-space:nowrap}
+.xrefp:hover{opacity:1;background:rgba(127,127,127,.12)}
+.d-head .xrefp{margin:.4rem 0 0}
+.xrefs{margin-left:.5em;padding:.1rem .45rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.68em;font-weight:400;line-height:1.4;text-decoration:none;color:inherit;opacity:.65;white-space:nowrap;vertical-align:middle}
+.xrefs:hover{opacity:1;background:rgba(127,127,127,.12)}
+.xrefhit{animation:xrefhit 2.2s ease-out}
+@keyframes xrefhit{0%,55%{background:rgba(255,214,0,.28)}100%{background:transparent}}
+@media print{.xrefb,.xrefw,.xreff,.xrefp,.xrefs{display:none!important}}
+</style>
+
+<script>
+(function(){
+var SELF="algo", OSLUG="ckm", ROOT=false, MAP={"0기:CKM위험인자없음": 0, "1기:과잉또는기능이상지방": 1, "2기:대사위험인자와CKD": 2, "3기:무증상CVD": 3, "4기:임상CVD": 4, "0기정의": 5, "1기정의": 6, "2기정의": 7, "3기정의": 8, "4기정의": 9, "위험증강인자": 10, "CVD동등위험": 11, "CKM증후군의정의": 12, "4a와4b": 13, "CKM위험예측": 14, "CKM병기퇴행": 15, "과체중비만": 46, "혈압": 47, "정신행동건강,SDOH": 48, "지질": 49, "혈당ALT": 50, "SDOH선별": 51, "BMI허리둘레": 52, "대사증후군구성요소": 53, "MASLD간섬유화": 54, "UACReGFR": 55, "관상동맥칼슘": 56, "무증상심부전선별": 57, "13기CKM증후군": 58, "심혈관건강증진과SDOH선별": 59, "다학제진료": 60, "1기": 61, "체중감량지원": 64, "2기:대사증후군과위험인자": 62, "고중성지방혈증": 65, "고혈압": 66, "중등도고위험CKD": 67, "당뇨병": 68, "메트포르민병용": 69, "무증상죽상경화": 70, "무증상심부전": 71, "3기CVD동등위험": 72, "4기CKM증후군": 73, "심혈관건강SDOH다학제진료": 74, "심부전GDMTASCVD치료": 75, "과잉기능이상지방관리": 76, "다른CKM위험인자관리": 77, "CKD": 80, "당뇨병+ASCVD": 82, "당뇨병+심부전": 83, "SGLT2i+GLP1RA병용": 84, "신부전과CVD": 85, "다학제팀참여": 86, "CKM코디네이터": 87, "프로토콜과정기회의": 88, "전문의가적은지역": 89, "신장내과의뢰": 90, "내분비내과의뢰": 91, "심장내과의뢰": 92, "환자안내": 93, "SDOH해결": 94, "행동촉구": 95, "KDIGO히트맵": 16, "중등도고위험CKD→2기": 44, "초고위험CKD→3기동등위험": 45, "이자문과도구에대하여": 96, "핵심사항과제언78개": 97, "Table15": 98, "서론정의결론": 99};
+var DIR={algo:'endocrine-algorithm',doc:'endocrine'};
+var OTHER=SELF==='algo'?'doc':'algo';
+function norm(t){t=String(t).replace(/<[^>]+>/g,'').replace(/\u2084/g,'4').replace(/\u2083/g,'3').replace(/\u2082/g,'2');
+  return t.replace(/[\s\u00b7()\uFF08\uFF09\-\u2013\u2014]/g,'').trim();}
+function base(){
+  var p=location.pathname.replace(/\/index\.html?$/i,''), mark='/'+DIR[SELF]+'/', i=p.indexOf(mark);
+  var root=(i>=0)? p.slice(0,i)+'/'+DIR[OTHER]+'/' : 'https://huydad-bot.github.io/'+DIR[OTHER]+'/';
+  return ROOT? root : root+OSLUG+'/';
+}
+/* ---- 1. 제목 옆 전체 이동 버튼 ---- */
+var LBL={algo:'\u21C4 \uC21C\uC11C\uB3C4\uB85C \uBCF4\uAE30',doc:'\u21C4 \uBB38\uC11C\uD615\uC73C\uB85C \uBCF4\uAE30'};
+var a=document.createElement('a');
+a.className='xrefb'; a.href=base(); a.rel='noopener'; a.textContent=LBL[OTHER]; a.setAttribute('data-xref',OTHER);
+(function(){
+  var bar=document.querySelector('.bar');
+  if(bar){a.classList.add('plain');var hm=bar.querySelector('.home');
+    if(hm&&hm.nextSibling)bar.insertBefore(a,hm.nextSibling);else bar.appendChild(a);return;}
+  function wrap(h,pl){if(pl)a.classList.add('plain');var w=document.createElement('div');w.className='xrefw';w.appendChild(a);h.appendChild(w);}
+  var t=document.querySelector('.top-inner'); if(t){wrap(t,false);return;}
+  var h=document.querySelector('header');     if(h){wrap(h,true);return;}
+  var p=document.querySelector('.top');       if(p){wrap(p,true);return;}
+  a.classList.add('plain');var f=document.createElement('div');f.className='xreff';f.appendChild(a);document.body.appendChild(f);
+})();
+if(ROOT||!MAP) return;
+
+if(SELF==='algo'){
+  /* ---- 2. 패널(서랍)에 "문서형에서 이 부분 보기" ---- */
+  var dT=document.getElementById('dTitle'), dH=dT&&dT.parentElement;
+  if(dT&&dH){
+    var lk=document.createElement('a');
+    lk.className='xrefp'; lk.rel='noopener'; lk.setAttribute('data-xrefp','1');
+    lk.textContent='\u21C4 \uBB38\uC11C\uD615\uC5D0\uC11C \uC774 \uBD80\uBD84 \uBCF4\uAE30';
+    dH.appendChild(lk);
+    var sync=function(){var i=MAP[norm(dT.textContent)];
+      if(i==null){lk.style.display='none';return;}
+      lk.style.display=''; lk.href=base()+'#s'+i;};
+    new MutationObserver(sync).observe(dT,{childList:true,characterData:true,subtree:true});
+    sync();
+  }
+  /* ---- 3. #p=키 로 들어오면 해당 패널 열기 ---- */
+  var goP=function(){var m=/[#&]p=([^&]+)/.exec(location.hash); if(!m)return;
+    var k=decodeURIComponent(m[1]);
+    try{ if(typeof open==='function') open(k); }catch(e){}};
+  setTimeout(goP,60); window.addEventListener('hashchange',goP);
+}else{
+  /* ---- 2. 각 절 제목에 "순서도에서 보기" ---- */
+  function deco(){
+    var secs=document.querySelectorAll('section.sec[id^="s"]'); if(!secs.length) return false;
+    secs.forEach(function(sec){
+      if(sec.querySelector('.xrefs')) return;
+      var i=sec.id.slice(1), key=MAP[i]; if(!key) return;
+      var h2=sec.querySelector('h2'); if(!h2) return;
+      var x=document.createElement('a');
+      x.className='xrefs'; x.rel='noopener'; x.href=base()+'#p='+encodeURIComponent(key);
+      x.textContent='\u21C4 \uC21C\uC11C\uB3C4'; x.title='\uC21C\uC11C\uB3C4\uC5D0\uC11C \uC774 \uD328\uB110 \uC5F4\uAE30';
+      h2.appendChild(x);
+    });
+    return true;
+  }
+  if(!deco()){var n=0,iv=setInterval(function(){if(deco()||++n>40)clearInterval(iv)},120);}
+  /* ---- 3. #s번호 로 들어오면 해당 절로 ---- */
+  var goS=function(){var h=location.hash; if(!/^#s\d+$/.test(h))return;
+    var el=document.getElementById(h.slice(1)); if(!el)return;
+    el.scrollIntoView({block:'start'});
+    el.classList.remove('xrefhit'); void el.offsetWidth; el.classList.add('xrefhit');};
+  setTimeout(goS,120); window.addEventListener('hashchange',goS);
+}
+})();
+</script>
+<!-- ===== /교차 보기 ===== -->
 </body>
 </html>

@@ -1122,5 +1122,97 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 showChart('plan');
 
 </script>
+
+<!-- ===== 교차 보기: 순서도 ↔ 문서형 ===== -->
+<style>
+.xrefb{display:inline-flex;align-items:center;gap:.35em;border-radius:8px;padding:.35rem .7rem;font:inherit;font-size:.85rem;line-height:1.25;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.14);transition:.15s}
+.xrefb:hover{background:rgba(255,255,255,.26)}
+.xrefb.plain{border-color:var(--border,var(--line,#d6dde6));color:var(--ink,#1f2937);background:var(--surface,var(--card,#fff))}
+.xrefb.plain:hover{filter:brightness(.96)}
+.xrefw{margin:.6rem 0 0;display:flex;justify-content:center}
+.xreff{position:fixed;top:10px;right:12px;z-index:9999}
+.xrefp{display:inline-flex;align-items:center;gap:.3em;margin:.35rem 0 0;padding:.22rem .6rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.78rem;line-height:1.3;text-decoration:none;color:inherit;opacity:.9;white-space:nowrap}
+.xrefp:hover{opacity:1;background:rgba(127,127,127,.12)}
+.d-head .xrefp{margin:.4rem 0 0}
+.xrefs{margin-left:.5em;padding:.1rem .45rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.68em;font-weight:400;line-height:1.4;text-decoration:none;color:inherit;opacity:.65;white-space:nowrap;vertical-align:middle}
+.xrefs:hover{opacity:1;background:rgba(127,127,127,.12)}
+.xrefhit{animation:xrefhit 2.2s ease-out}
+@keyframes xrefhit{0%,55%{background:rgba(255,214,0,.28)}100%{background:transparent}}
+@media print{.xrefb,.xrefw,.xreff,.xrefp,.xrefs{display:none!important}}
+</style>
+
+<script>
+(function(){
+var SELF="algo", OSLUG="hypertension", ROOT=false, MAP={"고혈압의선별검사": 0, "2년마다진료실혈압측정": 1, "1년마다진료실혈압측정": 2, "고혈압의진단": 3, "진료실혈압반복측정": 4, "진료실밖혈압측정": 5, "혈압의분류": 6, "혈압측정기기와검증": 7, "진료실혈압측정": 8, "활동혈압측정": 9, "가정혈압측정": 10, "측정방법별진단기준과대응혈압": 11, "환자의평가와기본검사": 12, "위험인자와무증상장기손상위험도분류": 13, "심혈관질환위험점수": 14, "이차성고혈압의선별": 15, "일차성알도스테론증선별": 16, "저칼륨혈증동반시바로확진": 17, "선별검사양성기준": 18, "확진검사": 19, "일차성알도스테론증확진": 20, "일차성알도스테론증배제": 21, "신동맥협착증과기타원인": 22, "고혈압의치료계획": 23, "140/90mmHg이상또는가면고혈압의심": 24, "심혈관질환동반여부": 25, "활동혈압또는가정혈압측정": 26, "이차성고혈압의심": 27, "백의고혈압또는일시적고혈압": 28, "심혈관질환동반고혈압전단계:130/80mmHg": 29, "심뇌혈관질환위험도평가": 30, "이차성고혈압확진": 31, "저위험군": 32, "중위험군또는고위험군": 33, "원인에따른치료": 34, "생활요법또는약물치료시작": 35, "생활요법과약물치료시작": 36, "생활요법및추적관찰": 37, "위험도분류": 38, "고혈압전단계의치료시작혈압": 49, "1기고혈압의치료시작혈압": 50, "2기고혈압의치료시작혈압": 51, "노인고혈압의치료시작혈압": 52, "합병증이없는고혈압": 53, "합병증이있는고혈압": 54, "생활요법또는생활요법+약물치료": 55, "생활요법+약물치료": 56, "&lt;140/90:저중위험군노인": 57, "합병증동반:1차목표&lt;140/90": 58, "&lt;130/80:당뇨병고위험군": 59, "&lt;130/80:심혈관질환CKD뇌졸중": 60, "치료혈압의하한치": 61, "혈압측정방식에따른목표혈압": 62, "고혈압치료의목표혈압": 63, "비약물치료및생활요법": 64, "체중조절": 65, "소금섭취제한": 66, "절주": 67, "운동": 68, "금연": 69, "건강한식사요법": 70, "마음요법": 71, "소금섭취와고혈압": 72, "대사증후군,비만과고혈압": 73, "고혈압에서의환자중심진료": 74, "약물치료적응증과처방원칙": 75, "고혈압정도와심뇌혈관위험평가": 76, "1기고혈압80세이상노쇠한고혈압": 77, "2기고혈압고위험1기고혈압": 78, "단일약": 79, "2제병용": 80, "다른계열약으로변경": 81, "용량증가": 82, "각계열별약용량증가": 83, "셋째계열추가": 84, "기전이다른계열로변경": 86, "3제병용및용량증가": 87, "단일제형복합요법": 88, "레닌안지오텐신계억제제": 89, "베타차단제": 90, "칼슘통로차단제": 91, "이뇨제": 92, "안지오텐신수용체네프릴리신억제제ARNI": 93, "기타약물": 94, "질환별추천약과적응증금기": 95, "난치성혹은저항성고혈압": 96, "가성난치성고혈압배제": 97, "혈압상승유발약물": 98, "이차성고혈압선별": 99, "수면무호흡증확인": 100, "개별적치료": 101, "양압기,체중감량등": 102, "생활습관교정": 103, "고혈압약제최적화이뇨제": 104, "스피로놀락톤추가": 105, "스피로놀락톤대안": 106, "추가치료:콩팥교감신경차단술등": 107, "난치성고혈압의감별진단": 108, "치료를받지않는고혈압환자": 109, "치료를받는고혈압환자": 110, "가면고혈압": 111, "지속형고혈압": 112, "정상혈압": 113, "백의고혈압": 114, "가면비조절고혈압": 115, "비조절고혈압": 116, "조절고혈압": 117, "백의비조절고혈압": 118, "분류기준혈압": 119, "백의고혈압과가면고혈압": 120, "야간고혈압과아침고혈압": 121, "만성콩팥병13단계": 122, "만성콩팥병45단계비투석": 123, "CKD13:2제병용": 124, "CKD45:2제병용": 125, "CKD13:3제병용": 126, "CKD45:3제병용": 127, "CKD13:추가약제": 128, "CKD45:추가약제": 129, "SGLT2억제제또는피네레논": 130, "만성콩팥병을동반한고혈압의목표혈압": 131, "만성콩팥병과고혈압": 132, "대사증후군과고혈압": 133, "비만과고혈압": 134, "당뇨병과고혈압": 135, "노인고혈압": 136, "젊은연령고혈압": 137, "관상동맥질환": 138, "심부전": 139, "심방세동": 140, "판막질환": 141, "혈관질환과고혈압": 142, "발기부전환자의고혈압치료": 144, "급성기허혈성뇌졸중": 145, "급성기뇌실질내출혈": 146, "뇌졸중의이차예방": 147, "임신과고혈압": 148, "여성과고혈압": 149, "수면무호흡증과고혈압": 150, "인지기능장애와고혈압": 151, "고혈압성응급및급성중증고혈압": 152, "기타약물치료와추적관찰": 153, "등급과이도구에대하여": 154};
+var DIR={algo:'endocrine-algorithm',doc:'endocrine'};
+var OTHER=SELF==='algo'?'doc':'algo';
+function norm(t){t=String(t).replace(/<[^>]+>/g,'').replace(/\u2084/g,'4').replace(/\u2083/g,'3').replace(/\u2082/g,'2');
+  return t.replace(/[\s\u00b7()\uFF08\uFF09\-\u2013\u2014]/g,'').trim();}
+function base(){
+  var p=location.pathname.replace(/\/index\.html?$/i,''), mark='/'+DIR[SELF]+'/', i=p.indexOf(mark);
+  var root=(i>=0)? p.slice(0,i)+'/'+DIR[OTHER]+'/' : 'https://huydad-bot.github.io/'+DIR[OTHER]+'/';
+  return ROOT? root : root+OSLUG+'/';
+}
+/* ---- 1. 제목 옆 전체 이동 버튼 ---- */
+var LBL={algo:'\u21C4 \uC21C\uC11C\uB3C4\uB85C \uBCF4\uAE30',doc:'\u21C4 \uBB38\uC11C\uD615\uC73C\uB85C \uBCF4\uAE30'};
+var a=document.createElement('a');
+a.className='xrefb'; a.href=base(); a.rel='noopener'; a.textContent=LBL[OTHER]; a.setAttribute('data-xref',OTHER);
+(function(){
+  var bar=document.querySelector('.bar');
+  if(bar){a.classList.add('plain');var hm=bar.querySelector('.home');
+    if(hm&&hm.nextSibling)bar.insertBefore(a,hm.nextSibling);else bar.appendChild(a);return;}
+  function wrap(h,pl){if(pl)a.classList.add('plain');var w=document.createElement('div');w.className='xrefw';w.appendChild(a);h.appendChild(w);}
+  var t=document.querySelector('.top-inner'); if(t){wrap(t,false);return;}
+  var h=document.querySelector('header');     if(h){wrap(h,true);return;}
+  var p=document.querySelector('.top');       if(p){wrap(p,true);return;}
+  a.classList.add('plain');var f=document.createElement('div');f.className='xreff';f.appendChild(a);document.body.appendChild(f);
+})();
+if(ROOT||!MAP) return;
+
+if(SELF==='algo'){
+  /* ---- 2. 패널(서랍)에 "문서형에서 이 부분 보기" ---- */
+  var dT=document.getElementById('dTitle'), dH=dT&&dT.parentElement;
+  if(dT&&dH){
+    var lk=document.createElement('a');
+    lk.className='xrefp'; lk.rel='noopener'; lk.setAttribute('data-xrefp','1');
+    lk.textContent='\u21C4 \uBB38\uC11C\uD615\uC5D0\uC11C \uC774 \uBD80\uBD84 \uBCF4\uAE30';
+    dH.appendChild(lk);
+    var sync=function(){var i=MAP[norm(dT.textContent)];
+      if(i==null){lk.style.display='none';return;}
+      lk.style.display=''; lk.href=base()+'#s'+i;};
+    new MutationObserver(sync).observe(dT,{childList:true,characterData:true,subtree:true});
+    sync();
+  }
+  /* ---- 3. #p=키 로 들어오면 해당 패널 열기 ---- */
+  var goP=function(){var m=/[#&]p=([^&]+)/.exec(location.hash); if(!m)return;
+    var k=decodeURIComponent(m[1]);
+    try{ if(typeof open==='function') open(k); }catch(e){}};
+  setTimeout(goP,60); window.addEventListener('hashchange',goP);
+}else{
+  /* ---- 2. 각 절 제목에 "순서도에서 보기" ---- */
+  function deco(){
+    var secs=document.querySelectorAll('section.sec[id^="s"]'); if(!secs.length) return false;
+    secs.forEach(function(sec){
+      if(sec.querySelector('.xrefs')) return;
+      var i=sec.id.slice(1), key=MAP[i]; if(!key) return;
+      var h2=sec.querySelector('h2'); if(!h2) return;
+      var x=document.createElement('a');
+      x.className='xrefs'; x.rel='noopener'; x.href=base()+'#p='+encodeURIComponent(key);
+      x.textContent='\u21C4 \uC21C\uC11C\uB3C4'; x.title='\uC21C\uC11C\uB3C4\uC5D0\uC11C \uC774 \uD328\uB110 \uC5F4\uAE30';
+      h2.appendChild(x);
+    });
+    return true;
+  }
+  if(!deco()){var n=0,iv=setInterval(function(){if(deco()||++n>40)clearInterval(iv)},120);}
+  /* ---- 3. #s번호 로 들어오면 해당 절로 ---- */
+  var goS=function(){var h=location.hash; if(!/^#s\d+$/.test(h))return;
+    var el=document.getElementById(h.slice(1)); if(!el)return;
+    el.scrollIntoView({block:'start'});
+    el.classList.remove('xrefhit'); void el.offsetWidth; el.classList.add('xrefhit');};
+  setTimeout(goS,120); window.addEventListener('hashchange',goS);
+}
+})();
+</script>
+<!-- ===== /교차 보기 ===== -->
 </body>
 </html>

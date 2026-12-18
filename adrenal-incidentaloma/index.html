@@ -1121,5 +1121,97 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 showChart('ov');
 
 </script>
+
+<!-- ===== 교차 보기: 순서도 ↔ 문서형 ===== -->
+<style>
+.xrefb{display:inline-flex;align-items:center;gap:.35em;border-radius:8px;padding:.35rem .7rem;font:inherit;font-size:.85rem;line-height:1.25;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.14);transition:.15s}
+.xrefb:hover{background:rgba(255,255,255,.26)}
+.xrefb.plain{border-color:var(--border,var(--line,#d6dde6));color:var(--ink,#1f2937);background:var(--surface,var(--card,#fff))}
+.xrefb.plain:hover{filter:brightness(.96)}
+.xrefw{margin:.6rem 0 0;display:flex;justify-content:center}
+.xreff{position:fixed;top:10px;right:12px;z-index:9999}
+.xrefp{display:inline-flex;align-items:center;gap:.3em;margin:.35rem 0 0;padding:.22rem .6rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.78rem;line-height:1.3;text-decoration:none;color:inherit;opacity:.9;white-space:nowrap}
+.xrefp:hover{opacity:1;background:rgba(127,127,127,.12)}
+.d-head .xrefp{margin:.4rem 0 0}
+.xrefs{margin-left:.5em;padding:.1rem .45rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.68em;font-weight:400;line-height:1.4;text-decoration:none;color:inherit;opacity:.65;white-space:nowrap;vertical-align:middle}
+.xrefs:hover{opacity:1;background:rgba(127,127,127,.12)}
+.xrefhit{animation:xrefhit 2.2s ease-out}
+@keyframes xrefhit{0%,55%{background:rgba(255,214,0,.28)}100%{background:transparent}}
+@media print{.xrefb,.xrefw,.xreff,.xrefp,.xrefs{display:none!important}}
+</style>
+
+<script>
+(function(){
+var SELF="algo", OSLUG="adrenal-incidentaloma", ROOT=false, MAP={"부신우연종": 0, "악성가능성평가": 1, "기능성여부평가": 2, "확정진단확립": 3, "다학제팀MDT논의": 4, "비기능성양성병변": 5, "추가검사불필요": 9, "불확정종괴": 6, "영상평가Fig.5": 10, "MACS를동반한양성부신종괴": 7, "MACS평가Fig.6": 11, "의미있는호르몬과다또는악성소견종양": 8, "수술Fig.7": 12, "비조영unenhancedCT": 13, "크기무관균질HU≤10": 14, "균질HU1120종양<4cm": 15, "위두범주외의HU>10종괴": 16, "균질HU>20>4cm,또는불균질>4cm": 17, "추가영상불필요": 18, "추가영상또는12개월후간격영상": 19, "MDT논의후신속히추가영상또는즉시수술": 20, "MDT논의후신속히수술또는추가영상": 21, "여전히불확정": 22, "수술하지않는경우": 23, "612개월후간격영상비조영CT/MRI": 24, "양성으로보이는부신우연종": 25, "1mg덱사메타손억제검사": 26, "혈청코르티솔≤50nmol/L≤1.8µg/dL": 27, "자율적코르티솔분비의근거없음": 29, "치료추적불필요": 36, "혈청코르티솔>50nmol/L>1.8µg/dL": 28, "현성쿠싱증후군소견?": 30, "현성쿠싱증후군": 31, "경도자율코르티솔분비MACS": 32, "코르티솔에기인할수있는동반질환?": 33, "MACS확인?ACTH비의존성?": 34, "ACTH의존성쿠싱증후군고려": 35, "특이치료고려": 37, "코르티솔관련동반질환발생감시": 38, "일측성부신종괴": 39, "영상에서악성의심?": 40, "의미있는호르몬과다?": 41, "수술안함": 44, "최소침습부신절제술": 45, "국소침범?": 42, "직경≤6cm?": 43, "개별화수술접근": 46, "개방부신절제술": 47, "부신외악성종양환자의부신종괴": 48, "양성영상소견?": 49, "개별화치료고려": 53, "원발악성종양에준한관리": 54, "갈색세포종배제,그외검사는개별화": 51, "병리평가결과가임상관리를바꾸는가?": 52, "부신생검,FDGPET/CT또는절제": 55, "권고강도와근거의질GRADE": 56, "정의용어원인분포": 57, "수술하지않는환자의추적": 58, "양측성부신우연종": 59, "젊은환자와고령노쇠환자": 60, "부신외악성종양병력환자": 61, "그림각주": 62};
+var DIR={algo:'endocrine-algorithm',doc:'endocrine'};
+var OTHER=SELF==='algo'?'doc':'algo';
+function norm(t){t=String(t).replace(/<[^>]+>/g,'').replace(/\u2084/g,'4').replace(/\u2083/g,'3').replace(/\u2082/g,'2');
+  return t.replace(/[\s\u00b7()\uFF08\uFF09\-\u2013\u2014]/g,'').trim();}
+function base(){
+  var p=location.pathname.replace(/\/index\.html?$/i,''), mark='/'+DIR[SELF]+'/', i=p.indexOf(mark);
+  var root=(i>=0)? p.slice(0,i)+'/'+DIR[OTHER]+'/' : 'https://huydad-bot.github.io/'+DIR[OTHER]+'/';
+  return ROOT? root : root+OSLUG+'/';
+}
+/* ---- 1. 제목 옆 전체 이동 버튼 ---- */
+var LBL={algo:'\u21C4 \uC21C\uC11C\uB3C4\uB85C \uBCF4\uAE30',doc:'\u21C4 \uBB38\uC11C\uD615\uC73C\uB85C \uBCF4\uAE30'};
+var a=document.createElement('a');
+a.className='xrefb'; a.href=base(); a.rel='noopener'; a.textContent=LBL[OTHER]; a.setAttribute('data-xref',OTHER);
+(function(){
+  var bar=document.querySelector('.bar');
+  if(bar){a.classList.add('plain');var hm=bar.querySelector('.home');
+    if(hm&&hm.nextSibling)bar.insertBefore(a,hm.nextSibling);else bar.appendChild(a);return;}
+  function wrap(h,pl){if(pl)a.classList.add('plain');var w=document.createElement('div');w.className='xrefw';w.appendChild(a);h.appendChild(w);}
+  var t=document.querySelector('.top-inner'); if(t){wrap(t,false);return;}
+  var h=document.querySelector('header');     if(h){wrap(h,true);return;}
+  var p=document.querySelector('.top');       if(p){wrap(p,true);return;}
+  a.classList.add('plain');var f=document.createElement('div');f.className='xreff';f.appendChild(a);document.body.appendChild(f);
+})();
+if(ROOT||!MAP) return;
+
+if(SELF==='algo'){
+  /* ---- 2. 패널(서랍)에 "문서형에서 이 부분 보기" ---- */
+  var dT=document.getElementById('dTitle'), dH=dT&&dT.parentElement;
+  if(dT&&dH){
+    var lk=document.createElement('a');
+    lk.className='xrefp'; lk.rel='noopener'; lk.setAttribute('data-xrefp','1');
+    lk.textContent='\u21C4 \uBB38\uC11C\uD615\uC5D0\uC11C \uC774 \uBD80\uBD84 \uBCF4\uAE30';
+    dH.appendChild(lk);
+    var sync=function(){var i=MAP[norm(dT.textContent)];
+      if(i==null){lk.style.display='none';return;}
+      lk.style.display=''; lk.href=base()+'#s'+i;};
+    new MutationObserver(sync).observe(dT,{childList:true,characterData:true,subtree:true});
+    sync();
+  }
+  /* ---- 3. #p=키 로 들어오면 해당 패널 열기 ---- */
+  var goP=function(){var m=/[#&]p=([^&]+)/.exec(location.hash); if(!m)return;
+    var k=decodeURIComponent(m[1]);
+    try{ if(typeof open==='function') open(k); }catch(e){}};
+  setTimeout(goP,60); window.addEventListener('hashchange',goP);
+}else{
+  /* ---- 2. 각 절 제목에 "순서도에서 보기" ---- */
+  function deco(){
+    var secs=document.querySelectorAll('section.sec[id^="s"]'); if(!secs.length) return false;
+    secs.forEach(function(sec){
+      if(sec.querySelector('.xrefs')) return;
+      var i=sec.id.slice(1), key=MAP[i]; if(!key) return;
+      var h2=sec.querySelector('h2'); if(!h2) return;
+      var x=document.createElement('a');
+      x.className='xrefs'; x.rel='noopener'; x.href=base()+'#p='+encodeURIComponent(key);
+      x.textContent='\u21C4 \uC21C\uC11C\uB3C4'; x.title='\uC21C\uC11C\uB3C4\uC5D0\uC11C \uC774 \uD328\uB110 \uC5F4\uAE30';
+      h2.appendChild(x);
+    });
+    return true;
+  }
+  if(!deco()){var n=0,iv=setInterval(function(){if(deco()||++n>40)clearInterval(iv)},120);}
+  /* ---- 3. #s번호 로 들어오면 해당 절로 ---- */
+  var goS=function(){var h=location.hash; if(!/^#s\d+$/.test(h))return;
+    var el=document.getElementById(h.slice(1)); if(!el)return;
+    el.scrollIntoView({block:'start'});
+    el.classList.remove('xrefhit'); void el.offsetWidth; el.classList.add('xrefhit');};
+  setTimeout(goS,120); window.addEventListener('hashchange',goS);
+}
+})();
+</script>
+<!-- ===== /교차 보기 ===== -->
 </body>
 </html>

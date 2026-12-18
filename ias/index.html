@@ -1064,5 +1064,97 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 showChart('dx');
 
 </script>
+
+<!-- ===== 교차 보기: 순서도 ↔ 문서형 ===== -->
+<style>
+.xrefb{display:inline-flex;align-items:center;gap:.35em;border-radius:8px;padding:.35rem .7rem;font:inherit;font-size:.85rem;line-height:1.25;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.14);transition:.15s}
+.xrefb:hover{background:rgba(255,255,255,.26)}
+.xrefb.plain{border-color:var(--border,var(--line,#d6dde6));color:var(--ink,#1f2937);background:var(--surface,var(--card,#fff))}
+.xrefb.plain:hover{filter:brightness(.96)}
+.xrefw{margin:.6rem 0 0;display:flex;justify-content:center}
+.xreff{position:fixed;top:10px;right:12px;z-index:9999}
+.xrefp{display:inline-flex;align-items:center;gap:.3em;margin:.35rem 0 0;padding:.22rem .6rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.78rem;line-height:1.3;text-decoration:none;color:inherit;opacity:.9;white-space:nowrap}
+.xrefp:hover{opacity:1;background:rgba(127,127,127,.12)}
+.d-head .xrefp{margin:.4rem 0 0}
+.xrefs{margin-left:.5em;padding:.1rem .45rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.68em;font-weight:400;line-height:1.4;text-decoration:none;color:inherit;opacity:.65;white-space:nowrap;vertical-align:middle}
+.xrefs:hover{opacity:1;background:rgba(127,127,127,.12)}
+.xrefhit{animation:xrefhit 2.2s ease-out}
+@keyframes xrefhit{0%,55%{background:rgba(255,214,0,.28)}100%{background:transparent}}
+@media print{.xrefb,.xrefw,.xreff,.xrefp,.xrefs{display:none!important}}
+</style>
+
+<script>
+(function(){
+var SELF="algo", OSLUG="ias", ROOT=false, MAP={"저혈당호소환자": 0, "Whipple3징확인": 1, "자발저혈당이없는경우": 2, "72시간공복검사": 3, "저혈당확인": 4, "저혈당중인슐린측정": 5, "고인슐린혈성저혈당": 6, "저인슐린혈성저혈당": 7, "C펩타이드프로인슐린": 8, "외인성고인슐린혈증": 9, "내인성고인슐린혈증": 10, "추가검사": 11, "경구혈당강하제": 12, "인슐린자가면역증후군": 13, "인슐린종": 14, "고인슐린혈성저혈당의감별": 15, "미분화세포증NIPHS": 18, "외인성인슐린": 19, "B형인슐린저항성": 21, "PEG침전": 22, "IAA측정": 23, "영상검사": 24, "정상인슐린분비와작용": 25, "식후인슐린분비": 27, "말초작용": 28, "혈당정상화": 29, "IAS의이중상기전": 26, "인슐린IAA결합": 30, "추가인슐린분비": 31, "자발해리와저혈당": 32, "IAA의특성": 33, "외인성인슐린항체와의차이": 34, "건강인의IAA": 35, "병리소견": 36, "제VII형과민반응": 37, "유전소인과유발요인": 38, "HLA연관": 39, "메티마졸유발IAS": 40, "유발약물": 41, "연관이강한약물": 42, "연관이중간인약물": 43, "연관이약한약물": 44, "설프히드릴환원성화합물": 45, "약물유발IAS의발병시점": 46, "바이러스감염": 47, "혈액질환": 48, "자발발생형": 49, "자연관해가흔한질환": 50, "유발약물중단": 51, "혈당모니터링": 52, "식이조절": 53, "아카보스": 54, "정맥포도당": 55, "약물치료": 56, "고용량글루코코르티코이드": 57, "아자티오프린": 58, "리툭시맙": 59, "인슐린분비억제": 60, "혈장교환술": 61, "메트포르민": 62, "예후와재발": 63, "저혈당증상": 64, "저혈당발생시기": 65, "혈당변동": 66, "HbA1c": 67, "체중증가": 68, "동반자가면역": 69, "역학": 70, "일본": 71, "한국중국": 72, "서양인": 73, "성별과연령": 74, "IAS의분류": 75, "50년의역사": 76, "진술구분과도구설명": 77, "Table13": 79, "서론역사결론": 80};
+var DIR={algo:'endocrine-algorithm',doc:'endocrine'};
+var OTHER=SELF==='algo'?'doc':'algo';
+function norm(t){t=String(t).replace(/<[^>]+>/g,'').replace(/\u2084/g,'4').replace(/\u2083/g,'3').replace(/\u2082/g,'2');
+  return t.replace(/[\s\u00b7()\uFF08\uFF09\-\u2013\u2014]/g,'').trim();}
+function base(){
+  var p=location.pathname.replace(/\/index\.html?$/i,''), mark='/'+DIR[SELF]+'/', i=p.indexOf(mark);
+  var root=(i>=0)? p.slice(0,i)+'/'+DIR[OTHER]+'/' : 'https://huydad-bot.github.io/'+DIR[OTHER]+'/';
+  return ROOT? root : root+OSLUG+'/';
+}
+/* ---- 1. 제목 옆 전체 이동 버튼 ---- */
+var LBL={algo:'\u21C4 \uC21C\uC11C\uB3C4\uB85C \uBCF4\uAE30',doc:'\u21C4 \uBB38\uC11C\uD615\uC73C\uB85C \uBCF4\uAE30'};
+var a=document.createElement('a');
+a.className='xrefb'; a.href=base(); a.rel='noopener'; a.textContent=LBL[OTHER]; a.setAttribute('data-xref',OTHER);
+(function(){
+  var bar=document.querySelector('.bar');
+  if(bar){a.classList.add('plain');var hm=bar.querySelector('.home');
+    if(hm&&hm.nextSibling)bar.insertBefore(a,hm.nextSibling);else bar.appendChild(a);return;}
+  function wrap(h,pl){if(pl)a.classList.add('plain');var w=document.createElement('div');w.className='xrefw';w.appendChild(a);h.appendChild(w);}
+  var t=document.querySelector('.top-inner'); if(t){wrap(t,false);return;}
+  var h=document.querySelector('header');     if(h){wrap(h,true);return;}
+  var p=document.querySelector('.top');       if(p){wrap(p,true);return;}
+  a.classList.add('plain');var f=document.createElement('div');f.className='xreff';f.appendChild(a);document.body.appendChild(f);
+})();
+if(ROOT||!MAP) return;
+
+if(SELF==='algo'){
+  /* ---- 2. 패널(서랍)에 "문서형에서 이 부분 보기" ---- */
+  var dT=document.getElementById('dTitle'), dH=dT&&dT.parentElement;
+  if(dT&&dH){
+    var lk=document.createElement('a');
+    lk.className='xrefp'; lk.rel='noopener'; lk.setAttribute('data-xrefp','1');
+    lk.textContent='\u21C4 \uBB38\uC11C\uD615\uC5D0\uC11C \uC774 \uBD80\uBD84 \uBCF4\uAE30';
+    dH.appendChild(lk);
+    var sync=function(){var i=MAP[norm(dT.textContent)];
+      if(i==null){lk.style.display='none';return;}
+      lk.style.display=''; lk.href=base()+'#s'+i;};
+    new MutationObserver(sync).observe(dT,{childList:true,characterData:true,subtree:true});
+    sync();
+  }
+  /* ---- 3. #p=키 로 들어오면 해당 패널 열기 ---- */
+  var goP=function(){var m=/[#&]p=([^&]+)/.exec(location.hash); if(!m)return;
+    var k=decodeURIComponent(m[1]);
+    try{ if(typeof open==='function') open(k); }catch(e){}};
+  setTimeout(goP,60); window.addEventListener('hashchange',goP);
+}else{
+  /* ---- 2. 각 절 제목에 "순서도에서 보기" ---- */
+  function deco(){
+    var secs=document.querySelectorAll('section.sec[id^="s"]'); if(!secs.length) return false;
+    secs.forEach(function(sec){
+      if(sec.querySelector('.xrefs')) return;
+      var i=sec.id.slice(1), key=MAP[i]; if(!key) return;
+      var h2=sec.querySelector('h2'); if(!h2) return;
+      var x=document.createElement('a');
+      x.className='xrefs'; x.rel='noopener'; x.href=base()+'#p='+encodeURIComponent(key);
+      x.textContent='\u21C4 \uC21C\uC11C\uB3C4'; x.title='\uC21C\uC11C\uB3C4\uC5D0\uC11C \uC774 \uD328\uB110 \uC5F4\uAE30';
+      h2.appendChild(x);
+    });
+    return true;
+  }
+  if(!deco()){var n=0,iv=setInterval(function(){if(deco()||++n>40)clearInterval(iv)},120);}
+  /* ---- 3. #s번호 로 들어오면 해당 절로 ---- */
+  var goS=function(){var h=location.hash; if(!/^#s\d+$/.test(h))return;
+    var el=document.getElementById(h.slice(1)); if(!el)return;
+    el.scrollIntoView({block:'start'});
+    el.classList.remove('xrefhit'); void el.offsetWidth; el.classList.add('xrefhit');};
+  setTimeout(goS,120); window.addEventListener('hashchange',goS);
+}
+})();
+</script>
+<!-- ===== /교차 보기 ===== -->
 </body>
 </html>

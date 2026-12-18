@@ -1268,5 +1268,97 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 showChart('scr');
 
 </script>
+
+<!-- ===== 교차 보기: 순서도 ↔ 문서형 ===== -->
+<style>
+.xrefb{display:inline-flex;align-items:center;gap:.35em;border-radius:8px;padding:.35rem .7rem;font:inherit;font-size:.85rem;line-height:1.25;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.14);transition:.15s}
+.xrefb:hover{background:rgba(255,255,255,.26)}
+.xrefb.plain{border-color:var(--border,var(--line,#d6dde6));color:var(--ink,#1f2937);background:var(--surface,var(--card,#fff))}
+.xrefb.plain:hover{filter:brightness(.96)}
+.xrefw{margin:.6rem 0 0;display:flex;justify-content:center}
+.xreff{position:fixed;top:10px;right:12px;z-index:9999}
+.xrefp{display:inline-flex;align-items:center;gap:.3em;margin:.35rem 0 0;padding:.22rem .6rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.78rem;line-height:1.3;text-decoration:none;color:inherit;opacity:.9;white-space:nowrap}
+.xrefp:hover{opacity:1;background:rgba(127,127,127,.12)}
+.d-head .xrefp{margin:.4rem 0 0}
+.xrefs{margin-left:.5em;padding:.1rem .45rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.68em;font-weight:400;line-height:1.4;text-decoration:none;color:inherit;opacity:.65;white-space:nowrap;vertical-align:middle}
+.xrefs:hover{opacity:1;background:rgba(127,127,127,.12)}
+.xrefhit{animation:xrefhit 2.2s ease-out}
+@keyframes xrefhit{0%,55%{background:rgba(255,214,0,.28)}100%{background:transparent}}
+@media print{.xrefb,.xrefw,.xreff,.xrefp,.xrefs{display:none!important}}
+</style>
+
+<script>
+(function(){
+var SELF="algo", OSLUG="ckd", ROOT=false, MAP={"CKD위험이있는성인확인": 0, "GFR과ACR±다른신손상표지자": 1, "GFR&lt;60또는ACR≥30mg/g또는다른표지자": 2, "GFRACR재검AKI/AKD배제": 3, "3개월후GFR&lt;60및/또는ACR≥30": 4, "AKI/AKD": 5, "GFR≥60,ACR&lt;30,다른표지자없음": 6, "CKD없음재검시점": 9, "가능하면eGFRcrcys": 7, "병기원인위험치료": 8, "CGA분류와감시빈도": 10, "eGFRcr": 38, "eGFRcr이정확한가?": 39, "eGFRcr사용": 40, "시스타틴C측정": 41, "더정확한평가가필요한가?": 42, "eGFRcrcys사용": 43, "GFR측정mGFR": 44, "임상적용을위한GFR평가": 45, "생활습관": 46, "36개월마다위험인자재평가": 47, "SGLT2i": 48, "SBP&lt;120목표RASi": 49, "스타틴기반치료": 50, "혈당관리GLP1RA": 51, "nsMRA": 52, "DHPCCB이뇨제": 53, "스테로이드MRA": 56, "항혈소판제": 54, "빈혈CKDMBD산증칼륨": 55, "에제티미브PCSK9i": 57, "ASCVD심방세동": 58, "ACEi또는ARB시작": 59, "24주내크레아티닌칼륨": 60, "정상칼륨": 61, "고칼륨혈증": 62, "eGFR≥30%감소": 63, "eGFR감소&lt;30%": 64, "증량또는최대내약용량유지": 65, "고칼륨혈증조치": 66, "AKI원인검토": 67, "ACEiARB감량또는중단": 68, "finerenone칼륨감시": 69, "K⁺≤4.8mmol/l": 70, "K⁺4.95.5mmol/l": 71, "K⁺&gt;5.5mmol/l": 72, "고칼륨혈증K⁺&gt;5.5관리": 73, "교정가능한요인": 74, "약물": 75, "최후수단:RASi/MRA감량중단": 76, "식물성식품": 77, "동물성식품": 78, "가공식품": 79, "측정변동인지": 80, "진단": 81, "뇌졸중전신색전예방": 82, "NOAC우선용량조정": 83, "시술전NOAC중단기간": 84, "심박수리듬조절": 85, "CKD진단후의뢰판단": 86, "원인": 87, "eGFRKRT위험": 88, "알부민뇨현미경적혈뇨": 89, "기타": 90, "원인불확실유전성재발성신결석": 91, "KRT위험eGFR&lt;30GFR감소": 92, "알부민뇨혈뇨기준": 93, "기타의뢰상황": 94, "추가평가진단별전문관리": 95, "KRT계획과준비": 96, "추가평가와관리": 97, "CKD합병증관리": 98, "5년신부전위험35%": 99, "2년신부전위험&gt;10%": 100, "2년위험&gt;40%또는GFR&lt;1520": 101, "투석시작": 102, "포괄적보존관리": 103, "등급과이도구에대하여": 104, "권고28개실천지침141개": 105, "Table568911163241,Figure44": 106, "약물관리sickday영상": 107};
+var DIR={algo:'endocrine-algorithm',doc:'endocrine'};
+var OTHER=SELF==='algo'?'doc':'algo';
+function norm(t){t=String(t).replace(/<[^>]+>/g,'').replace(/\u2084/g,'4').replace(/\u2083/g,'3').replace(/\u2082/g,'2');
+  return t.replace(/[\s\u00b7()\uFF08\uFF09\-\u2013\u2014]/g,'').trim();}
+function base(){
+  var p=location.pathname.replace(/\/index\.html?$/i,''), mark='/'+DIR[SELF]+'/', i=p.indexOf(mark);
+  var root=(i>=0)? p.slice(0,i)+'/'+DIR[OTHER]+'/' : 'https://huydad-bot.github.io/'+DIR[OTHER]+'/';
+  return ROOT? root : root+OSLUG+'/';
+}
+/* ---- 1. 제목 옆 전체 이동 버튼 ---- */
+var LBL={algo:'\u21C4 \uC21C\uC11C\uB3C4\uB85C \uBCF4\uAE30',doc:'\u21C4 \uBB38\uC11C\uD615\uC73C\uB85C \uBCF4\uAE30'};
+var a=document.createElement('a');
+a.className='xrefb'; a.href=base(); a.rel='noopener'; a.textContent=LBL[OTHER]; a.setAttribute('data-xref',OTHER);
+(function(){
+  var bar=document.querySelector('.bar');
+  if(bar){a.classList.add('plain');var hm=bar.querySelector('.home');
+    if(hm&&hm.nextSibling)bar.insertBefore(a,hm.nextSibling);else bar.appendChild(a);return;}
+  function wrap(h,pl){if(pl)a.classList.add('plain');var w=document.createElement('div');w.className='xrefw';w.appendChild(a);h.appendChild(w);}
+  var t=document.querySelector('.top-inner'); if(t){wrap(t,false);return;}
+  var h=document.querySelector('header');     if(h){wrap(h,true);return;}
+  var p=document.querySelector('.top');       if(p){wrap(p,true);return;}
+  a.classList.add('plain');var f=document.createElement('div');f.className='xreff';f.appendChild(a);document.body.appendChild(f);
+})();
+if(ROOT||!MAP) return;
+
+if(SELF==='algo'){
+  /* ---- 2. 패널(서랍)에 "문서형에서 이 부분 보기" ---- */
+  var dT=document.getElementById('dTitle'), dH=dT&&dT.parentElement;
+  if(dT&&dH){
+    var lk=document.createElement('a');
+    lk.className='xrefp'; lk.rel='noopener'; lk.setAttribute('data-xrefp','1');
+    lk.textContent='\u21C4 \uBB38\uC11C\uD615\uC5D0\uC11C \uC774 \uBD80\uBD84 \uBCF4\uAE30';
+    dH.appendChild(lk);
+    var sync=function(){var i=MAP[norm(dT.textContent)];
+      if(i==null){lk.style.display='none';return;}
+      lk.style.display=''; lk.href=base()+'#s'+i;};
+    new MutationObserver(sync).observe(dT,{childList:true,characterData:true,subtree:true});
+    sync();
+  }
+  /* ---- 3. #p=키 로 들어오면 해당 패널 열기 ---- */
+  var goP=function(){var m=/[#&]p=([^&]+)/.exec(location.hash); if(!m)return;
+    var k=decodeURIComponent(m[1]);
+    try{ if(typeof open==='function') open(k); }catch(e){}};
+  setTimeout(goP,60); window.addEventListener('hashchange',goP);
+}else{
+  /* ---- 2. 각 절 제목에 "순서도에서 보기" ---- */
+  function deco(){
+    var secs=document.querySelectorAll('section.sec[id^="s"]'); if(!secs.length) return false;
+    secs.forEach(function(sec){
+      if(sec.querySelector('.xrefs')) return;
+      var i=sec.id.slice(1), key=MAP[i]; if(!key) return;
+      var h2=sec.querySelector('h2'); if(!h2) return;
+      var x=document.createElement('a');
+      x.className='xrefs'; x.rel='noopener'; x.href=base()+'#p='+encodeURIComponent(key);
+      x.textContent='\u21C4 \uC21C\uC11C\uB3C4'; x.title='\uC21C\uC11C\uB3C4\uC5D0\uC11C \uC774 \uD328\uB110 \uC5F4\uAE30';
+      h2.appendChild(x);
+    });
+    return true;
+  }
+  if(!deco()){var n=0,iv=setInterval(function(){if(deco()||++n>40)clearInterval(iv)},120);}
+  /* ---- 3. #s번호 로 들어오면 해당 절로 ---- */
+  var goS=function(){var h=location.hash; if(!/^#s\d+$/.test(h))return;
+    var el=document.getElementById(h.slice(1)); if(!el)return;
+    el.scrollIntoView({block:'start'});
+    el.classList.remove('xrefhit'); void el.offsetWidth; el.classList.add('xrefhit');};
+  setTimeout(goS,120); window.addEventListener('hashchange',goS);
+}
+})();
+</script>
+<!-- ===== /교차 보기 ===== -->
 </body>
 </html>
