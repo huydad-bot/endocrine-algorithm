@@ -1119,7 +1119,7 @@ showChart('fig2');
 .xrefb:hover{background:rgba(255,255,255,.26)}
 .xrefb.plain{border-color:var(--border,var(--line,#d6dde6));color:var(--ink,#1f2937);background:var(--surface,var(--card,#fff))}
 .xrefb.plain:hover{filter:brightness(.96)}
-.xrefw{margin:.6rem 0 0;display:flex;justify-content:center}
+.xrefw{margin:.6rem 0 0;display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap}
 .xreff{position:fixed;top:10px;right:12px;z-index:9999}
 .xrefp{display:inline-flex;align-items:center;gap:.3em;margin:.35rem 0 0;padding:.22rem .6rem;border:1px solid var(--line,#cbd5e1);border-radius:999px;font-size:.78rem;line-height:1.3;text-decoration:none;color:inherit;opacity:.9;white-space:nowrap}
 .xrefp:hover{opacity:1;background:rgba(127,127,127,.12)}
@@ -1145,17 +1145,35 @@ function base(){
 }
 /* ---- 1. 제목 옆 전체 이동 버튼 ---- */
 var LBL={algo:'\u21C4 \uC21C\uC11C\uB3C4\uB85C \uBCF4\uAE30',doc:'\u21C4 \uBB38\uC11C\uD615\uC73C\uB85C \uBCF4\uAE30'};
-var a=document.createElement('a');
-a.className='xrefb'; a.href=base(); a.rel='noopener'; a.textContent=LBL[OTHER]; a.setAttribute('data-xref',OTHER);
+var a=null;
+if(OSLUG!==null){ a=document.createElement('a');
+  a.className='xrefb'; a.href=base(); a.rel='noopener'; a.textContent=LBL[OTHER]; a.setAttribute('data-xref',OTHER); }
+/* 순서도 쪽에는 목록(대분류) 버튼이 없으므로 함께 만든다 */
+var hb=null;
+var hasHome=!!document.querySelector('.bar .home, a[href="../index.html"], a[href="../"]');
+if(!ROOT && !hasHome){
+  hb=document.createElement('a');
+  hb.className='xrefb'; hb.href='../index.html'; hb.setAttribute('data-xhome','1');
+  hb.textContent='\u2302 \uBAA9\uB85D'; hb.title='\uBAA9\uB85D\uC73C\uB85C \uB3CC\uC544\uAC00\uAE30';
+}
 (function(){
+  if(!a&&!hb) return;
   var bar=document.querySelector('.bar');
-  if(bar){a.classList.add('plain');var hm=bar.querySelector('.home');
-    if(hm&&hm.nextSibling)bar.insertBefore(a,hm.nextSibling);else bar.appendChild(a);return;}
-  function wrap(h,pl){if(pl)a.classList.add('plain');var w=document.createElement('div');w.className='xrefw';w.appendChild(a);h.appendChild(w);}
+  if(bar){
+    if(hb){hb.classList.add('plain'); bar.insertBefore(hb,bar.firstChild);}
+    if(a){a.classList.add('plain');var hm=bar.querySelector('.home')||hb;
+      if(hm&&hm.nextSibling)bar.insertBefore(a,hm.nextSibling);else bar.appendChild(a);}
+    return;}
+  function wrap(h,pl){
+    var w=document.createElement('div');w.className='xrefw';
+    if(hb){if(pl)hb.classList.add('plain');w.appendChild(hb);}
+    if(a){if(pl)a.classList.add('plain');w.appendChild(a);}
+    h.appendChild(w);}
   var t=document.querySelector('.top-inner'); if(t){wrap(t,false);return;}
   var h=document.querySelector('header');     if(h){wrap(h,true);return;}
   var p=document.querySelector('.top');       if(p){wrap(p,true);return;}
-  a.classList.add('plain');var f=document.createElement('div');f.className='xreff';f.appendChild(a);document.body.appendChild(f);
+  wrap(document.body,true);
+  var w=document.body.lastChild; w.className='xreff';
 })();
 if(ROOT||!MAP) return;
 
