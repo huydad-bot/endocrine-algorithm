@@ -76,10 +76,13 @@ dialog.help .helpTabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;
 dialog.help .made{margin-top:18px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.86rem}
 header .seg.mode input:checked+span{background:#fff;color:#1F5E7E}
 :root[data-theme=dark] header .seg.mode input:checked+span{background:#0f171d;color:#7fbfdf}
+#qnaQ{width:100%;padding:7px 10px;border:1.5px solid var(--ln);border-radius:8px;background:var(--sf);margin:8px 0 4px}#qnaN{margin:0 0 6px}
+#qnaDlg details{border-radius:8px;padding:0;margin:6px 0}#qnaDlg summary{padding:8px 12px;font-weight:700;color:var(--ink);list-style-position:inside}#qnaDlg details[open] summary{border-bottom:1px solid var(--ln);background:var(--acs)}
+#qnaDlg details>div{padding:4px 14px 10px}#qnaDlg details p{margin:6px 0}#qnaDlg a{color:var(--ac)}
 body.simple .dt{display:none!important}
 </style>
 <header>
-  <div><div class="ttl"><h1>골밀도 자동 판정</h1><div class="seg mode" role="group" aria-label="보기 모드"><label><input type="radio" name="mode" value="simple"><span>간단</span></label><label><input type="radio" name="mode" value="detail"><span>상세</span></label></div><button type="button" class="helpBtn" id="helpBtn" aria-haspopup="dialog">사용법</button><div class="gl"><input type="search" id="glQ" placeholder="용어 검색" aria-label="용어 검색" autocomplete="off"><span class="glN" id="glN" title="등록된 용어 수"></span><div class="glBox" id="glBox" hidden></div></div></div><div class="sub">대한골대사학회 골다공증 진료지침 2026 · ISCD 기준 · 심평원 급여기준(2026.8.1)</div><div class="sub">대한골대사학회 공식 승인 프로그램은 아닙니다.</div></div>
+  <div><div class="ttl"><h1>골밀도 자동 판정</h1><div class="seg mode" role="group" aria-label="보기 모드"><label><input type="radio" name="mode" value="simple"><span>간단</span></label><label><input type="radio" name="mode" value="detail"><span>상세</span></label></div><button type="button" class="helpBtn" id="helpBtn" aria-haspopup="dialog">사용법</button><button type="button" class="helpBtn" id="qnaBtn" aria-haspopup="dialog">Q&amp;A</button><div class="gl"><input type="search" id="glQ" placeholder="용어 검색" aria-label="용어 검색" autocomplete="off"><span class="glN" id="glN" title="등록된 용어 수"></span><div class="glBox" id="glBox" hidden></div></div></div><div class="sub">대한골대사학회 골다공증 진료지침 2026 · ISCD 기준 · 심평원 급여기준(2026.8.1)</div><div class="sub">대한골대사학회 공식 승인 프로그램은 아닙니다.</div></div>
 </header>
 
 <style>
@@ -385,6 +388,76 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
   <div class="hd"><h2 id="tblTtl">표</h2><button type="button" class="x" id="tblX" aria-label="닫기">✕</button></div>
   <div class="bd" id="tblBody"></div>
 </dialog>
+<dialog class="help" id="qnaDlg" aria-labelledby="qnaTtl">
+  <div class="hd"><h2 id="qnaTtl">자주 묻는 질문 (Q&amp;A)</h2><button type="button" class="x" id="qnaX" aria-label="닫기">✕</button></div>
+  <div class="bd">
+  <input type="search" id="qnaQ" placeholder="질문 검색 (예: 골절, 보류, Z점수)" aria-label="질문 검색" autocomplete="off">
+  <p class="hint" id="qnaN"></p>
+  <div id="qnaList">
+
+  <h3>판정 기준</h3>
+  <details><summary>T점수와 Z점수 중 무엇으로 판정하나요?</summary><div>
+    <p><b>폐경 후 여성·50세 이상 남성은 T점수</b>, <b>폐경 전 여성·50세 미만 남성은 Z점수</b>입니다. 여성은 나이가 아니라 <b>폐경 여부</b>가 기준이므로, 43세라도 폐경했으면 T점수로 판정합니다.</p></div></details>
+  <details><summary>여러 부위의 결과가 다르면 어느 것을 따르나요?</summary><div>
+    <p>요추, 대퇴골경부, 대퇴골전체 중 <b>가장 낮은 값</b>으로 판정합니다. 요추가 정상이어도 대퇴골경부가 −2.6이면 골다공증입니다. 대퇴골전자부와 Ward 부위는 쓰지 않습니다.</p></div></details>
+  <details><summary>폐경 전 여성인데 T점수가 −2.7입니다. 골다공증인가요?</summary><div>
+    <p>T점수만으로는 골다공증이라고 하지 않습니다. Z점수를 보고 <b>≤ −2.0이면 "연령 기대치 이하"</b>, 그보다 높으면 "연령 기대치 범위 내"로 적습니다. "골감소증"이라는 용어도 쓰지 않습니다.</p>
+    <p>Z ≤ −2.0에 취약골절이나 주요 위험인자(글루코코티코이드 치료, 성선저하증 등)가 있으면 상세 모드에서 골다공증(임상 진단)으로 판정합니다(진료지침 2026 제23장).</p></div></details>
+  <details><summary>폐경 여부를 모르면 어떻게 하나요?</summary><div>
+    <p>50세를 기준으로 추정합니다. 다만 <b>45–55세 여성</b>에서 직접 고르지 않으면 두 기준의 판정을 함께 보여 주고, 두 판정이 다르면 <b>"판정 보류 — 폐경 여부 확인"</b>으로 표시합니다. 폐경 이행기는 "폐경 후"를 선택합니다.</p></div></details>
+  <details><summary>−2.46은 골감소증인가요, 골다공증인가요?</summary><div>
+    <p><b>골다공증</b>입니다. 결과지처럼 소수 첫째 자리로 반올림(−2.5)해 판정하며, −2.5는 골다공증에 포함됩니다. 마찬가지로 정확히 −1.0은 정상입니다.</p></div></details>
+
+  <h3>요추 제외</h3>
+  <details><summary>제외 사유는 꼭 골라야 하나요?</summary><div>
+    <p>아닙니다. 모르면 비워 두십시오. 영상에서 골절, 금속·수술, 뚜렷한 퇴행 변화가 보일 때만 고릅니다. 인접 요추와 T점수 차이가 1.0을 넘는 요추는 프로그램이 "차이로 제외"로 표시합니다.</p></div></details>
+  <details><summary>왜 T점수가 높은 쪽 요추를 제외하나요?</summary><div>
+    <p>압박골절, 골극, 퇴행 변화, 혈관 석회화는 골밀도를 <b>실제보다 높게</b> 만들기 때문입니다. 그대로 두면 골다공증을 놓칠 수 있습니다. 숫자만으로 정한 추정이므로 영상을 확인하고, 이상이 없으면 <b>"확인 후 유지"</b>를 고르면 다시 포함됩니다.</p></div></details>
+  <details><summary>요추 하나만 유난히 낮은데 왜 판정을 보류하나요?</summary><div>
+    <p>예를 들어 L1 −4.0, L2–L4 −1.0에서 높은 쪽을 빼면 멀쩡한 요추가 제외되어 잘못된 판정이 나올 수 있습니다. 그래서 자동으로 제외하지 않고 <b>대퇴골로 판정하면서 요추는 보류</b>합니다.</p>
+    <p><b>골절 위험이 낮다는 뜻이 아닙니다.</b> 수술·후궁절제, 골용해성 병변, 분석 영역(ROI) 오류가 있는지 영상을 확인하십시오. 이상이 있으면 제외 사유를, 없으면 "확인 후 유지"를 고릅니다. 확인이 어려우면 내분비내과에 의뢰합니다.</p></div></details>
+  <details><summary>요추가 하나만 남으면 어떻게 판정하나요?</summary><div>
+    <p>요추 1개로는 진단하지 않습니다(ISCD). 간단 모드에서는 <b>대퇴골이 T ≤ −2.5이면 골다공증</b>, 아니면 <b>"판정 보류 — 내분비내과 진료 권유"</b>입니다. 상세 모드에서는 대퇴골 기준으로 판정합니다.</p></div></details>
+  <details><summary>학회 기준과 심평원 기준은 무엇이 다른가요?</summary><div>
+    <p>인접 요추와의 T점수 차이를 학회 지침은 <b>1.0 초과</b>, 심평원 공고는 <b>1.0 이상</b>으로 봅니다. 차이가 정확히 1.0일 때만 결과가 달라집니다. 기본은 학회 기준이고 상세 모드에서 바꿀 수 있습니다.</p></div></details>
+  <details><summary>장비값을 꼭 넣어야 하나요?</summary><div>
+    <p>합계 칸의 자동 계산값은 개별 요추 점수의 평균으로 낸 <b>근사값</b>입니다. 결과지에 합계(L1–L4 등)가 있으면 넣는 것이 정확합니다. 자동 계산값이 판정 경계(±0.15)에 걸리면 <b>"(잠정)"</b>이 붙으며, 장비값을 넣으면 확정됩니다.</p></div></details>
+
+  <h3>골절·수술</h3>
+  <details><summary>압박골절이 있으면 그 자체로 골다공증 아닌가요?</summary><div>
+    <p>폐경 후 여성·50세 이상 남성에서 <b>취약골절</b>이라면 맞습니다. T점수와 관계없이 골다공증입니다(진료지침 2026 제5장). 외상성 골절이나 종양 등에 의한 병적 골절은 해당하지 않으므로 원인을 확인해야 합니다.</p></div></details>
+  <details><summary>간단 모드에서 골절이 있는데 왜 "골감소증"으로 나오나요?</summary><div>
+    <p>검진에서는 골절 원인을 확인하기 어려워 <b>골밀도 수치만으로 판정</b>하기 때문입니다. 제외 사유를 "골절"로 고르면 판정문에 <b>"요추 제외: L1(골절) — 골절 원인 확인을 위해 내분비내과 진료 권유"</b>가 함께 적힙니다. 원인을 반영한 진단은 상세 모드에서 합니다.</p></div></details>
+  <details><summary>상세 모드에서 골절 원인은 어떻게 반영하나요?</summary><div>
+    <p>제외 사유를 "골절"로 고르면 표 아래에 <b>"요추 골절 원인"</b>이 나타납니다. 폐경 후 여성·50세 이상 남성의 판정은 다음과 같습니다.</p>
+    <ul><li><b>취약골절</b>: 골다공증(임상 진단). T ≤ −2.5이면 심한 골다공증</li>
+    <li><b>외상성·병적 골절</b>: 골밀도로 판정. 병적 골절은 원인 질환 평가 필요</li>
+    <li><b>미확인</b>: 판정 보류. 단, 골밀도만으로 이미 골다공증이면 그대로 골다공증</li></ul></div></details>
+  <details><summary>척추 수술을 받은 환자는 무엇을 확인해야 하나요?</summary><div>
+    <p>수술한 요추는 "금속·수술"로 제외합니다. 척추성형술처럼 <b>골다공증성 압박골절 때문에 받은 수술</b>일 수 있으므로, 진료 때 수술 이유를 확인하십시오. 수술 전 골절이 취약골절이었다면 상세 모드의 "취약골절"에서 척추 또는 대퇴골을 선택합니다.</p></div></details>
+
+  <h3>판정 이후</h3>
+  <details><summary>골감소증이면 치료가 필요 없나요?</summary><div>
+    <p>골밀도만으로 정하지 않습니다. 취약골절이 있으면 골다공증으로 보고, 없으면 <b>FRAX</b>로 10년 골절위험을 평가합니다. 미국·캐나다는 대퇴골절 ≥ 3% 또는 주요골절 ≥ 20%를 치료 기준으로 쓰며, 국내 기준은 아직 정립되지 않았습니다.</p></div></details>
+  <details><summary>언제 내분비내과에 의뢰하나요?</summary><div>
+    <p>간단 모드 판정문에는 다음 경우 진료 권유가 나옵니다.</p>
+    <ul><li>폐경 전 여성·50세 미만 남성에서 Z ≤ −2.0 (이차골다공증 감별)</li><li>제외 후 요추가 1개 이하이고 대퇴골이 골다공증이 아닐 때</li><li>요추를 "골절"로 제외했을 때</li><li>요추 하나만 유난히 낮거나, 남은 두 요추의 차이가 커서 보류될 때</li></ul>
+    <p>골다공증으로 판정된 환자도 이차 원인 평가와 치료 결정을 위한 진료가 필요합니다.</p></div></details>
+  <details><summary>다음 골밀도 검사는 언제 하나요?</summary><div>
+    <p>급여 간격은 <b>정상 골밀도이면 2년, 그 밖에는 1년 이상</b>입니다. 3개월 이상 스테로이드를 쓰거나 부갑상선항진증으로 약물치료 중이면 별도 기준이 있으니 최신 고시를 확인하십시오.</p></div></details>
+  <details><summary>골다공증이면 바로 급여로 치료할 수 있나요?</summary><div>
+    <p>중심골 <b>T ≤ −2.5</b>이거나 <b>골다공증성 골절</b>이 확인되면 일반 급여 기준에 해당합니다. 약제마다 허가사항과 세부 기준이 다르고, 폐경 전 여성은 대부분의 약제가 허가 범위 밖입니다. 약제 선택은 <a href="https://huydad-bot.github.io/Lab/bmd-tx/" target="_blank" rel="noopener">골다공증 치료 프로그램</a>을 이용하십시오.</p></div></details>
+
+  <h3>프로그램 사용</h3>
+  <details><summary>간단 모드와 상세 모드는 언제 쓰나요?</summary><div>
+    <p><b>간단 모드</b>는 검진 판독용으로 골밀도 수치만으로 판정합니다. <b>상세 모드</b>는 외래 진료용으로 취약골절·위험인자·신기능을 반영하고 판정 근거와 급여까지 보여 줍니다. 입력값은 모드를 바꿔도 그대로 유지됩니다.</p></div></details>
+  <details><summary>결과지를 불러왔는데 값이 틀립니다.</summary><div>
+    <p>자동 인식은 숫자나 부호를 잘못 읽을 수 있어 <b>반드시 원본과 대조</b>해야 합니다. 주황색 칸은 확실하지 않은 값입니다. 사진보다 PDF나 화면 캡처가 정확하며, 틀린 칸은 직접 고치면 됩니다.</p></div></details>
+  <details><summary>환자 정보가 외부로 전송되나요?</summary><div>
+    <p>아닙니다. 입력값과 결과지는 이 브라우저 안에서만 처리되고 저장되지 않습니다. 방문 통계(Google Analytics)는 페이지 조회만 집계합니다.</p></div></details>
+
+  </div></div>
+</dialog>
 <dialog class="help" id="helpDlg" aria-labelledby="helpTtl">
   <div class="hd"><h2 id="helpTtl">사용법</h2><button type="button" class="x" id="helpX" aria-label="닫기">✕</button></div>
   <div class="bd">
@@ -471,6 +544,7 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
     <h3>4. 머리글 기능</h3>
     <ul>
       <li><b>간단 / 상세</b>: 보기 모드 전환. 항상 간단 모드로 시작합니다. 사용법은 지금 모드의 탭이 먼저 열립니다.</li>
+      <li><b>Q&amp;A</b>: 판정 기준, 요추 제외, 골절·수술, 판정 이후, 프로그램 사용에 관한 자주 묻는 질문. 질문을 누르면 답이 펼쳐지고, 위쪽 칸에서 검색할 수 있습니다.</li>
       <li><b>용어 검색</b>: T점수, 골감소증, 취약골절, 요추 배제, FRAX 등의 정의. 입력하면 바로 찾아지고, 오른쪽 숫자는 등록된 용어 수입니다.</li>
       <li><b>표 번호</b>: 본문의 "표 7-2" 등을 누르면 진료지침 2026의 해당 표가 열립니다.</li>
     </ul>
@@ -1334,6 +1408,17 @@ document.querySelectorAll('[data-help-tab]').forEach(b => b.addEventListener('cl
 $('helpBtn').addEventListener('click', () => { helpTab(document.body.classList.contains('simple') ? 'simple' : 'detail'); $('helpDlg').showModal(); });   // 지금 모드의 사용법을 먼저
 $('helpX').addEventListener('click', () => $('helpDlg').close());
 $('helpDlg').addEventListener('click', e => { if (e.target === $('helpDlg')) $('helpDlg').close(); });   // 바깥 클릭 닫기
+// ===== Q&A =====
+const qnaItems = [...document.querySelectorAll('#qnaList details')], qnaHd = [...document.querySelectorAll('#qnaList h3')];
+const qnaFilter = () => { const q = $('qnaQ').value.trim().toLowerCase(); let n = 0;
+  qnaItems.forEach(d => { let h = d.previousElementSibling; while (h && h.tagName!=='H3') h = h.previousElementSibling;   // 소제목으로도 검색
+    const hit = !q || d.textContent.toLowerCase().includes(q) || (h && h.textContent.toLowerCase().includes(q)); d.hidden = !hit; if (hit) n++; d.open = !!q && hit; });
+  qnaHd.forEach(h => { let el = h.nextElementSibling, any = false; while (el && el.tagName==='DETAILS') { if (!el.hidden) any = true; el = el.nextElementSibling; } h.hidden = !any; });
+  $('qnaN').textContent = q ? `"${$('qnaQ').value.trim()}" 관련 ${n}개` : `질문 ${qnaItems.length}개 — 누르면 답이 펼쳐집니다`; };
+$('qnaQ').addEventListener('input', e => { e.stopPropagation(); qnaFilter(); });
+$('qnaBtn').addEventListener('click', () => { $('qnaQ').value = ''; qnaFilter(); $('qnaDlg').showModal(); $('qnaDlg').querySelector('.bd').scrollTop = 0; });
+$('qnaX').addEventListener('click', () => $('qnaDlg').close());
+$('qnaDlg').addEventListener('click', e => { if (e.target === $('qnaDlg')) $('qnaDlg').close(); });
 $('fxInfoBtn').addEventListener('click', () => $('fxDlg').showModal());
 $('fraxInfoBtn').addEventListener('click', () => $('fraxDlg').showModal());
 $('fraxX').addEventListener('click', () => $('fraxDlg').close());
