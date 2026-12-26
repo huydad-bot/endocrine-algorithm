@@ -570,7 +570,8 @@ details p,details li{font-size:.92rem}
 /* 한 화면 맞춤 (PC 폭 901px 이상): 행 높이 --rh를 화면 높이에 맞춰 26~40px로 자동 조절. 휴대폰·좁은 화면은 기존 크기 유지 */
 @media (min-width:901px){
 :root{--rh:clamp(26px,calc((100vh - 384px)/11),40px);--ih:calc(var(--rh) - 5px)}
-header{padding-top:7px;padding-bottom:7px}
+/* 머리글 폭 = 아래 카드 폭 (왼쪽: 환자 정보, 오른쪽: 골밀도 검사 판정). 제목은 카드 안쪽 내용과 같은 세로선에서 시작 */
+header{width:calc(min(100%,1320px) - 2*max(3vw,14px));margin:0 auto;padding:7px 17px;border-radius:0 0 12px 12px}
 header .sub{display:inline-block;margin-right:14px;font-size:.78rem;line-height:1.4}
 main{padding-top:10px;padding-bottom:12px;gap:16px}
 .card{padding:9px 16px;margin-bottom:10px}
