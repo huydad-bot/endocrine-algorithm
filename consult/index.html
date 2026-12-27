@@ -1738,8 +1738,9 @@ sec:[
 {t:'steps',title:'즉시 조치 (진단 전에도 시행)',items:['채혈: cortisol, ACTH (+ renin, aldosterone) — 채혈이 치료를 지연시키지 않게','<b>Hydrocortisone 100 mg IV</b> — NS 50 mL 또는 100 mL에 섞어 10분에 걸쳐 주입','이후 hydrocortisone 200 mg/24h 지속 정주 (또는 50 mg IV q6h, 각 10–30분에 걸쳐 주입)<br><b>IV hydrocortisone 사용 불가·원내에 없는 경우</b>: methylprednisolone sodium succinate 20 mg IV 즉시 (10분에 걸쳐 주입) → 20 mg IV q12h (아래 대체 처방 참조)','<b>수액</b>: NS 1 L 첫 1시간 → 이후 활력징후에 따라 (첫 24시간 3–4 L 흔히 필요, 심부전 주의)','저혈당: D50W 50 mL IV (2–5분에 걸쳐 서서히), 이후 포도당 포함 수액','유발요인 평가 및 치료 (감염 배양, 항생제)']},
 {t:'order',short:'Hydrocortisone',title:'처방 Order set — Hydrocortisone (표준)',text:`[Adrenal crisis]
 1. Lab (치료 전): cortisol, ACTH, renin, aldosterone, Na/K, glucose, Cr, CBC/diff, TSH
-2. Hydrocortisone 100 mg + NS 50 mL 또는 100 mL IV over 10 min STAT → 끝나면 NS로 라인 세척
-   * 조제: 1바이알 (100 mg)을 주사용수 또는 NS 2 mL로 녹여 전량 혼합
+2. [즉시] Hydrocortisone 100 mg을 NS 50 mL (또는 100 mL)에 섞어 10분 동안 IV 주입
+   * 조제: 1바이알 (100 mg)을 주사용수 또는 NS 2 mL로 녹인 뒤 전량을 NS 50 mL (또는 100 mL)에 섞음
+   * 맞고 있는 NS 수액 라인에 함께 연결 (Y자)하고, 약이 든 수액은 남기지 말고 끝까지 주입
    * 주입 속도: 50 mL는 약 300 mL/h, 100 mL는 약 600 mL/h (수액 제한 환자는 50 mL)
    * 첫 용량을 NS 1 L 소생 수액에 섞지 않음 (1시간에 걸쳐 들어가 투여 지연)
 3. Hydrocortisone 200 mg + NS 50 mL IV continuous over 24 hr
@@ -1752,17 +1753,21 @@ sec:[
 7. 감염 평가: blood/urine culture, CXR
 8. Notify: SBP <90 지속, 소변량 >100 mL/h 지속, Na 24시간 >10 mmol/L (고위험군 >8) 상승, 의식 변화`},
 {t:'order',short:'Methylprednisolone 대체',title:'처방 Order set — Methylprednisolone 대체 (IV hydrocortisone 사용 불가·원내에 없는 경우)',text:`[Adrenal crisis — IV hydrocortisone 대체]  ※ hydrocortisone 처방과 중복 투여 금지
+   (methylprednisolone 20 mg = hydrocortisone 100 mg에 해당하는 용량)
 1. Lab (치료 전): cortisol, ACTH, renin, aldosterone, Na/K, glucose, Cr, CBC/diff, TSH
    * cortisol은 반드시 투여 전 채혈 (methylprednisolone이 cortisol 면역측정법에 교차반응, 정도는 측정법마다 다름) — 단, 채혈 때문에 투여를 지연시키지 않음
-2. Methylprednisolone sodium succinate 20 mg + NS 50 mL 또는 100 mL IV over 10 min STAT → 끝나면 NS로 라인 세척 (hydrocortisone 100 mg 상당)
-   * 조제: 125 mg 바이알을 첨부 용제 2 mL로 녹인 뒤 NS로 총 12.5 mL가 되게 희석 (10 mg/mL) → 2 mL (20 mg)만 뽑아 혼합
+2. [즉시] Methylprednisolone sodium succinate 20 mg을 NS 50 mL (또는 100 mL)에 섞어 10분 동안 IV 주입
+   * 조제 ① 125 mg 바이알을 첨부 용제 2 mL로 녹임
+          ② NS를 더해 총 12.5 mL로 만듦 (1 mL에 10 mg)
+          ③ 이 중 2 mL (20 mg)만 뽑아 NS 50 mL (또는 100 mL)에 섞음
+   * 맞고 있는 NS 수액 라인에 함께 연결 (Y자)하고, 약이 든 수액은 남기지 말고 끝까지 주입
    * 주입 속도: 50 mL는 약 300 mL/h, 100 mL는 약 600 mL/h (수액 제한 환자는 50 mL)
    * 첫 용량을 NS 1 L 소생 수액에 섞지 않음 (1시간에 걸쳐 들어가 투여 지연)
-   * 바이알 전량 (125 mg)을 투여하지 않도록 주의 — 20 mg만 뽑아 투여
+   * 바이알 전량 (125 mg)을 투여하지 않도록 주의
    * 정맥로 확보 지연 시 20 mg IM — NS로 희석하지 않은 용해액 (125 mg/2 mL) 약 0.32 mL, 1 mL 주사기로 측정
    * 단회용 바이알 — 남은 약액은 폐기하고 다음 투여는 새 바이알 사용
-3. 이후 Methylprednisolone sodium succinate 20 mg IV q12h (NS 50 mL 또는 100 mL에 섞어 10–30분에 걸쳐 주입; STAT 투여 12시간 후부터; hydrocortisone 200 mg/24h 상당)
-   * 투여 시각 기록 (중복 투여 방지): STAT ___시 ___분 → 다음 ___시 ___분
+3. 이후 Methylprednisolone sodium succinate 20 mg IV q12h (NS 50 mL 또는 100 mL에 섞어 10–30분에 걸쳐 주입; 첫 투여 12시간 후부터)
+   * 투여 시각 기록 (중복 투여 방지): 첫 투여 ___시 ___분 → 다음 ___시 ___분
    * 수액 소생에도 쇼크가 지속되면 즉시 의사 재평가 (수액·승압제, 패혈증 등 다른 원인) — 20 mg 추가 투여는 담당의 판단 (지침 근거 없음)
    * IV hydrocortisone 확보 시 전환 — 시점은 혈역학 상태와 마지막 투여 시각으로 결정 (불안정하면 다음 투여 시각까지 기다리지 않음)
 4. 0.9% NaCl 1,000 mL IV over 1 hr → 이후 ___ mL/h (150–250 범위, V/S 보고 의사 지정)
